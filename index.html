@@ -41,7 +41,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
       overflow-x: hidden;
     }
 
@@ -51,7 +51,7 @@
       padding: 10px 14px;
     }
 
-    /* Live Withdrawal Ticker */
+    /* Live Approved Withdrawal Ticker */
     .ticker-bar {
       background: linear-gradient(90deg, #E6F4ED, #ECFDF5);
       border: 1px solid var(--border-strong);
@@ -74,7 +74,7 @@
     }
 
     @keyframes tickerMove {
-      0% { transform: translateX(25%); }
+      0% { transform: translateX(35%); }
       100% { transform: translateX(-100%); }
     }
 
@@ -544,8 +544,8 @@
 
     .btn-full {
       width: 100%;
-      padding: 11px;
-      font-size: 13px;
+      padding: 12px;
+      font-size: 13.5px;
     }
 
     /* Premium Skill Games Grid */
@@ -563,14 +563,6 @@
       padding: 14px 12px;
       text-align: center;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .game-tile:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
     .game-tile .g-ico {
@@ -642,29 +634,36 @@
       color: #DBEAFE;
     }
 
-    /* Math Numpad & Memory Tiles */
+    /* Large Pro Game Modals */
+    .game-modal-large {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .duel-scoreboard {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--bg-soft);
-      padding: 10px 14px;
-      border-radius: 14px;
-      margin-bottom: 10px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-subtle);
     }
 
     .matiks-ans-box {
-      width: 200px;
-      height: 50px;
-      margin: 8px auto 12px;
+      width: 230px;
+      height: 58px;
+      margin: 10px auto 14px;
       background: #F8FAFC;
-      border: 2px solid #2563EB;
-      border-radius: 13px;
+      border: 2.5px solid #2563EB;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -689,16 +688,16 @@
     .matiks-numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
     .m-key {
       background: var(--bg-soft);
       border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      height: 48px;
-      font-size: 20px;
+      border-radius: 13px;
+      height: 56px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
@@ -711,21 +710,21 @@
 
     .mem-grid-board {
       display: grid;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
-      margin: 14px auto;
+      margin: 18px auto;
     }
 
     .mem-tile {
       background: #E2E8F0;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
     .mem-tile.glow {
       background: linear-gradient(135deg, #3B82F6, #1D4ED8);
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.48);
+      box-shadow: 0 5px 16px rgba(59, 130, 246, 0.5);
       transform: scale(0.97);
     }
 
@@ -733,23 +732,22 @@
       background: var(--danger);
     }
 
-    /* Odd One Out & Color Reflex Grids */
+    /* Odd One Out & Color Reflex Large Boards */
     .odd-grid {
       display: grid;
-      gap: 8px;
+      gap: 9px;
       justify-content: center;
-      margin: 14px auto;
+      margin: 16px auto;
     }
 
     .odd-cell {
       background: var(--bg-soft);
       border: 1.5px solid var(--border-subtle);
-      border-radius: 13px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s;
       user-select: none;
     }
 
@@ -760,103 +758,124 @@
     .color-btn-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin: 14px 0;
+      gap: 11px;
+      margin: 16px 0;
     }
 
     .color-choice-btn {
-      padding: 13px;
-      border-radius: 13px;
+      padding: 17px;
+      border-radius: 15px;
       border: none;
       color: #fff;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.14);
     }
 
-    /* Scratch Card Canvas */
+    /* LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH) */
     .scratch-wrap {
       position: relative;
-      width: 240px;
-      height: 120px;
-      margin: 12px auto;
-      border-radius: 16px;
+      width: 100%;
+      height: 195px;
+      margin: 14px auto;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2px solid var(--gold);
-      background: linear-gradient(135deg, var(--emerald), #1B7A50);
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #135E3D 0%, #1B7A50 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       color: #fff;
+      box-shadow: var(--shadow-md);
     }
 
     #scratchCanvas {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       touch-action: none;
       cursor: pointer;
     }
 
-    /* Lucky Spin Wheel */
-    .wheel-ring {
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 4px solid var(--gold);
-      background: conic-gradient(
-        #135E3D 0deg 60deg,
-        #E2ECE7 60deg 120deg,
-        #F59E0B 120deg 180deg,
-        #E2ECE7 180deg 240deg,
-        #2563EB 240deg 300deg,
-        #E2ECE7 300deg 360deg
-      );
+    /* REAL SVG SPIN WHEEL WITH NUMBERS */
+    .spin-stage {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin: 8px auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 2.4s cubic-bezier(0.17, 0.67, 0.14, 0.99);
     }
 
-    .wheel-center {
-      width: 52px;
-      height: 52px;
+    .spin-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #DC2626;
+      z-index: 10;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+    }
+
+    .spin-svg-wheel {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 5px solid #F59E0B;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1);
+    }
+
+    .spin-hub-btn {
+      position: absolute;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 2px solid var(--emerald);
+      border: 3px solid var(--emerald);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--emerald);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 5;
     }
 
     /* Quiz Grid */
     .diff-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 10px 0;
+      gap: 10px;
+      margin: 12px 0;
     }
 
     .diff-card {
       background: var(--bg-soft);
       border: 1.5px solid var(--border-subtle);
-      border-radius: 13px;
-      padding: 11px 8px;
+      border-radius: 15px;
+      padding: 15px 10px;
       text-align: center;
       cursor: pointer;
     }
 
     .diff-card h5 {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .diff-card span {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #B45309;
     }
@@ -865,12 +884,12 @@
       width: 100%;
       text-align: left;
       background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
+      border: 1.5px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 11px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -893,27 +912,27 @@
     }
 
     .brand-svg-wrap {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 13px;
       background: var(--bg-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 8px;
+      margin: 0 auto 7px;
     }
 
     .redeem-card h5 {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       margin-bottom: 3px;
     }
 
     .redeem-card p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--emerald);
       font-weight: 700;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     /* Sub-tabs */
@@ -1183,12 +1202,12 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 120;
     }
 
@@ -1198,14 +1217,14 @@
 
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 18px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.24);
       position: relative;
     }
 
@@ -1281,11 +1300,11 @@
   </div>
 
   <div class="app-container">
-    <!-- Live Payouts Ticker -->
+    <!-- Live Approved Payouts Ticker (Updates Automatically when Admin Approves Payout!) -->
     <div class="ticker-bar">
       <span>💸</span>
       <div class="ticker-text" id="liveTickerText">
-        🎉 Rahul redeemed ₹10 Google Play • Simran won ₹25 UPI • Aman completed Thumbnail Gig (₹150 = 15,000 Coins) • Kabir redeemed ₹150 UPI!
+        SkillDrop Verified Payouts: 1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI!
       </div>
     </div>
 
@@ -1326,7 +1345,7 @@
         <button style="background:none;border:none;color:#B45309;font-size:11px;font-weight:700;cursor:pointer;" onclick="openModal('modal-rules')">Rules →</button>
       </div>
       <div class="notice-body" id="importantNoticeText">
-        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (200 XP)</strong> to unlock <strong>Freelance Gigs</strong> (Thumbnail, Video Editing, Script Writing) & earn ₹150+ per order!
+        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (1,500 XP)</strong> to unlock <strong>Freelance Gigs</strong> (Thumbnail, Video Editing, Script Writing) & earn ₹150+ per order!
       </div>
     </section>
 
@@ -1354,7 +1373,7 @@
       <section class="hero-card">
         <div class="hero-top">
           <div>
-            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Rookie</div>
+            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Starter</div>
             <div style="font-size: 13.5px; font-weight: 700; margin-top: 7px;" id="welcomeUserText">
               Welcome, Guest Creator!
             </div>
@@ -1370,7 +1389,7 @@
         </div>
 
         <div class="xp-labels">
-          <span id="xpLabel">XP: 0 / 200</span>
+          <span id="xpLabel">XP: 0 / 1500</span>
           <span id="nextLvlLabel">Next: Level 2 (Freelance Unlock)</span>
         </div>
         <div class="xp-bar">
@@ -1428,7 +1447,7 @@
         <span class="sec-sub" id="homeSkillLvlBadge">Difficulty: Level 1</span>
       </div>
 
-      <!-- 30s Watch Ad (With × Close Button & 30s Cooldown) -->
+      <!-- 30s Watch Ad (15 / 15 Daily Limit + × Close Button + 30s Cooldown) -->
       <div class="card">
         <div class="task-row">
           <div class="task-left">
@@ -1437,7 +1456,7 @@
             </div>
             <div class="task-info">
               <h4 id="t-watch-title">Watch Ad Spotlight (30s)</h4>
-              <p id="watchLimitLabel">Today: 0 / 10 • +15 Coins & +5 XP</p>
+              <p id="watchLimitLabel">Today: 0 / 15 • +15 Coins & +15 XP</p>
               <span class="reward-pill" id="watchCooldownBadge">Ready to Watch</span>
             </div>
           </div>
@@ -1514,7 +1533,7 @@
             <div class="task-info">
               <h4>Hourly Mystery Box</h4>
               <p>Har 1 ghante baad Mega Box open karein</p>
-              <span class="reward-pill">+50 Coins • +15 XP</span>
+              <span class="reward-pill">+50 Coins • +25 XP</span>
             </div>
           </div>
           <button id="btnHourlyClaim" class="btn btn-purple" onclick="claimHourlyBox()">Open Box</button>
@@ -1530,10 +1549,10 @@
         </div>
       </div>
 
-      <!-- Affiliate / EarnKaro High-Commission Offerwall -->
+      <!-- Affiliate / EarnKaro Offerwall (Strictly Admin-Added Real Affiliate Links Only!) -->
       <div class="sec-head">
-        <div class="sec-title">🔥 Hot Partner Offers & Deals</div>
-        <span class="sec-sub">Up to +300 Coins</span>
+        <div class="sec-title">🔥 Verified Affiliate & App Deals</div>
+        <span class="sec-sub">EarnKaro / Partner Offers</span>
       </div>
       <div id="affiliateOffersList"></div>
 
@@ -1552,10 +1571,10 @@
             <div class="task-info">
               <h4>Join Official Telegram</h4>
               <p>@skill_drop07 • Daily secret promo codes</p>
-              <span class="reward-pill">+25 Coins • +10 XP</span>
+              <span class="reward-pill">+25 Coins • +20 XP</span>
             </div>
           </div>
-          <button id="btnSocialTg" class="btn btn-primary" onclick="completeSocialTask('tg', 'https://t.me/skill_drop07', 25, 10)">Join</button>
+          <button id="btnSocialTg" class="btn btn-primary" onclick="completeSocialTask('tg', 'https://t.me/skill_drop07', 25, 20)">Join</button>
         </div>
       </div>
 
@@ -1568,10 +1587,10 @@
             <div class="task-info">
               <h4>Follow on Instagram</h4>
               <p>@skill_drop07 • Reels & creator updates</p>
-              <span class="reward-pill">+25 Coins • +10 XP</span>
+              <span class="reward-pill">+25 Coins • +20 XP</span>
             </div>
           </div>
-          <button id="btnSocialIg" class="btn btn-primary" onclick="completeSocialTask('ig', 'https://instagram.com/skill_drop07', 25, 10)">Follow</button>
+          <button id="btnSocialIg" class="btn btn-primary" onclick="completeSocialTask('ig', 'https://instagram.com/skill_drop07', 25, 20)">Follow</button>
         </div>
       </div>
 
@@ -1584,10 +1603,10 @@
             <div class="task-info">
               <h4>Subscribe on YouTube</h4>
               <p>@skill_drop07 • Free mobile tutorials</p>
-              <span class="reward-pill">+25 Coins • +10 XP</span>
+              <span class="reward-pill">+25 Coins • +20 XP</span>
             </div>
           </div>
-          <button id="btnSocialYt" class="btn btn-primary" onclick="completeSocialTask('yt', 'https://youtube.com/@skill_drop07', 25, 10)">Subscribe</button>
+          <button id="btnSocialYt" class="btn btn-primary" onclick="completeSocialTask('yt', 'https://youtube.com/@skill_drop07', 25, 20)">Subscribe</button>
         </div>
       </div>
     </main>
@@ -1631,7 +1650,6 @@
           </div>
         </div>
 
-        <!-- Game 1: Memory Pattern Grid -->
         <div class="card">
           <div class="task-row">
             <div class="task-left">
@@ -1647,7 +1665,6 @@
           </div>
         </div>
 
-        <!-- Game 2: 1v1 Speed Math Dual -->
         <div class="card">
           <div class="task-row">
             <div class="task-left">
@@ -1663,7 +1680,6 @@
           </div>
         </div>
 
-        <!-- Game 3: Odd One Out (New!) -->
         <div class="card">
           <div class="task-row">
             <div class="task-left">
@@ -1679,7 +1695,6 @@
           </div>
         </div>
 
-        <!-- Game 4: Color Reflex Stroop (New!) -->
         <div class="card">
           <div class="task-row">
             <div class="task-left">
@@ -1696,14 +1711,14 @@
         </div>
       </div>
 
-      <!-- SUB-TAB B: FREELANCE SKILL MARKETPLACE (Level 1 Locked -> Level 2 Unlocked!) -->
+      <!-- SUB-TAB B: FREELANCE SKILL MARKETPLACE (Level 1 Locked -> Level 2 / 1,500 XP Unlocked) -->
       <div id="arena-sub-freelance" style="display: none;">
         <div class="card" style="border-color: var(--border-strong); background: var(--emerald-light);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <h4 style="font-size:13.5px;color:var(--emerald);">💼 SkillDrop Freelance Marketplace</h4>
               <p style="font-size:11px;color:var(--text-main);" id="freelanceAccessBanner">
-                Level 2 (200 XP) required to accept orders. Dual Price: ₹150 = 15,000 Coins.
+                Level 2 (1,500 XP) required to accept orders. Dual Price: ₹150 = 15,000 Coins.
               </p>
             </div>
             <button class="btn btn-primary" style="padding:8px 11px;font-size:11px;" onclick="openModal('modal-post-gig')">+ Post Work</button>
@@ -1716,7 +1731,7 @@
       </div>
     </main>
 
-    <!-- VIEW 3: COMMUNITY FEED (PHOTO/VIDEO POSTS), GROUP CHAT & PERSONAL DM (VOICE + PHOTO + TEXT) -->
+    <!-- VIEW 3: COMMUNITY FEED, GROUP CHAT & PERSONAL DM -->
     <main id="view-community" class="view">
       <div class="sec-head" style="margin-top: 2px;">
         <div class="sec-title">💬 Creator Feed & DM</div>
@@ -1744,7 +1759,6 @@
       </div>
 
       <div id="comm-dm" style="display: none;">
-        <!-- Friends List Bar -->
         <div class="card" style="padding: 10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <label style="font-size: 11px; color: var(--text-muted); font-weight: 700;">👥 Friends List & Quick DM:</label>
@@ -1765,20 +1779,19 @@
           </div>
         </div>
 
-        <!-- Text + Photo + Voice Recording DM Controls -->
         <div style="display: flex; gap: 6px; align-items: center;">
           <label class="icon-btn" title="Send Photo" style="flex-shrink:0;">
             📷
             <input type="file" id="dmPhotoInput" accept="image/*" style="display:none;" onchange="sendDmPhoto(this)" />
           </label>
-          <button id="btnRecordVoice" class="icon-btn" title="Hold or Click to Record Voice (15s)" style="flex-shrink:0;" onclick="toggleVoiceRecording()">🎤</button>
+          <button id="btnRecordVoice" class="icon-btn" title="Click to Record Voice (15s)" style="flex-shrink:0;" onclick="toggleVoiceRecording()">🎤</button>
           <input type="text" id="dmMsgInput" class="ref-input" placeholder="Message likhein..." />
           <button class="btn btn-primary" onclick="sendPersonalDm()">Send</button>
         </div>
       </div>
     </main>
 
-    <!-- VIEW 4: WALLET & REDEEM STORE (Coin History Removed from Wallet -> Moved to Profile!) -->
+    <!-- VIEW 4: COMPLETE WALLET & REDEEM STORE (ALL ₹10, ₹25, ₹50 + ₹150 UPI OPTIONS) -->
     <main id="view-wallet" class="view">
       <div class="sec-head" style="margin-top: 2px;">
         <div class="sec-title">🎁 Redeem Gift Cards & UPI</div>
@@ -1786,6 +1799,7 @@
       </div>
 
       <div class="redeem-grid">
+        <!-- Google Play ₹10, ₹25, ₹50 -->
         <div class="redeem-card">
           <div class="brand-svg-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
@@ -1793,6 +1807,90 @@
           <h5>Google Play ₹10</h5>
           <p>1,000 Coins</p>
           <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹10 Redeem Code', 1000)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
+          </div>
+          <h5>Google Play ₹25</h5>
+          <p>2,500 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹25 Redeem Code', 2500)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
+          </div>
+          <h5>Google Play ₹50</h5>
+          <p>5,000 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹50 Redeem Code', 5000)">Redeem</button>
+        </div>
+
+        <!-- Amazon Pay ₹10, ₹25, ₹50 -->
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
+          </div>
+          <h5>Amazon Pay ₹10</h5>
+          <p>1,000 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹10 Gift Card', 1000)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
+          </div>
+          <h5>Amazon Pay ₹25</h5>
+          <p>2,500 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹25 Gift Card', 2500)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
+          </div>
+          <h5>Amazon Pay ₹50</h5>
+          <p>5,000 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
+        </div>
+
+        <!-- Flipkart ₹10, ₹25, ₹50 -->
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: #EFF6FF;">
+            <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
+          </div>
+          <h5>Flipkart ₹10</h5>
+          <p>1,000 Coins</p>
+          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹10 Gift Voucher', 1000)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: #EFF6FF;">
+            <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
+          </div>
+          <h5>Flipkart ₹25</h5>
+          <p>2,500 Coins</p>
+          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
+        </div>
+
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: #EFF6FF;">
+            <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
+          </div>
+          <h5>Flipkart ₹50</h5>
+          <p>5,000 Coins</p>
+          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹50 Gift Voucher', 5000)">Redeem</button>
+        </div>
+
+        <!-- Instant UPI ₹10, ₹25, ₹50, ₹150 -->
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: var(--emerald-light);">
+            <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
+          </div>
+          <h5>Instant UPI ₹10</h5>
+          <p>1,000 Coins</p>
+          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹10 Cash', 1000)">Withdraw</button>
         </div>
 
         <div class="redeem-card">
@@ -1805,15 +1903,6 @@
         </div>
 
         <div class="redeem-card">
-          <div class="brand-svg-wrap">
-            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
-          </div>
-          <h5>Amazon Pay ₹50</h5>
-          <p>5,000 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
-        </div>
-
-        <div class="redeem-card">
           <div class="brand-svg-wrap" style="background: var(--emerald-light);">
             <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
           </div>
@@ -1822,22 +1911,13 @@
           <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹50 Cash', 5000)">Withdraw</button>
         </div>
 
-        <div class="redeem-card" style="border-color: var(--gold); background: #FFFDF7;">
+        <div class="redeem-card" style="grid-column: span 2; border-color: var(--gold); background: #FFFDF7;">
           <div class="brand-svg-wrap" style="background: var(--gold-soft);">
             <span style="font-weight: 900; font-size: 13px; color: #B45309;">UPI VIP</span>
           </div>
-          <h5>Mega UPI ₹150</h5>
+          <h5>Mega UPI ₹150 Cash</h5>
           <p>15,000 Coins</p>
-          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Mega UPI ₹150 Cash', 15000)">Withdraw</button>
-        </div>
-
-        <div class="redeem-card">
-          <div class="brand-svg-wrap" style="background: #EFF6FF;">
-            <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
-          </div>
-          <h5>Flipkart Voucher ₹25</h5>
-          <p>2,500 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
+          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Mega UPI ₹150 Cash', 15000)">Withdraw ₹150 UPI</button>
         </div>
       </div>
 
@@ -1893,22 +1973,22 @@
       </div>
     </main>
 
-    <!-- VIEW 6: PROFILE + LEVEL 1–6 DETAILS + DUAL-TAB (COIN | TRANSACTION) LEDGER -->
+    <!-- VIEW 6: PROFILE (CLICKABLE FULL PROFILE PORTFOLIO + LEVEL 1-6 + COIN | TRANSACTION) -->
     <main id="view-profile" class="view">
-      <!-- Top User Card -->
-      <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px;">
+      <!-- Clickable Profile Card (Tapping Name / Card opens Full Creator Profile Modal!) -->
+      <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; cursor: pointer; border-color: var(--border-strong);" onclick="openFullProfileModal()">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--emerald-light); display: flex; align-items: center; justify-content: center; font-size: 26px; border: 2px solid var(--emerald);" id="profAvatarDisplay">🚀</div>
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--emerald-light); display: flex; align-items: center; justify-content: center; font-size: 28px; border: 2px solid var(--emerald);" id="profAvatarDisplay">🚀</div>
           <div>
-            <h3 id="profNameDisplay" style="font-size: 16px; font-weight: 800;">Guest Creator</h3>
-            <p id="profEmailDisplay" style="font-size: 11.5px; color: var(--text-muted);">Login to sync account</p>
-            <span style="font-size: 10.5px; font-weight: 700; color: var(--emerald);" id="profUidBadge" onclick="copyMyUserId()">ID: GUEST</span>
+            <h3 id="profNameDisplay" style="font-size: 16.5px; font-weight: 800; color: var(--text-main);">Itz Harry <span style="font-size:11px;color:var(--emerald);">↗</span></h3>
+            <p id="profWorkSkillSummary" style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Student • Thumbnail & Video Editor</p>
+            <span style="font-size: 10.5px; font-weight: 700; color: var(--emerald);" id="profUidBadge">ID: GUEST • Tap to view profile</span>
           </div>
         </div>
-        <button class="btn btn-outline" style="padding: 7px 13px;" onclick="openEditProfileModal()">Edit</button>
+        <button class="btn btn-outline" style="padding: 7px 13px;" onclick="event.stopPropagation(); openEditProfileModal();">Edit</button>
       </div>
 
-      <!-- Profile Sub-Tabs: Account & Level Details vs Coin | Transaction Ledger -->
+      <!-- Profile Sub-Tabs: Overview & Levels vs Coin | Transaction Ledger -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" onclick="switchProfileSubTab('overview', this)">👤 Overview & Levels</button>
         <button class="sub-tab-btn" onclick="switchProfileSubTab('ledger', this)">📒 Coin | Transaction</button>
@@ -1920,8 +2000,8 @@
           <div class="settings-left">
             <div class="set-ico" style="background: var(--emerald); color: #fff;">🏅</div>
             <div class="settings-text">
-              <h5>Level 1 to Level 6+ Details & Perks</h5>
-              <p>Check XP roadmap, Freelance unlock & game difficulty</p>
+              <h5>Level 1 to Level 6+ Details & XP</h5>
+              <p>0 XP to 35,000 XP roadmap & Freelance unlock</p>
             </div>
           </div>
           <span class="bonus-tag">VIEW</span>
@@ -1981,7 +2061,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 2: COIN | TRANSACTION LEDGER (MOVED FROM WALLET TO PROFILE) -->
+      <!-- SUB-TAB 2: COIN | TRANSACTION LEDGER -->
       <div id="prof-sub-ledger" style="display: none;">
         <div class="sub-tabs" style="background: #E2E8F0;">
           <button class="sub-tab-btn active" onclick="switchLedgerSide('coin', this)">🪙 Coin History</button>
@@ -2040,32 +2120,250 @@
     </button>
   </nav>
 
+  <!-- MODAL: FULL CLICKABLE CREATOR PROFILE VIEW (DESCRIPTION, BIO, LINK, SKILL, WORK + EDIT) -->
+  <div id="modal-full-profile" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:16px;">👤 Creator Profile Card</h3>
+        <button class="btn btn-outline" style="padding:5px 10px;" onclick="closeModal('modal-full-profile')">×</button>
+      </div>
+
+      <div style="text-align:center;padding:12px;background:var(--emerald-light);border-radius:18px;border:1px solid var(--border-strong);margin-bottom:12px;">
+        <div style="width:68px;height:68px;border-radius:50%;background:#fff;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:34px;border:2.5px solid var(--emerald);" id="fpAvatar">🚀</div>
+        <h2 style="font-size:18px;font-weight:800;" id="fpName">Itz Harry</h2>
+        <div style="font-size:11.5px;color:var(--emerald);font-weight:700;margin-top:2px;" id="fpLevelId">Level 1 • ID: GUEST</div>
+      </div>
+
+      <div class="card" style="padding:11px;font-size:12.5px;">
+        <div style="margin-bottom:8px;">
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:800;text-transform:uppercase;">💼 Work / Profession</span>
+          <div style="font-weight:700;margin-top:2px;" id="fpWork">Student</div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:800;text-transform:uppercase;">⚡ Top Skills</span>
+          <div style="font-weight:700;color:var(--emerald);margin-top:2px;" id="fpSkills">Thumbnail Design, Video Editing</div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:800;text-transform:uppercase;">📝 Bio & Description</span>
+          <div style="margin-top:2px;line-height:1.45;" id="fpBio">Creating high-CTR thumbnails and gaming edits on SkillDrop.</div>
+        </div>
+        <div>
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:800;text-transform:uppercase;">🔗 Portfolio / Social Link</span>
+          <div style="margin-top:2px;" id="fpLinkBox">No link added yet</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modal-full-profile')">Close</button>
+        <button class="btn btn-primary" style="flex:2;" onclick="closeModal('modal-full-profile'); openEditProfileModal();">✏️ Edit Full Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT FULL PROFILE (NAME, WORK, SKILLS, BIO/DESCRIPTION, LINK, UPI) -->
+  <div id="modal-edit-profile" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 10px;">✏️ Edit Creator Profile</h3>
+      <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">Choose Avatar</label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px;">
+        <button class="btn btn-outline av-opt" data-av="🚀">🚀</button>
+        <button class="btn btn-outline av-opt" data-av="🎬">🎬</button>
+        <button class="btn btn-outline av-opt" data-av="🎨">🎨</button>
+        <button class="btn btn-outline av-opt" data-av="✍️">✍️</button>
+        <button class="btn btn-outline av-opt" data-av="🎧">🎧</button>
+        <button class="btn btn-outline av-opt" data-av="🦁">🦁</button>
+      </div>
+      <div class="field"><label>Display Name</label><input type="text" id="editNameInput" placeholder="e.g. Itz Harry" /></div>
+      <div class="field">
+        <label>Work / Status</label>
+        <select id="editWorkInput">
+          <option value="Student">🎓 Student</option>
+          <option value="Full-Time Freelancer">💼 Full-Time Freelancer</option>
+          <option value="Content Creator / YouTuber">🎬 Content Creator / YouTuber</option>
+          <option value="Job / Working Professional">🏢 Job / Working Professional</option>
+          <option value="Business / Entrepreneur">🚀 Business / Entrepreneur</option>
+          <option value="Other">⚡ Other</option>
+        </select>
+      </div>
+      <div class="field"><label>My Skills (Comma separated)</label><input type="text" id="editSkillInput" placeholder="e.g. Thumbnail Design, Video Editing, Script Writing" /></div>
+      <div class="field"><label>Bio & Description</label><textarea id="editBioInput" rows="2" placeholder="Apne kaam aur experience ke baare mein likhein..."></textarea></div>
+      <div class="field"><label>Portfolio / YouTube / Instagram Link</label><input type="url" id="editLinkInput" placeholder="https://youtube.com/@yourchannel" /></div>
+      <div class="field"><label>Saved UPI ID or Gmail for Payouts</label><input type="text" id="editUpiInput" placeholder="yourname@upi" /></div>
+      <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-edit-profile')">Cancel</button>
+        <button class="btn btn-primary" style="flex: 2;" onclick="saveProfileChanges()">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: 30-SECOND WATCH AD WITH × CUT OPTION -->
   <div id="modal-watch-ad" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <span class="reward-pill" style="margin:0;">🎬 Partner Ad Spotlight</span>
-        <button id="btnCloseWatchAdX" class="btn btn-locked" style="width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;" onclick="closeAndClaimWatchAd()">×</button>
+        <button id="btnCloseWatchAdX" class="btn btn-locked" style="width:36px;height:36px;padding:0;border-radius:50%;font-size:18px;" onclick="closeAndClaimWatchAd()">×</button>
       </div>
-      <div style="background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 16px; margin-bottom: 12px;">
-        <div style="font-size: 28px; font-weight: 800; color: var(--emerald);" id="watchModalTimerText">30s</div>
-        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;" id="watchModalSubText">
+      <div style="background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: 16px; padding: 20px; margin-bottom: 12px;">
+        <div style="font-size: 32px; font-weight: 800; color: var(--emerald);" id="watchModalTimerText">30s</div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;" id="watchModalSubText">
           30 second poora hone par upar <strong>×</strong> button dabakar +15 Coins claim karein!
         </p>
-        <button class="btn btn-blue" style="margin-top: 10px;" onclick="window.open(SMARTLINK_URL, '_blank')">Open Partner Page ↗</button>
+        <button class="btn btn-blue" style="margin-top: 12px;" onclick="window.open(SMARTLINK_URL, '_blank')">Open Partner Page ↗</button>
       </div>
-      <div style="width:100%;height:7px;background:var(--bg-soft);border-radius:99px;overflow:hidden;">
+      <div style="width:100%;height:8px;background:var(--bg-soft);border-radius:99px;overflow:hidden;">
         <div id="watchModalProgressBar" style="width:0%;height:100%;background:var(--emerald);transition:width 0.3s linear;"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS & PERKS -->
+  <!-- MODAL: LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH) -->
+  <div id="modal-scratch" class="modal-backdrop">
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div>
+        <h3 style="font-size:18px;margin-bottom:4px;">🎫 Mega Scratch & Win</h3>
+        <p style="font-size: 12px; color: var(--text-muted);" id="scratchStatusText">
+          Kam-az-kam <strong>5 second</strong> tak card ko achhi tarah ghas kar reward unlock karein!
+        </p>
+      </div>
+
+      <div class="scratch-wrap">
+        <div style="font-size: 32px; font-weight: 800; color: #FDE68A;" id="scratchPrizeText">+15 Coins</div>
+        <div style="font-size: 12px; color: #D1FAE5; margin-top: 4px;">Reward Unlocked!</div>
+        <canvas id="scratchCanvas" width="360" height="195"></canvas>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--emerald);margin-bottom:10px;" id="scratchProgressLabel">Scratched: 0% • Time: 0s / 5s</div>
+        <button class="btn btn-outline btn-full" onclick="closeModal('modal-scratch')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REAL SVG CASINO SPIN WHEEL WITH NUMBERS -->
+  <div id="modal-spin" class="modal-backdrop">
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div>
+        <h3 style="font-size:18px;margin-bottom:4px;">🎡 Daily Lucky Spin Wheel</h3>
+        <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted);">5 Free Spins Daily</p>
+      </div>
+
+      <div class="spin-stage">
+        <div class="spin-pointer"></div>
+        <svg id="spinWheelEl" class="spin-svg-wheel" viewBox="0 0 200 200">
+          <!-- 6 Equal 60-degree Slices -->
+          <path d="M100,100 L100,0 A100,100 0 0,1 186.6,50 Z" fill="#135E3D"/>
+          <path d="M100,100 L186.6,50 A100,100 0 0,1 186.6,150 Z" fill="#F59E0B"/>
+          <path d="M100,100 L186.6,150 A100,100 0 0,1 100,200 Z" fill="#2563EB"/>
+          <path d="M100,100 L100,200 A100,100 0 0,1 13.4,150 Z" fill="#7C3AED"/>
+          <path d="M100,100 L13.4,150 A100,100 0 0,1 13.4,50 Z" fill="#059669"/>
+          <path d="M100,100 L13.4,50 A100,100 0 0,1 100,0 Z" fill="#DC2626"/>
+          <!-- Slice Labels -->
+          <text x="132" y="38" fill="#fff" font-size="12" font-weight="800" transform="rotate(30 132 38)">2 🪙</text>
+          <text x="165" y="103" fill="#fff" font-size="12" font-weight="800" transform="rotate(90 165 103)">5 🪙</text>
+          <text x="130" y="166" fill="#fff" font-size="12" font-weight="800" transform="rotate(150 130 166)">10 🪙</text>
+          <text x="64" y="166" fill="#fff" font-size="12" font-weight="800" transform="rotate(210 64 166)">15 🪙</text>
+          <text x="32" y="103" fill="#fff" font-size="12" font-weight="800" transform="rotate(270 32 103)">25 🪙</text>
+          <text x="64" y="38" fill="#fff" font-size="12" font-weight="800" transform="rotate(330 64 38)">50 🪙</text>
+        </svg>
+        <div class="spin-hub-btn">SPIN</div>
+      </div>
+
+      <div>
+        <div id="spinResultText" style="font-size: 16px; font-weight: 800; color: var(--emerald); min-height: 24px; margin-bottom: 10px;"></div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-spin')">Close</button>
+          <button class="btn btn-gold" style="flex: 2;" onclick="spinNow()">🎡 Spin Wheel Now!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LARGE 15-SECOND SPEED MATH RUSH -->
+  <div id="modal-rush" class="modal-backdrop">
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div class="duel-scoreboard">
+        <div style="text-align:left;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">TARGET</div>
+          <div style="font-size:18px;font-weight:800;color:var(--emerald);" id="rushProgressTitle">0 / 3 Solved</div>
+        </div>
+        <div style="background:#FEE2E2;color:#DC2626;padding:6px 14px;border-radius:99px;font-size:16px;font-weight:800;" id="rushTimerBadge">⏱ 15s</div>
+      </div>
+
+      <div style="background:var(--bg-soft);border-radius:20px;padding:28px 14px;margin:10px 0;border:1px solid var(--border-subtle);">
+        <div style="font-size:11px;color:var(--text-muted);font-weight:700;margin-bottom:6px;">SOLVE FAST FOR +15 COINS</div>
+        <div id="rushQuestionBox" style="font-size: 36px; font-weight: 800; color: var(--text-main);">12 + 9 = ?</div>
+      </div>
+
+      <div>
+        <div id="rushOptsRow" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;"></div>
+        <button class="btn btn-outline btn-full" onclick="closeModal('modal-rush')">Exit Rush</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LARGE MIX MOOD QUIZ -->
+  <div id="modal-quiz" class="modal-backdrop">
+    <div class="modal-box game-modal-large">
+      <div id="quizModeStep" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <h3 style="font-size:18px;">🧠 Mix Mood Quiz Arena</h3>
+            <span class="reward-pill" id="quizAvailableRoundsBadge" style="margin: 0;">5 Rounds Left</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+            5 Free Rounds daily — Funny, Shayari & Brain Riddles!
+          </p>
+          <div class="diff-grid">
+            <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
+              <h5>🟢 Easy Mode</h5>
+              <span>+5 Coins / Right</span>
+            </div>
+            <div class="diff-card" style="border-color: #3B82F6;" onclick="startQuizWithMode('medium')">
+              <h5>🔵 Medium Mode</h5>
+              <span>+10 Coins / Right</span>
+            </div>
+            <div class="diff-card" style="border-color: #F59E0B;" onclick="startQuizWithMode('hard')">
+              <h5>🟠 Hard Mode</h5>
+              <span>+15 Coins / Right</span>
+            </div>
+            <div class="diff-card" style="border-color: #EF4444;" onclick="startQuizWithMode('ultra')">
+              <h5>🔥 Ultra Hard</h5>
+              <span>+25 Coins / Right</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 12px; margin-top: 10px; border-color: #FDE68A;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div>
+                <strong style="font-size: 12.5px; color: #B45309;">🔓 Buy +15 Extra Rounds</strong>
+                <p style="font-size: 11px; color: var(--text-muted);">150 Coins kharch karke 15 rounds unlock karein!</p>
+              </div>
+              <button class="btn btn-gold" style="padding: 8px 13px; font-size: 12px;" onclick="buyQuiz15Pack()">150 🪙</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-outline btn-full" style="margin-top: 12px;" onclick="closeModal('modal-quiz')">Close</button>
+      </div>
+
+      <div id="quizPlayStep" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span id="quizModeBadge" class="reward-pill" style="margin: 0;">EASY • FUNNY</span>
+          <span id="quizStepBadge" class="reward-pill" style="margin: 0;">Q 1 / 3</span>
+        </div>
+        <p id="quizQuestionText" style="font-size: 16px; font-weight: 700; line-height: 1.5; margin-bottom: 16px; background:var(--bg-soft); padding:14px; border-radius:14px;"></p>
+        <div id="quizOptionsBox"></div>
+        <button class="btn btn-outline btn-full" style="margin-top: 10px;" onclick="closeModal('modal-quiz')">Exit Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS (0 TO 35,000 XP) -->
   <div id="modal-levels" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 6+ Progress</h3>
       <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">
-        Games khel kar XP badhaein, Freelance Gigs unlock karein aur zyada rewards paein!
+        XP earn karke Level 2 (1,500 XP) par Freelance Gigs unlock karein!
       </p>
       <div id="levelsRoadmapContainer"></div>
       <button class="btn btn-primary btn-full" style="margin-top: 8px;" onclick="closeModal('modal-levels')">Close</button>
@@ -2077,7 +2375,7 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 4px;">💼 Post a Freelance Gig</h3>
       <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-        Budget coins mein lock hoga (e.g. ₹150 = 15,000 Coins). Order complete hone par freelancer ko payment milegi.
+        Budget coins mein lock hoga (e.g. ₹150 = 15,000 Coins).
       </p>
       <div class="field">
         <label>Skill Category</label>
@@ -2094,7 +2392,7 @@
         <input type="text" id="gigTitleInput" placeholder="e.g. Gaming YouTube Thumbnail Needed" />
       </div>
       <div class="field">
-        <label>Budget in Rupees (₹100 = 10,000 Coins | ₹150 = 15,000 Coins)</label>
+        <label>Budget in Rupees (₹150 = 15,000 Coins)</label>
         <input type="number" id="gigBudgetRsInput" value="150" min="50" step="10" />
       </div>
       <div style="display:flex;gap:8px;">
@@ -2104,62 +2402,64 @@
     </div>
   </div>
 
-  <!-- MODAL 1: 1v1 SPEED MATH DUAL (PROGRESSIVE LEVEL) -->
+  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL -->
   <div id="modal-matiks-math" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
+    <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
         <div>
           <div style="font-size: 11px; color: var(--emerald); font-weight: 800;">YOU</div>
-          <div id="mYouScore" style="font-size: 20px; font-weight: 800;">0</div>
+          <div id="mYouScore" style="font-size: 22px; font-weight: 800;">0</div>
         </div>
-        <div style="background: #DBEAFE; color: #1D4ED8; padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 13px;" id="mTimerPill">⏱ 00:40</div>
+        <div style="background: #DBEAFE; color: #1D4ED8; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: 14px;" id="mTimerPill">⏱ 00:40</div>
         <div>
           <div style="font-size: 11px; color: #B45309; font-weight: 800;" id="mBotName">Sero</div>
-          <div id="mBotScore" style="font-size: 20px; font-weight: 800;">0</div>
+          <div id="mBotScore" style="font-size: 22px; font-weight: 800;">0</div>
         </div>
       </div>
 
-      <div id="mHintBadge" style="display: inline-block; background: var(--gold-soft); color: #B45309; padding: 4px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">
-        Solve fast!
+      <div>
+        <div id="mHintBadge" style="display: inline-block; background: var(--gold-soft); color: #B45309; padding: 4px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">
+          Solve fast!
+        </div>
+        <div id="mEqDisplay" style="font-size: 40px; font-weight: 800; line-height: 1.15; margin: 6px 0; color: var(--text-main);">
+          21<br>+ 7
+        </div>
+        <div class="matiks-ans-box" id="mAnsBox"><span style="color: #2563EB;">|</span></div>
       </div>
 
-      <div id="mEqDisplay" style="font-size: 36px; font-weight: 800; line-height: 1.15; margin: 6px 0; color: var(--text-main);">
-        21<br>+ 7
+      <div>
+        <div class="matiks-numpad">
+          <button class="m-key" onclick="mPressNum('1')">1</button>
+          <button class="m-key" onclick="mPressNum('2')">2</button>
+          <button class="m-key" onclick="mPressNum('3')">3</button>
+          <button class="m-key" onclick="mPressNum('4')">4</button>
+          <button class="m-key" onclick="mPressNum('5')">5</button>
+          <button class="m-key" onclick="mPressNum('6')">6</button>
+          <button class="m-key" onclick="mPressNum('7')">7</button>
+          <button class="m-key" onclick="mPressNum('8')">8</button>
+          <button class="m-key" onclick="mPressNum('9')">9</button>
+          <button class="m-key" style="color: var(--danger);" onclick="mClearInput()">C</button>
+          <button class="m-key" onclick="mPressNum('0')">0</button>
+          <button class="m-key" onclick="mBackspace()">⌫</button>
+        </div>
+        <button class="btn btn-outline btn-full" onclick="closeMatiksMath()">Exit Match</button>
       </div>
-
-      <div class="matiks-ans-box" id="mAnsBox"><span style="color: #2563EB;">|</span></div>
-
-      <div class="matiks-numpad">
-        <button class="m-key" onclick="mPressNum('1')">1</button>
-        <button class="m-key" onclick="mPressNum('2')">2</button>
-        <button class="m-key" onclick="mPressNum('3')">3</button>
-        <button class="m-key" onclick="mPressNum('4')">4</button>
-        <button class="m-key" onclick="mPressNum('5')">5</button>
-        <button class="m-key" onclick="mPressNum('6')">6</button>
-        <button class="m-key" onclick="mPressNum('7')">7</button>
-        <button class="m-key" onclick="mPressNum('8')">8</button>
-        <button class="m-key" onclick="mPressNum('9')">9</button>
-        <button class="m-key" style="color: var(--danger);" onclick="mClearInput()">C</button>
-        <button class="m-key" onclick="mPressNum('0')">0</button>
-        <button class="m-key" onclick="mBackspace()">⌫</button>
-      </div>
-
-      <button class="btn btn-outline btn-full" onclick="closeMatiksMath()">Exit Match</button>
     </div>
   </div>
 
-  <!-- MODAL 2: MEMORY PATTERN GRID (LEVEL 1-3 = 6 TILES, LEVEL 4-7 = 7 TILES, ETC.) -->
+  <!-- MODAL 2: LARGE MEMORY PATTERN GRID -->
   <div id="modal-memory-grid" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <span class="reward-pill" style="margin: 0;">Level <span id="memLvlDisplay">1</span></span>
-        <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Rounds: <span id="memPtsDisplay">0</span></span>
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span class="reward-pill" style="margin: 0;">Level <span id="memLvlDisplay">1</span></span>
+          <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Rounds: <span id="memPtsDisplay">0</span></span>
+        </div>
+        <div id="memPromptPill" style="background: #EFF6FF; color: #1D4ED8; padding: 9px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700; margin-bottom: 6px;">
+          Remember the glowing tiles...
+        </div>
+        <div id="memTapsCounter" style="font-size: 14px; font-weight: 700; color: var(--text-muted);">0 / 6 taps</div>
       </div>
-
-      <div id="memPromptPill" style="background: #EFF6FF; color: #1D4ED8; padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-        Remember the glowing tiles...
-      </div>
-      <div id="memTapsCounter" style="font-size: 13px; font-weight: 700; color: var(--text-muted);">0 / 6 taps</div>
 
       <div class="mem-grid-board" id="memGridBoard"></div>
 
@@ -2167,30 +2467,42 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ODD ONE OUT (PROGRESSIVE LEVEL DIFFICULTY) -->
+  <!-- MODAL 3: LARGE ODD ONE OUT -->
   <div id="modal-odd-one" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="reward-pill" style="margin:0;">Score: <span id="oddScoreVal">0</span></span>
-        <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;" id="oddTimerVal">⏱ 15s</span>
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="oddScoreVal">0</span></span>
+          <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="oddTimerVal">⏱ 15s</span>
+        </div>
+        <h4 style="font-size:16px;">🔍 Spot the Odd Icon Fast!</h4>
       </div>
-      <h4 style="font-size:14px;margin-bottom:4px;">🔍 Spot the Odd Icon Fast!</h4>
+
       <div class="odd-grid" id="oddGridBoard"></div>
+
       <button class="btn btn-outline btn-full" onclick="closeOddOneOut()">Exit Game</button>
     </div>
   </div>
 
-  <!-- MODAL 4: COLOR REFLEX STROOP (PROGRESSIVE LEVEL DIFFICULTY) -->
+  <!-- MODAL 4: LARGE COLOR REFLEX STROOP -->
   <div id="modal-color-reflex" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="reward-pill" style="margin:0;">Score: <span id="colorScoreVal">0</span></span>
-        <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;" id="colorTimerVal">⏱ 15s</span>
+    <div class="modal-box game-modal-large" style="text-align: center;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="colorScoreVal">0</span></span>
+          <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="colorTimerVal">⏱ 15s</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);">Tap the <strong>INK COLOR</strong> of the word below (ignore text!):</p>
       </div>
-      <p style="font-size:11.5px;color:var(--text-muted);">Select the <strong>INK COLOR</strong> of the word below (ignore text!):</p>
-      <div id="colorWordDisplay" style="font-size:34px;font-weight:800;margin:14px 0;letter-spacing:1px;">RED</div>
-      <div class="color-btn-grid" id="colorChoicesGrid"></div>
-      <button class="btn btn-outline btn-full" onclick="closeColorReflex()">Exit Game</button>
+
+      <div style="background:var(--bg-soft);border-radius:20px;padding:30px 12px;border:1px solid var(--border-subtle);">
+        <div id="colorWordDisplay" style="font-size:44px;font-weight:800;letter-spacing:2px;">RED</div>
+      </div>
+
+      <div>
+        <div class="color-btn-grid" id="colorChoicesGrid"></div>
+        <button class="btn btn-outline btn-full" onclick="closeColorReflex()">Exit Game</button>
+      </div>
     </div>
   </div>
 
@@ -2263,7 +2575,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NEW COMMUNITY POST (TEXT + COMPRESSED PHOTO UPLOAD) -->
+  <!-- MODAL: NEW COMMUNITY POST -->
   <div id="modal-new-post" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="margin-bottom: 6px;">✍️ Post Photo / Portfolio / Update</h3>
@@ -2271,7 +2583,7 @@
         Apna thumbnail sample, video link ya creator update share karein!
       </p>
       <div class="field">
-        <textarea id="newPostText" rows="3" placeholder="Apni post likhein... (e.g. Made this gaming thumbnail — DM for ₹150 orders!)"></textarea>
+        <textarea id="newPostText" rows="3" placeholder="Apni post likhein..."></textarea>
       </div>
       <div class="field">
         <label>Attach Photo / Sample (Optional)</label>
@@ -2280,105 +2592,6 @@
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-new-post')">Cancel</button>
         <button class="btn btn-primary" style="flex: 2;" onclick="publishCommunityPost()">Publish Post</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: SCRATCH CARD -->
-  <div id="modal-scratch" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <h3 style="margin-bottom: 4px;">🎫 Scratch & Win Coins</h3>
-      <p style="font-size: 12px; color: var(--text-muted);">Ungli se poora silver card ghas kar reward dekhein!</p>
-      <div class="scratch-wrap">
-        <div style="font-size: 26px; font-weight: 800; color: #FDE68A;" id="scratchPrizeText">+15 Coins</div>
-        <div style="font-size: 11px; color: #D1FAE5;">Added to Wallet!</div>
-        <canvas id="scratchCanvas" width="240" height="120"></canvas>
-      </div>
-      <button class="btn btn-outline btn-full" onclick="closeModal('modal-scratch')">Close</button>
-    </div>
-  </div>
-
-  <!-- MODAL: LUCKY SPIN WHEEL -->
-  <div id="modal-spin" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <h3 style="margin-bottom: 4px;">🎡 Daily Lucky Spin</h3>
-      <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">5 Free Spins Daily</p>
-      <div class="wheel-ring" id="spinWheelEl">
-        <div class="wheel-center">🪙</div>
-      </div>
-      <div id="spinResultText" style="font-size: 14px; font-weight: 800; color: var(--emerald); min-height: 22px; margin-bottom: 10px;"></div>
-      <div style="display: flex; gap: 8px;">
-        <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-spin')">Close</button>
-        <button class="btn btn-gold" style="flex: 2;" onclick="spinNow()">Spin Now!</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: 15-SECOND MATH RUSH -->
-  <div id="modal-rush" class="modal-backdrop">
-    <div class="modal-box" style="text-align: center;">
-      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-        <h3>⏱️ 15s Speed Math Rush</h3>
-        <span class="reward-pill" id="rushTimerBadge" style="margin: 0;">15s</span>
-      </div>
-      <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">3 sahi jawab dein aur +15 Coins jeetein!</p>
-      <div id="rushQuestionBox" style="font-size: 22px; font-weight: 800; color: var(--emerald); margin: 12px 0;">12 + 9 = ?</div>
-      <div id="rushOptsRow" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;"></div>
-      <button class="btn btn-outline btn-full" onclick="closeModal('modal-rush')">Close</button>
-    </div>
-  </div>
-
-  <!-- MODAL: MIX MOOD QUIZ (5 FREE ROUNDS + 15 ROUNDS BUY) -->
-  <div id="modal-quiz" class="modal-backdrop">
-    <div class="modal-box">
-      <div id="quizModeStep">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-          <h3>🧠 Mix Mood Quiz</h3>
-          <span class="reward-pill" id="quizAvailableRoundsBadge" style="margin: 0;">5 Rounds Left</span>
-        </div>
-        <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px;">
-          5 Free Rounds daily — Funny, Shayari & Brain Riddles!
-        </p>
-        <div class="diff-grid">
-          <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
-            <h5>🟢 Easy Mode</h5>
-            <span>+5 Coins / Right</span>
-          </div>
-          <div class="diff-card" style="border-color: #3B82F6;" onclick="startQuizWithMode('medium')">
-            <h5>🔵 Medium Mode</h5>
-            <span>+10 Coins / Right</span>
-          </div>
-          <div class="diff-card" style="border-color: #F59E0B;" onclick="startQuizWithMode('hard')">
-            <h5>🟠 Hard Mode</h5>
-            <span>+15 Coins / Right</span>
-          </div>
-          <div class="diff-card" style="border-color: #EF4444;" onclick="startQuizWithMode('ultra')">
-            <h5>🔥 Ultra Hard</h5>
-            <span>+25 Coins / Right</span>
-          </div>
-        </div>
-
-        <div class="card" style="padding: 10px; margin-top: 8px; border-color: #FDE68A;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div>
-              <strong style="font-size: 12px; color: #B45309;">🔓 Buy +15 Extra Rounds</strong>
-              <p style="font-size: 10.5px; color: var(--text-muted);">150 Coins kharch karke 15 rounds unlock karein!</p>
-            </div>
-            <button class="btn btn-gold" style="padding: 7px 11px; font-size: 11px;" onclick="buyQuiz15Pack()">150 🪙</button>
-          </div>
-        </div>
-
-        <button class="btn btn-outline btn-full" style="margin-top: 6px;" onclick="closeModal('modal-quiz')">Close</button>
-      </div>
-
-      <div id="quizPlayStep" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span id="quizModeBadge" class="reward-pill" style="margin: 0;">EASY • FUNNY</span>
-          <span id="quizStepBadge" class="reward-pill" style="margin: 0;">Q 1 / 3</span>
-        </div>
-        <p id="quizQuestionText" style="font-size: 13.5px; font-weight: 700; line-height: 1.48; margin-bottom: 12px;"></p>
-        <div id="quizOptionsBox"></div>
-        <button class="btn btn-outline btn-full" style="margin-top: 6px;" onclick="closeModal('modal-quiz')">Exit Quiz</button>
       </div>
     </div>
   </div>
@@ -2393,7 +2606,7 @@
         <input type="text" id="redeemTargetInput" placeholder="yourname@gmail.com / name@upi" />
       </div>
       <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
-        Verification ke baad 24–48 ghante mein aapka payout "Profile → Coin | Transaction" mein update ho jayega.
+        Approve hone ke baad aapka naam Live Payouts ticker mein aur code "Profile → Coin | Transaction" mein update ho jayega.
       </p>
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-redeem')">Cancel</button>
@@ -2409,11 +2622,11 @@
       <div style="font-size: 12px; line-height: 1.5;">
         <div class="card" style="padding: 10px;">
           <strong>💼 Freelance Marketplace Live (Level 2+):</strong><br/>
-          200 XP (Level 2) poora karke Thumbnail Design, Video Editing & Script orders accept karein!
+          1,500 XP (Level 2) poora karke Thumbnail Design, Video Editing & Script orders accept karein!
         </div>
         <div class="card" style="padding: 10px;">
-          <strong>💸 New Payouts Added:</strong><br/>
-          ₹50 Amazon Gift Card (5,000 Coins) aur ₹150 Mega UPI (15,000 Coins) ab live hain!
+          <strong>💸 All Payouts Active:</strong><br/>
+          Google Play, Amazon Pay, Flipkart (₹10, ₹25, ₹50) aur Instant UPI (₹10, ₹25, ₹50, ₹150) ab live hain!
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-notif')">Got It</button>
@@ -2425,9 +2638,9 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 10px;">📘 How SkillDrop Works & Rules</h3>
       <div style="font-size: 12px; line-height: 1.55; color: var(--text-main);">
-        <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 UPI • 5,000 Coins = ₹50 Amazon/UPI • 15,000 Coins = ₹150 UPI.</p>
-        <p style="margin-bottom: 8px;"><strong>2. Freelance Marketplace:</strong><br/>Level 1 par freelance locked rehta hai. Level 2 (200 XP) unlock hone par aap Thumbnail, Video Editing aur Script orders kar sakte hain (13% platform fee).</p>
-        <p style="margin-bottom: 8px;"><strong>3. 12:00 AM IST Reset:</strong><br/>Har raat 12:00 AM IST par daily tasks, 5/5 spin & scratch, aur 5 free quiz rounds automatic refresh hote hain.</p>
+        <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI.</p>
+        <p style="margin-bottom: 8px;"><strong>2. Freelance Marketplace:</strong><br/>Level 1 par freelance locked rehta hai. Level 2 (1,500 XP) unlock hone par aap Thumbnail, Video Editing aur Script orders kar sakte hain.</p>
+        <p style="margin-bottom: 8px;"><strong>3. 12:00 AM IST Reset:</strong><br/>Har raat 12:00 AM IST par daily tasks, 5/5 spin & scratch, 15/15 watch ads, aur 5 free quiz rounds automatic refresh hote hain.</p>
       </div>
       <button class="btn btn-primary btn-full" style="margin-top: 10px;" onclick="closeModal('modal-rules')">Close</button>
     </div>
@@ -2439,7 +2652,7 @@
       <h3 style="margin-bottom: 10px;">⚖️ Terms & Anti-Cheat Policy</h3>
       <div style="font-size: 11.5px; line-height: 1.55; color: var(--text-muted);">
         <p style="margin-bottom: 8px;">• Ek device par sirf ek hi account allowed hai. Referral bonus tabhi milega jab invited friend kam-az-kam 2 games khele.</p>
-        <p style="margin-bottom: 8px;">• Freelance deals sirf SkillDrop Escrow mein karein. Bahar direct payment karne par platform zimmedar nahi hoga.</p>
+        <p style="margin-bottom: 8px;">• Freelance deals sirf SkillDrop Escrow mein karein.</p>
       </div>
       <button class="btn btn-outline btn-full" style="margin-top: 10px;" onclick="closeModal('modal-terms')">I Agree</button>
     </div>
@@ -2450,36 +2663,13 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 6px;">🚀 Join SkillDrop</h3>
       <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Login karein apni Unique ID (SD-XXXXX) aur Coins save karne ke liye.</p>
-      <div class="field"><label>Full Name</label><input type="text" id="authName" placeholder="e.g. Harry" /></div>
+      <div class="field"><label>Full Name</label><input type="text" id="authName" placeholder="e.g. Itz Harry" /></div>
       <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@gmail.com" /></div>
       <div class="field"><label>Password</label><input type="password" id="authPass" placeholder="Min 6 characters" /></div>
       <div class="field"><label>Referral Code (Optional)</label><input type="text" id="authRefInput" placeholder="e.g. ITZH-152" /></div>
       <button class="btn btn-primary btn-full" style="margin-bottom: 8px;" onclick="loginWithEmail()">Continue with Email</button>
       <button class="btn btn-outline btn-full" style="margin-bottom: 8px;" onclick="loginWithGoogle()">Continue with Google</button>
       <button class="btn btn-outline btn-full" onclick="closeModal('modal-auth')">Cancel</button>
-    </div>
-  </div>
-
-  <!-- MODAL: EDIT PROFILE -->
-  <div id="modal-edit-profile" class="modal-backdrop">
-    <div class="modal-box">
-      <h3 style="margin-bottom: 10px;">✏️ Edit Creator Profile</h3>
-      <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">Choose Avatar</label>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px;">
-        <button class="btn btn-outline av-opt" data-av="🚀">🚀</button>
-        <button class="btn btn-outline av-opt" data-av="🎬">🎬</button>
-        <button class="btn btn-outline av-opt" data-av="🎨">🎨</button>
-        <button class="btn btn-outline av-opt" data-av="✍️">✍️</button>
-        <button class="btn btn-outline av-opt" data-av="🎧">🎧</button>
-        <button class="btn btn-outline av-opt" data-av="🦁">🦁</button>
-      </div>
-      <div class="field"><label>Display Name</label><input type="text" id="editNameInput" /></div>
-      <div class="field"><label>My Skills (e.g. Thumbnail Maker, Video Editor)</label><input type="text" id="editBioInput" /></div>
-      <div class="field"><label>Saved UPI ID or Gmail for Payouts</label><input type="text" id="editUpiInput" /></div>
-      <div style="display: flex; gap: 8px; margin-top: 10px;">
-        <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-edit-profile')">Cancel</button>
-        <button class="btn btn-primary" style="flex: 2;" onclick="saveProfileChanges()">Save Profile</button>
-      </div>
     </div>
   </div>
 
@@ -2499,7 +2689,6 @@
       </div>
 
       <div id="adminDashboardContent" style="display: none;">
-        <!-- Founder Commission Vault -->
         <div class="card" style="background: linear-gradient(135deg, #135E3D, #0D442B); color: #fff;">
           <div style="font-size: 11px; color: #A7F3D0; font-weight: 700;">💰 FOUNDER COMMISSION VAULT (FREELANCE + AFFILIATE)</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -2522,7 +2711,6 @@
           </div>
         </div>
 
-        <!-- Add Affiliate / EarnKaro Link -->
         <div class="card" style="font-size: 12px;">
           <strong>🔗 Add Affiliate / EarnKaro Offer:</strong>
           <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; margin-top: 6px;">
@@ -2533,9 +2721,8 @@
           <button class="btn btn-primary btn-full" style="margin-top: 6px;" onclick="adminAddAffiliateOffer()">Publish Affiliate Offer</button>
         </div>
 
-        <!-- Pending Freelance Gigs Approval -->
         <div class="card" style="font-size: 12px;">
-          <strong>💼 Submitted Freelance Orders (Release & Take Commission):</strong>
+          <strong>💼 Submitted Freelance Orders:</strong>
           <div id="admGigsBox" style="margin-top: 6px; max-height: 150px; overflow-y: auto;">Loading...</div>
         </div>
 
@@ -2583,7 +2770,7 @@
     </div>
   </div>
 
-  <!-- Firebase & Complete SkillDrop v2 Master Logic -->
+  <!-- Firebase & Complete SkillDrop v3.0 Master Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -2641,10 +2828,13 @@
 
     let userData = {
       uniqueId: "",
-      name: "Guest Creator",
+      name: "Itz Harry",
       email: "",
       avatar: "🚀",
-      bio: "Thumbnail Designer & Creator",
+      work: "Student",
+      skills: "Thumbnail Design, Video Editing",
+      bio: "Creating high-CTR thumbnails and gaming edits on SkillDrop.",
+      portfolioLink: "",
       upi: "",
       coins: 0,
       xp: 0,
@@ -2682,13 +2872,14 @@
       banned: false
     };
 
+    // EXACT XP SCALE MATCHING YOUR EXISTING APP (LEVEL 6 = 35,000 XP!)
     const LEVELS = [
-      { lvl: 1, name: "Rookie", minXp: 0, perk: "Arena Games (Easy), 50-Coin Hourly Box & Daily Streak" },
-      { lvl: 2, name: "Hustler", minXp: 200, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
-      { lvl: 3, name: "Challenger", minXp: 500, perk: "+1 Extra Coin on Arena wins + Medium Difficulty Games" },
-      { lvl: 4, name: "Strategist", minXp: 1000, perk: "Pro Freelance Orders (₹150–₹500) + Hard Grid Mode" },
-      { lvl: 5, name: "Champion", minXp: 2000, perk: "+2 Extra Coins on Arena wins + Top-10 Leaderboard Highlight" },
-      { lvl: 6, name: "Grandmaster", minXp: 3500, perk: "👑 VIP Partner Badge + Priority Instant Payouts + Master Games" }
+      { lvl: 1, name: "Starter", minXp: 0, perk: "Arena Games (Easy), 50-Coin Hourly Box & Daily Streak" },
+      { lvl: 2, name: "Explorer", minXp: 1500, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
+      { lvl: 3, name: "Junior Creator", minXp: 4500, perk: "+1 Extra Coin on Arena wins + Medium Difficulty Grids" },
+      { lvl: 4, name: "Pro Creator", minXp: 10000, perk: "Pro Freelance Orders (₹150–₹500) + Hard Grid Mode" },
+      { lvl: 5, name: "Elite Studio", minXp: 20000, perk: "+2 Extra Coins on Arena wins + Top-10 Leaderboard Highlight" },
+      { lvl: 6, name: "Verified Partner", minXp: 35000, perk: "👑 VIP Partner Badge + Priority Instant Payouts + Master Games" }
     ];
 
     const STREAK_REWARDS = [10, 20, 25, 30, 40, 50, 100];
@@ -2744,6 +2935,21 @@
     }
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
+
+    // LIVE APPROVED PAYOUTS TICKER (ONLY SHOWS REAL APPROVED WITHDRAWALS!)
+    async function loadLiveApprovedTicker() {
+      const tickerEl = document.getElementById("liveTickerText");
+      try {
+        const snap = await getDocs(query(collection(db, "payouts"), where("status", "==", "approved"), limit(15)));
+        if (!snap.empty) {
+          const items = [];
+          snap.forEach(d => items.push(d.data()));
+          items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          const textStr = items.map(p => `🎉 ${p.name} redeemed ${p.item} ✅`).join("   •   ");
+          tickerEl.textContent = textStr;
+        }
+      } catch (e) {}
+    }
 
     function playCoinSound() {
       if (!soundEnabled) return;
@@ -2811,6 +3017,24 @@
       document.getElementById(id).classList.add("open");
     };
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+    // FULL CLICKABLE PROFILE PORTFOLIO MODAL
+    window.openFullProfileModal = () => {
+      const lvlObj = computeLevel(userData.xp || 0);
+      document.getElementById("fpAvatar").textContent = userData.avatar || "🚀";
+      document.getElementById("fpName").textContent = userData.name || "Itz Harry";
+      document.getElementById("fpLevelId").textContent = `Level ${lvlObj.lvl} (${lvlObj.name}) • ID: ${userData.uniqueId || "GUEST"}`;
+      document.getElementById("fpWork").textContent = userData.work || "Student";
+      document.getElementById("fpSkills").textContent = userData.skills || "Thumbnail Design, Video Editing";
+      document.getElementById("fpBio").textContent = userData.bio || "Creating high-CTR thumbnails and gaming edits on SkillDrop.";
+      const linkBox = document.getElementById("fpLinkBox");
+      if (userData.portfolioLink && userData.portfolioLink.trim()) {
+        linkBox.innerHTML = `<a href="${userData.portfolioLink}" target="_blank" style="color:var(--emerald);font-weight:700;word-break:break-all;">${userData.portfolioLink} ↗</a>`;
+      } else {
+        linkBox.innerHTML = `<span style="color:var(--text-muted);">No link added yet — click Edit Full Profile to add!</span>`;
+      }
+      openModal("modal-full-profile");
+    };
 
     window.switchTab = (viewId, btnEl) => {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -2940,7 +3164,7 @@
         return `<div class="card" style="padding:11px;border-color:${isCurrent ? 'var(--emerald)' : 'var(--border-subtle)'};background:${isCurrent ? 'var(--emerald-light)' : '#fff'};">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
             <strong style="font-size:13px;color:var(--text-main);">Level ${item.lvl} • ${item.name}</strong>
-            <span class="reward-pill" style="margin:0;">${item.minXp} XP ${isUnlocked ? '✅' : '🔒'}</span>
+            <span class="reward-pill" style="margin:0;">${item.minXp.toLocaleString()} XP ${isUnlocked ? '✅' : '🔒'}</span>
           </div>
           <p style="font-size:11.5px;color:var(--text-muted);">${item.perk}</p>
         </div>`;
@@ -2971,7 +3195,7 @@
 
       const uidStr = userData.uniqueId || "GUEST";
       document.getElementById("heroUserIdPill").textContent = `ID: ${uidStr} • Copy`;
-      document.getElementById("profUidBadge").textContent = `ID: ${uidStr}`;
+      document.getElementById("profUidBadge").textContent = `ID: ${uidStr} • Tap to open profile`;
       document.getElementById("appealModalUidLabel").textContent = `Your User ID: ${uidStr}`;
 
       const coins = Number(userData.coins) || 0;
@@ -2996,10 +3220,10 @@
       document.getElementById("arenaOddDesc").textContent = `${specs.oddLabel} • Spot odd icon fast!`;
       document.getElementById("arenaColorDesc").textContent = `${specs.colorLabel} • Tap ink color!`;
 
-      // Freelance Access Banner (Level 1 Locked -> Level 2 Unlocked)
+      // Freelance Access Banner (Level 1 Locked -> Level 2 / 1,500 XP Unlocked)
       const flBanner = document.getElementById("freelanceAccessBanner");
       if (lvlObj.lvl < 2 && !isOwner) {
-        flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (200 XP)</strong> to accept Thumbnail, Video & Script orders.`;
+        flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (1,500 XP)</strong> to accept Thumbnail, Video & Script orders.`;
       } else {
         flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
@@ -3028,10 +3252,10 @@
         return `<div class="streak-day ${isDone ? 'claimed' : ''} ${isToday ? 'today' : ''}">D${dNum}<strong>+${rew}</strong></div>`;
       }).join("");
 
-      // Watch Ad 10/Day
+      // Watch Ad 15/15 Daily Limit
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 10 • +15 Coins & +5 XP`;
-      if (watchedToday >= 10) markBtnDone("btnWatchAd", "10/10 ✓");
+      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 15 • +15 Coins & +15 XP`;
+      if (watchedToday >= 15) markBtnDone("btnWatchAd", "15/15 ✓");
 
       // Scratch 5/5, Spin 5/5, Rush 3/3, Quiz 5 Free
       const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0));
@@ -3064,15 +3288,15 @@
       if (done.ig) markBtnDone("btnSocialIg", "Followed ✓");
       if (done.yt) markBtnDone("btnSocialYt", "Subscribed ✓");
 
-      // Referral & Profile
+      // Referral & Profile Card
       const code = userData.refCode || "LOGIN-FIRST";
       document.getElementById("myRefLinkInput").value = `https://harrybk90.github.io/SkillDrop-/?ref=${code}`;
       document.getElementById("refCountStat").textContent = userData.refCount || 0;
       document.getElementById("refCoinsStat").textContent = `${userData.refCoins || 0} 🪙`;
 
       document.getElementById("profAvatarDisplay").textContent = userData.avatar || "🚀";
-      document.getElementById("profNameDisplay").textContent = userData.name || "Guest Creator";
-      document.getElementById("profEmailDisplay").textContent = userData.email || "Login to sync account";
+      document.getElementById("profNameDisplay").innerHTML = `${userData.name || "Itz Harry"} <span style="font-size:11px;color:var(--emerald);">↗</span>`;
+      document.getElementById("profWorkSkillSummary").textContent = `${userData.work || "Student"} • ${userData.skills || "Creator"}`;
       document.getElementById("soundToggleCheckbox").checked = soundEnabled;
     }
 
@@ -3120,7 +3344,6 @@
         await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
         await logPassbook(reasonLabel, `+${coinsToAdd} 🪙`);
 
-        // Anti-Cheat Referral Reward Check: Trigger +100 Coins to referrer once invited friend plays 2 games!
         if (userData.referredBy && !userData.refRewarded && userData.gamesPlayedTotal >= 2) {
           userData.refRewarded = true;
           await setDoc(doc(db, "users", currentUser.uid), { refRewarded: true }, { merge: true });
@@ -3132,7 +3355,7 @@
             if (newCount === 5) bonus += 200;
             if (newCount === 10) bonus += 500;
             await updateDoc(doc(db, "users", docSnap.id), {
-              refCount: increment(1), refCoins: increment(bonus), coins: increment(bonus), xp: increment(20)
+              refCount: increment(1), refCoins: increment(bonus), coins: increment(bonus), xp: increment(50)
             });
           });
         } else if (userData.referredBy && userData.refRewarded && coinsToAdd >= 10) {
@@ -3155,7 +3378,7 @@
       const count = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
       if (count < 5) return showToast("Complete 5 tasks/games first!");
       if (userData.comboDate === today && userData.comboClaimedToday) return showToast("Already claimed today!");
-      await awardReward(30, 10, "Daily 5-Task Claim Bonus", null, { comboClaimedToday: true }, false);
+      await awardReward(30, 25, "Daily 5-Task Claim Bonus", null, { comboClaimedToday: true }, false);
     };
 
     // 7-Day Daily Check-In
@@ -3165,16 +3388,16 @@
       if (String(userData.lastDailyDate || "").slice(0, 10) === today) return showToast("Aaj ka Daily Check-In already claimed!");
       const nextDay = ((Number(userData.streakDay) || 0) % 7) + 1;
       const rewardCoins = STREAK_REWARDS[nextDay - 1] || 10;
-      await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
+      await awardReward(rewardCoins, 25, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // 30-SECOND WATCH AD WITH × CLOSE BUTTON + 30-SECOND COOLDOWN
+    // 30-SECOND WATCH AD (15 / 15 DAILY + × CLOSE + 30S COOLDOWN)
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      if (watchedToday >= 10) return showToast("Daily limit (10/10) reached!");
+      if (watchedToday >= 15) return showToast("Daily limit (15/15) reached!");
       const now = Date.now();
       if (now < watchCooldownUntil) return showToast(`Next ad in ${Math.ceil((watchCooldownUntil - now) / 1000)}s!`);
 
@@ -3213,11 +3436,10 @@
 
       const today = getISTDateStr();
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      await awardReward(15, 5, "Watch Ad (30s Spotlight)", null, {
+      await awardReward(15, 15, "Watch Ad (30s Spotlight)", null, {
         watchDate: today, watchCountToday: watchedToday + 1
       });
 
-      // Start 30-second cooldown for next ad
       watchCooldownUntil = Date.now() + 30000;
       const btn = document.getElementById("btnWatchAd");
       const badge = document.getElementById("watchCooldownBadge");
@@ -3236,7 +3458,126 @@
       }, 1000);
     };
 
-    // GAME 1: 1v1 SPEED MATH DUAL (UNLIMITED + PROGRESSIVE LEVEL)
+    // LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH REQUIREMENT!)
+    let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
+    window.openScratchModal = () => {
+      if (!currentUser) return openModal("modal-auth");
+      const today = getISTDateStr();
+      const used = userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0;
+      if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
+
+      scratchStrokes = 0; scratchAwarded = false; scratchStartTime = 0;
+      const prizes = [5, 10, 12, 15, 20];
+      currentScratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
+      document.getElementById("scratchPrizeText").textContent = `+${currentScratchPrize} Coins`;
+      document.getElementById("scratchProgressLabel").textContent = "Scratched: 0% • Time: 0s / 5s";
+
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#CBD5E1");
+      grad.addColorStop(1, "#94A3B8");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 18px Plus Jakarta Sans";
+      ctx.textAlign = "center";
+      ctx.fillText("RUB FOR 5 SECONDS TO UNLOCK 🪙", canvas.width / 2, canvas.height / 2 + 6);
+
+      clearInterval(scratchTimerIv);
+      scratchTimerIv = setInterval(() => {
+        if (scratchStartTime > 0 && !scratchAwarded) {
+          const elapsedSec = Math.min(5, Math.floor((Date.now() - scratchStartTime) / 1000));
+          const pct = Math.min(100, Math.round((scratchStrokes / 65) * 100));
+          document.getElementById("scratchProgressLabel").textContent = `Scratched: ${pct}% • Time: ${elapsedSec}s / 5s`;
+          if (elapsedSec >= 5 && pct >= 75 && !scratchAwarded) {
+            finalizeScratchReward(ctx, canvas, today, used);
+          }
+        }
+      }, 300);
+
+      const scratchMove = (e) => {
+        e.preventDefault();
+        if (scratchAwarded) return;
+        if (scratchStartTime === 0) scratchStartTime = Date.now();
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches ? e.touches[0] : e;
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc((touch.clientX - rect.left) * scaleX, (touch.clientY - rect.top) * scaleY, 24, 0, Math.PI * 2);
+        ctx.fill();
+        scratchStrokes++;
+
+        const elapsedSec = Math.floor((Date.now() - scratchStartTime) / 1000);
+        const pct = Math.min(100, Math.round((scratchStrokes / 65) * 100));
+        document.getElementById("scratchProgressLabel").textContent = `Scratched: ${pct}% • Time: ${Math.min(5, elapsedSec)}s / 5s`;
+
+        if (elapsedSec >= 5 && pct >= 75 && !scratchAwarded) {
+          finalizeScratchReward(ctx, canvas, today, used);
+        }
+      };
+      canvas.ontouchmove = scratchMove;
+      canvas.onmousemove = (e) => { if (e.buttons === 1) scratchMove(e); };
+      openModal("modal-scratch");
+    };
+
+    async function finalizeScratchReward(ctx, canvas, today, used) {
+      scratchAwarded = true;
+      clearInterval(scratchTimerIv);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("scratchProgressLabel").textContent = "✅ 100% Unlocked!";
+      await awardReward(currentScratchPrize, 10, "Mega Scratch Card", null, {
+        scratchDate: today, scratchCountToday: used + 1
+      });
+    }
+
+    // REAL SVG SPIN WHEEL WITH NUMBERS (2, 5, 10, 15, 25, 50 COINS)
+    let isSpinning = false, currentWheelAngle = 0;
+    const WHEEL_SLICES = [2, 5, 10, 15, 25, 50];
+
+    window.openSpinModal = () => {
+      if (!currentUser) return openModal("modal-auth");
+      const today = getISTDateStr();
+      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
+      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5`;
+      document.getElementById("spinResultText").textContent = "";
+      openModal("modal-spin");
+    };
+
+    window.spinNow = async () => {
+      if (isSpinning || !currentUser) return;
+      const today = getISTDateStr();
+      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
+      if (used >= 5) return showToast("Aaj ke 5 spins khatam ho gaye!");
+      isSpinning = true;
+
+      // Weighted index so 2, 5, 10, 15 appear naturally
+      const weightedPool = [0, 1, 1, 2, 2, 3, 4];
+      const targetIdx = weightedPool[Math.floor(Math.random() * weightedPool.length)];
+      const wonCoins = WHEEL_SLICES[targetIdx];
+
+      // Slice center angle: slice 0 is 30deg, slice 1 is 90deg, etc. To land at top (0deg), rotate (360 - centerAngle)
+      const sliceCenter = targetIdx * 60 + 30;
+      const stopAngle = (360 - sliceCenter) % 360;
+      const extraSpins = 360 * 6;
+      currentWheelAngle = currentWheelAngle - (currentWheelAngle % 360) + extraSpins + stopAngle;
+
+      const wheel = document.getElementById("spinWheelEl");
+      wheel.style.transform = `rotate(${currentWheelAngle}deg)`;
+
+      setTimeout(async () => {
+        isSpinning = false;
+        document.getElementById("spinResultText").textContent = `🎉 Pointer Stopped on ${wonCoins} Coins!`;
+        const nextUsed = used + 1;
+        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - nextUsed)} / 5`;
+        await awardReward(wonCoins, 10, `Lucky Spin (${wonCoins} Coins)`, null, { spinDate: today, spinCountToday: nextUsed });
+      }, 3300);
+    };
+
+    // GAME 1: LARGE 1v1 SPEED MATH DUAL
     let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
     let mCurrentAns = 0, mUserInput = "";
 
@@ -3308,7 +3649,7 @@
       closeMatiksMath();
       const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
       if (mYouPts >= mBotPts && mYouPts > 0) {
-        await awardReward(6 + bonus, 8, `1v1 Math Dual Win (Lvl ${userData.level})`, null, {
+        await awardReward(6 + bonus, 20, `1v1 Math Dual Win (Lvl ${userData.level})`, null, {
           arenaRating: (Number(userData.arenaRating) || 1000) + 12,
           arenaWins: (Number(userData.arenaWins) || 0) + 1
         });
@@ -3317,7 +3658,7 @@
       }
     }
 
-    // GAME 2: MEMORY PATTERN GRID (LEVEL 1-3 = 6 TILES, LEVEL 4-7 = 7 TILES, LEVEL 8+ = 9 TILES)
+    // GAME 2: LARGE MEMORY PATTERN GRID
     let memPattern = [], memUserTaps = [], memCanTap = false, memRound = 1;
 
     window.openMemoryGridModal = () => {
@@ -3332,7 +3673,7 @@
     function setupMemoryGridBoard() {
       const specs = getLevelDifficultySpecs();
       const board = document.getElementById("memGridBoard");
-      const cellSize = specs.memCols === 3 ? "76px" : "60px";
+      const cellSize = specs.memCols === 3 ? "92px" : "70px";
       board.style.gridTemplateColumns = `repeat(${specs.memCols}, ${cellSize})`;
       board.style.gridTemplateRows = `repeat(${specs.memCols}, ${cellSize})`;
       board.innerHTML = "";
@@ -3378,7 +3719,7 @@
             setTimeout(async () => {
               closeModal("modal-memory-grid");
               const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-              await awardReward(6 + bonus, 8, `Memory Pattern Win (Lvl ${userData.level})`, null, {
+              await awardReward(6 + bonus, 20, `Memory Pattern Win (Lvl ${userData.level})`, null, {
                 arenaWins: (Number(userData.arenaWins) || 0) + 1
               });
             }, 600);
@@ -3394,7 +3735,7 @@
       }
     }
 
-    // GAME 3: ODD ONE OUT (UNLIMITED + PROGRESSIVE LEVEL GRID)
+    // GAME 3: LARGE ODD ONE OUT
     let oddScore = 0, oddTimerIv = null;
     const ODD_PAIRS = [
       ["😀", "😃"], ["🍎", "🍅"], ["⚽", "🏀"], ["🦊", "🐱"], ["🌞", "🌝"], ["💎", "🔷"], ["🍀", "☘️"], ["🚗", "🚕"]
@@ -3416,7 +3757,7 @@
           closeOddOneOut();
           if (oddScore >= 4) {
             const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-            await awardReward(5 + bonus, 7, `Odd One Out Win (${oddScore} pts)`, null, {
+            await awardReward(5 + bonus, 18, `Odd One Out Win (${oddScore} pts)`, null, {
               arenaWins: (Number(userData.arenaWins) || 0) + 1
             });
           } else showToast(`Score: ${oddScore}. Score 4+ to win coins!`);
@@ -3427,7 +3768,7 @@
     function nextOddRound() {
       const specs = getLevelDifficultySpecs();
       const board = document.getElementById("oddGridBoard");
-      const size = specs.oddCols === 3 ? "68px" : (specs.oddCols === 4 ? "54px" : "45px");
+      const size = specs.oddCols === 3 ? "86px" : (specs.oddCols === 4 ? "66px" : "52px");
       board.style.gridTemplateColumns = `repeat(${specs.oddCols}, ${size})`;
       board.style.gridTemplateRows = `repeat(${specs.oddCols}, ${size})`;
       board.innerHTML = "";
@@ -3437,7 +3778,7 @@
       for (let i = 0; i < specs.oddTotal; i++) {
         const cell = document.createElement("div");
         cell.className = "odd-cell";
-        cell.style.fontSize = specs.oddCols === 3 ? "28px" : "22px";
+        cell.style.fontSize = specs.oddCols === 3 ? "34px" : "25px";
         cell.textContent = i === oddIdx ? pair[1] : pair[0];
         cell.onclick = () => {
           if (i === oddIdx) {
@@ -3452,7 +3793,7 @@
 
     window.closeOddOneOut = () => { clearInterval(oddTimerIv); closeModal("modal-odd-one"); };
 
-    // GAME 4: COLOR REFLEX STROOP (UNLIMITED + PROGRESSIVE LEVEL COLORS)
+    // GAME 4: LARGE COLOR REFLEX STROOP
     let colorScore = 0, colorTimerIv = null, targetInkName = "";
     const COLOR_POOL = [
       { name: "RED", hex: "#DC2626" },
@@ -3479,7 +3820,7 @@
           closeColorReflex();
           if (colorScore >= 5) {
             const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-            await awardReward(5 + bonus, 7, `Color Reflex Win (${colorScore} pts)`, null, {
+            await awardReward(5 + bonus, 18, `Color Reflex Win (${colorScore} pts)`, null, {
               arenaWins: (Number(userData.arenaWins) || 0) + 1
             });
           } else showToast(`Score: ${colorScore}. Score 5+ to win coins!`);
@@ -3516,187 +3857,7 @@
 
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // FREELANCE SKILL MARKETPLACE (LEVEL 1 LOCKED -> LEVEL 2 UNLOCKED)
-    window.publishFreelanceGig = async () => {
-      if (!currentUser) return openModal("modal-auth");
-      const cat = document.getElementById("gigCategoryInput").value;
-      const title = document.getElementById("gigTitleInput").value.trim();
-      const budgetRs = parseInt(document.getElementById("gigBudgetRsInput").value, 10) || 150;
-      const budgetCoins = budgetRs * 100;
-
-      if (!title) return showToast("Enter work title");
-      if ((userData.coins || 0) < budgetCoins) return showToast(`Need ${budgetCoins.toLocaleString()} Coins (₹${budgetRs}) to post!`);
-
-      userData.coins -= budgetCoins;
-      renderUI();
-      closeModal("modal-post-gig");
-      document.getElementById("gigTitleInput").value = "";
-
-      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins }, { merge: true });
-      await logPassbook(`Freelance Escrow Lock: ${title}`, `-${budgetCoins.toLocaleString()} 🪙`);
-      await addDoc(collection(db, "freelanceGigs"), {
-        clientUid: currentUser.uid,
-        clientUniqueId: userData.uniqueId,
-        clientName: userData.name,
-        category: cat,
-        title,
-        budgetRs,
-        budgetCoins,
-        status: "open",
-        workerUid: "",
-        workerName: "",
-        deliveryLink: "",
-        ts: Date.now()
-      });
-      showToast(`Gig posted! ₹${budgetRs} (${budgetCoins.toLocaleString()} Coins) locked.`);
-      loadFreelanceGigs();
-    };
-
-    async function loadFreelanceGigs() {
-      const box = document.getElementById("freelanceGigsList");
-      const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes((currentUser?.email || "").toLowerCase());
-      const canAccept = (userData.level || 1) >= 2 || isOwner;
-
-      try {
-        const snap = await getDocs(query(collection(db, "freelanceGigs"), limit(25)));
-        const gigs = [];
-        snap.forEach(d => gigs.push({ id: d.id, ...d.data() }));
-        gigs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-
-        if (gigs.length === 0) {
-          box.innerHTML = `<div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">
-            Abhi koi active gig nahi hai. "+ Post Work" se Thumbnail/Editing order post karein!
-          </div>`;
-          return;
-        }
-
-        box.innerHTML = gigs.map(g => {
-          const commCoins = Math.round(g.budgetCoins * 0.13);
-          const workerGetsCoins = g.budgetCoins - commCoins;
-          const workerGetsRs = (workerGetsCoins / 100).toFixed(0);
-          let actionHtml = "";
-
-          if (g.status === "open") {
-            if (currentUser && g.clientUid === currentUser.uid) {
-              actionHtml = `<span class="reward-pill">Your Posted Order (Waiting)</span>`;
-            } else if (!canAccept) {
-              actionHtml = `<button class="btn btn-locked" style="width:100%;" onclick="showToast('Level 2 (200 XP) unlock karein!')">🔒 Unlock at Level 2 (200 XP)</button>`;
-            } else {
-              actionHtml = `<button class="btn btn-primary btn-full" onclick="acceptAndDeliverGig('${g.id}', '${g.title.replace(/'/g, "\\'")}')">Accept & Submit Work (Earn ₹${workerGetsRs} / ${workerGetsCoins.toLocaleString()} 🪙)</button>`;
-            }
-          } else if (g.status === "submitted") {
-            actionHtml = `<div style="font-size:11px;color:#B45309;font-weight:700;">⏳ Submitted by ${g.workerName} • Under Admin/Client Review</div>`;
-          } else {
-            actionHtml = `<div style="font-size:11px;color:var(--emerald);font-weight:800;">✅ Completed by ${g.workerName}</div>`;
-          }
-
-          return `<div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span class="reward-pill" style="margin:0;">${g.category}</span>
-              <strong style="font-size:12.5px;color:var(--emerald);">₹${g.budgetRs} = ${g.budgetCoins.toLocaleString()} 🪙</strong>
-            </div>
-            <h4 style="font-size:13.5px;margin-bottom:3px;">${g.title}</h4>
-            <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Client: ${g.clientName} (${g.clientUniqueId}) • Worker Payout: ₹${workerGetsRs} (${workerGetsCoins.toLocaleString()} Coins)</p>
-            ${actionHtml}
-          </div>`;
-        }).join("");
-      } catch (e) {}
-    }
-
-    window.acceptAndDeliverGig = async (gigId, gigTitle) => {
-      if (!currentUser) return openModal("modal-auth");
-      const link = prompt(`Submit Google Drive / Preview Link for "${gigTitle}":`);
-      if (!link || !link.trim()) return;
-      await updateDoc(doc(db, "freelanceGigs", gigId), {
-        status: "submitted",
-        workerUid: currentUser.uid,
-        workerUniqueId: userData.uniqueId,
-        workerName: userData.name,
-        deliveryLink: link.trim()
-      });
-      showToast("Work submitted! Admin verification ke baad coins add honge.");
-      loadFreelanceGigs();
-    };
-
-    // Scratch Card (5/5)
-    let scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10;
-    window.openScratchModal = () => {
-      if (!currentUser) return openModal("modal-auth");
-      const today = getISTDateStr();
-      const used = userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0;
-      if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
-      scratchStrokes = 0; scratchAwarded = false;
-      const prizes = [5, 10, 12, 15, 20];
-      currentScratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
-      document.getElementById("scratchPrizeText").textContent = `+${currentScratchPrize} Coins`;
-
-      const canvas = document.getElementById("scratchCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#CBD5E1";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0F172A";
-      ctx.font = "bold 15px Plus Jakarta Sans";
-      ctx.textAlign = "center";
-      ctx.fillText("RUB TO SCRATCH 🪙", canvas.width / 2, canvas.height / 2 + 5);
-
-      const scratchMove = async (e) => {
-        e.preventDefault();
-        const rect = canvas.getBoundingClientRect();
-        const touch = e.touches ? e.touches[0] : e;
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(touch.clientX - rect.left, touch.clientY - rect.top, 22, 0, Math.PI * 2);
-        ctx.fill();
-        scratchStrokes++;
-        if (scratchStrokes >= 18 && !scratchAwarded) {
-          scratchAwarded = true;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          await awardReward(currentScratchPrize, 3, "Lucky Scratch Card", null, {
-            scratchDate: today, scratchCountToday: used + 1
-          });
-        }
-      };
-      canvas.ontouchmove = scratchMove;
-      canvas.onmousemove = (e) => { if (e.buttons === 1) scratchMove(e); };
-      openModal("modal-scratch");
-    };
-
-    // Lucky Spin (5/5)
-    let isSpinning = false;
-    window.openSpinModal = () => {
-      if (!currentUser) return openModal("modal-auth");
-      const today = getISTDateStr();
-      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
-      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5`;
-      document.getElementById("spinResultText").textContent = "";
-      openModal("modal-spin");
-    };
-
-    window.spinNow = async () => {
-      if (isSpinning || !currentUser) return;
-      const today = getISTDateStr();
-      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
-      if (used >= 5) return showToast("Aaj ke 5 spins khatam ho gaye!");
-      isSpinning = true;
-      const wheel = document.getElementById("spinWheelEl");
-      const deg = 1440 + Math.floor(Math.random() * 360);
-      wheel.style.transform = `rotate(${deg}deg)`;
-      const prizes = [5, 10, 15, 10, 20];
-      const won = prizes[Math.floor(Math.random() * prizes.length)];
-      setTimeout(async () => {
-        isSpinning = false;
-        wheel.style.transition = "none";
-        wheel.style.transform = `rotate(${deg % 360}deg)`;
-        setTimeout(() => { wheel.style.transition = "transform 2.4s cubic-bezier(0.17, 0.67, 0.14, 0.99)"; }, 50);
-        document.getElementById("spinResultText").textContent = `🎉 Won +${won} Coins!`;
-        const nextUsed = used + 1;
-        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - nextUsed)} / 5`;
-        await awardReward(won, 3, "Lucky Spin Wheel", null, { spinDate: today, spinCountToday: nextUsed });
-      }, 2500);
-    };
-
-    // 15s Speed Math Rush
+    // 15s Speed Math Rush (Large Modal)
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -3705,13 +3866,14 @@
       if (used >= 3) return showToast("Aaj ke 3 Speed Rush khatam ho gaye!");
       rushScore = 0;
       let timeLeft = 15;
-      document.getElementById("rushTimerBadge").textContent = `${timeLeft}s`;
+      document.getElementById("rushTimerBadge").textContent = `⏱ ${timeLeft}s`;
+      document.getElementById("rushProgressTitle").textContent = `0 / 3 Solved`;
       nextRushQuestion();
       openModal("modal-rush");
       clearInterval(rushTimerIv);
       rushTimerIv = setInterval(() => {
         timeLeft--;
-        document.getElementById("rushTimerBadge").textContent = `${timeLeft}s`;
+        document.getElementById("rushTimerBadge").textContent = `⏱ ${timeLeft}s`;
         if (timeLeft <= 0) { clearInterval(rushTimerIv); closeModal("modal-rush"); showToast("Time up! Try again."); }
       }, 1000);
     };
@@ -3719,10 +3881,11 @@
     function nextRushQuestion() {
       const a = 4 + Math.floor(Math.random() * 15), b = 3 + Math.floor(Math.random() * 12);
       rushCorrectAns = a + b;
-      document.getElementById("rushQuestionBox").textContent = `${a} + ${b} = ? (${rushScore}/3)`;
+      document.getElementById("rushProgressTitle").textContent = `${rushScore} / 3 Solved`;
+      document.getElementById("rushQuestionBox").textContent = `${a} + ${b} = ?`;
       const opts = [rushCorrectAns, rushCorrectAns + 2, rushCorrectAns - 1].sort(() => 0.5 - Math.random());
       document.getElementById("rushOptsRow").innerHTML = opts.map(val =>
-        `<button class="btn btn-primary" onclick="answerRush(${val})">${val}</button>`
+        `<button class="btn btn-primary" style="padding:16px;font-size:18px;" onclick="answerRush(${val})">${val}</button>`
       ).join("");
     }
 
@@ -3733,7 +3896,7 @@
           clearInterval(rushTimerIv); closeModal("modal-rush");
           const today = getISTDateStr();
           const used = userData.rushDate === today ? (userData.rushCountToday || 0) : 0;
-          await awardReward(15, 5, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
+          await awardReward(15, 15, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
         } else nextRushQuestion();
       } else showToast("Galat! Jaldi sahi chuno");
     };
@@ -3803,9 +3966,99 @@
         let extraFields = { seenQuizIds: userData.seenQuizIds };
         if (prevPlays < 5) { extraFields.quizDate = today; extraFields.quizPlaysToday = prevPlays + 1; }
         else if ((Number(userData.extraQuizCredits) || 0) > 0) extraFields.extraQuizCredits = Number(userData.extraQuizCredits) - 1;
-        if (quizEarnedCoins > 0) await awardReward(quizEarnedCoins, 5, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
+        if (quizEarnedCoins > 0) await awardReward(quizEarnedCoins, 15, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
         else { Object.assign(userData, extraFields); renderUI(); await setDoc(doc(db, "users", currentUser.uid), extraFields, { merge: true }); }
       }
+    };
+
+    // FREELANCE SKILL MARKETPLACE
+    window.publishFreelanceGig = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      const cat = document.getElementById("gigCategoryInput").value;
+      const title = document.getElementById("gigTitleInput").value.trim();
+      const budgetRs = parseInt(document.getElementById("gigBudgetRsInput").value, 10) || 150;
+      const budgetCoins = budgetRs * 100;
+
+      if (!title) return showToast("Enter work title");
+      if ((userData.coins || 0) < budgetCoins) return showToast(`Need ${budgetCoins.toLocaleString()} Coins (₹${budgetRs}) to post!`);
+
+      userData.coins -= budgetCoins;
+      renderUI();
+      closeModal("modal-post-gig");
+      document.getElementById("gigTitleInput").value = "";
+
+      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins }, { merge: true });
+      await logPassbook(`Freelance Escrow Lock: ${title}`, `-${budgetCoins.toLocaleString()} 🪙`);
+      await addDoc(collection(db, "freelanceGigs"), {
+        clientUid: currentUser.uid, clientUniqueId: userData.uniqueId, clientName: userData.name,
+        category: cat, title, budgetRs, budgetCoins, status: "open",
+        workerUid: "", workerName: "", deliveryLink: "", ts: Date.now()
+      });
+      showToast(`Gig posted! ₹${budgetRs} (${budgetCoins.toLocaleString()} Coins) locked.`);
+      loadFreelanceGigs();
+    };
+
+    async function loadFreelanceGigs() {
+      const box = document.getElementById("freelanceGigsList");
+      const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes((currentUser?.email || "").toLowerCase());
+      const canAccept = (userData.level || 1) >= 2 || isOwner;
+
+      try {
+        const snap = await getDocs(query(collection(db, "freelanceGigs"), limit(25)));
+        const gigs = [];
+        snap.forEach(d => gigs.push({ id: d.id, ...d.data() }));
+        gigs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        if (gigs.length === 0) {
+          box.innerHTML = `<div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">
+            Abhi koi active gig nahi hai. "+ Post Work" se Thumbnail/Editing order post karein!
+          </div>`;
+          return;
+        }
+
+        box.innerHTML = gigs.map(g => {
+          const commCoins = Math.round(g.budgetCoins * 0.13);
+          const workerGetsCoins = g.budgetCoins - commCoins;
+          const workerGetsRs = (workerGetsCoins / 100).toFixed(0);
+          let actionHtml = "";
+
+          if (g.status === "open") {
+            if (currentUser && g.clientUid === currentUser.uid) {
+              actionHtml = `<span class="reward-pill">Your Posted Order (Waiting)</span>`;
+            } else if (!canAccept) {
+              actionHtml = `<button class="btn btn-locked" style="width:100%;" onclick="showToast('Level 2 (1,500 XP) unlock karein!')">🔒 Unlock at Level 2 (1,500 XP)</button>`;
+            } else {
+              actionHtml = `<button class="btn btn-primary btn-full" onclick="acceptAndDeliverGig('${g.id}', '${g.title.replace(/'/g, "\\'")}')">Accept & Submit Work (Earn ₹${workerGetsRs} / ${workerGetsCoins.toLocaleString()} 🪙)</button>`;
+            }
+          } else if (g.status === "submitted") {
+            actionHtml = `<div style="font-size:11px;color:#B45309;font-weight:700;">⏳ Submitted by ${g.workerName} • Under Review</div>`;
+          } else {
+            actionHtml = `<div style="font-size:11px;color:var(--emerald);font-weight:800;">✅ Completed by ${g.workerName}</div>`;
+          }
+
+          return `<div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span class="reward-pill" style="margin:0;">${g.category}</span>
+              <strong style="font-size:12.5px;color:var(--emerald);">₹${g.budgetRs} = ${g.budgetCoins.toLocaleString()} 🪙</strong>
+            </div>
+            <h4 style="font-size:13.5px;margin-bottom:3px;">${g.title}</h4>
+            <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Client: ${g.clientName} (${g.clientUniqueId}) • Worker Payout: ₹${workerGetsRs} (${workerGetsCoins.toLocaleString()} Coins)</p>
+            ${actionHtml}
+          </div>`;
+        }).join("");
+      } catch (e) {}
+    }
+
+    window.acceptAndDeliverGig = async (gigId, gigTitle) => {
+      if (!currentUser) return openModal("modal-auth");
+      const link = prompt(`Submit Google Drive / Preview Link for "${gigTitle}":`);
+      if (!link || !link.trim()) return;
+      await updateDoc(doc(db, "freelanceGigs", gigId), {
+        status: "submitted", workerUid: currentUser.uid, workerUniqueId: userData.uniqueId,
+        workerName: userData.name, deliveryLink: link.trim()
+      });
+      showToast("Work submitted! Verification ke baad coins add honge.");
+      loadFreelanceGigs();
     };
 
     // Hourly Mystery Box = 50 Coins!
@@ -3814,7 +4067,7 @@
       const now = Date.now();
       const diffMins = Math.floor((now - (userData.lastHourlyTs || 0)) / 60000);
       if (diffMins < 60) return showToast(`Agla 50-Coin box ${60 - diffMins} minute baad khulega!`);
-      await awardReward(50, 15, "Hourly Mystery Box (Mega)", null, { lastHourlyTs: now });
+      await awardReward(50, 25, "Hourly Mystery Box (Mega)", null, { lastHourlyTs: now });
     };
 
     window.redeemPromoCode = async () => {
@@ -3829,7 +4082,7 @@
         used.push(code);
         document.getElementById("promoCodeInput").value = "";
         await setDoc(doc(db, "config", "appSettings"), { promoUsedCount: increment(1) }, { merge: true });
-        await awardReward(activePromo.coins, 5, `Telegram Promo (${code})`, null, { usedPromos: used });
+        await awardReward(activePromo.coins, 20, `Telegram Promo (${code})`, null, { usedPromos: used });
       } else showToast("Invalid or expired Promo Code");
     };
 
@@ -3840,24 +4093,14 @@
       setTimeout(async () => { await awardReward(coins, xp, `Community Task (${key.toUpperCase()})`, key); }, 2500);
     };
 
-    // AFFILIATE / EARNKARO OFFERWALL
+    // AFFILIATE / EARNKARO OFFERWALL (NO FAKE AD LINK — ONLY REAL ADMIN-ADDED OFFERS!)
     async function loadAffiliateOffers() {
       const box = document.getElementById("affiliateOffersList");
       try {
-        const snap = await getDocs(query(collection(db, "affiliateOffers"), limit(10)));
+        const snap = await getDocs(query(collection(db, "affiliateOffers"), limit(15)));
         if (snap.empty) {
-          box.innerHTML = `<div class="card">
-            <div class="task-row">
-              <div class="task-left">
-                <div class="social-icon-box" style="background:#FEF3C7;color:#D97706;">🛍️</div>
-                <div class="task-info">
-                  <h4>SkillDrop Partner Deal & App Bonus</h4>
-                  <p>Complete partner task & earn instant bonus coins</p>
-                  <span class="reward-pill">+100 Coins • +15 XP</span>
-                </div>
-              </div>
-              <button class="btn btn-gold" onclick="window.open('${SMARTLINK_URL}', '_blank'); showToast('Complete partner task to unlock bonus!');">Open</button>
-            </div>
+          box.innerHTML = `<div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);">
+            🛍️ Abhi koi naya EarnKaro / Partner App offer live nahi hai. Naye deals jald hi add honge!
           </div>`;
           return;
         }
@@ -3870,11 +4113,11 @@
                 <div class="social-icon-box" style="background:#FEF3C7;color:#D97706;">🔥</div>
                 <div class="task-info">
                   <h4>${o.title}</h4>
-                  <p>Partner Offer • Complete & submit proof</p>
+                  <p>Official Partner Offer • Complete & submit proof</p>
                   <span class="reward-pill">+${o.coins} Coins</span>
                 </div>
               </div>
-              <button class="btn btn-gold" onclick="claimAffiliateOffer('${d.id}', '${o.title.replace(/'/g, "\\'")}', '${o.url}', ${o.coins})">Claim</button>
+              <button class="btn btn-gold" onclick="claimAffiliateOffer('${d.id}', '${o.title.replace(/'/g, "\\'")}', '${o.url}', ${o.coins})">Open Offer</button>
             </div>
           </div>`;
         });
@@ -3894,7 +4137,7 @@
       showToast("Offer proof submitted! Coins will credit after check.");
     };
 
-    // IMAGE COMPRESSION HELPER (KEEPS FIREBASE STORAGE FREE & FAST)
+    // IMAGE COMPRESSION HELPER
     function compressImageFile(file, maxWidth = 420) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -3915,7 +4158,7 @@
       });
     }
 
-    // COMMUNITY FEED (PHOTO + TEXT) & FRIENDS LIST & DM (TEXT + PHOTO + VOICE RECORDING)
+    // COMMUNITY FEED & FRIENDS LIST & DM
     window.publishCommunityPost = async () => {
       if (!currentUser) return openModal("modal-auth");
       const txt = document.getElementById("newPostText").value.trim();
@@ -3923,9 +4166,7 @@
       if (!txt && (!fileInp.files || !fileInp.files[0])) return showToast("Write text or choose a photo!");
 
       let photoDataUrl = "";
-      if (fileInp.files && fileInp.files[0]) {
-        photoDataUrl = await compressImageFile(fileInp.files[0], 450);
-      }
+      if (fileInp.files && fileInp.files[0]) photoDataUrl = await compressImageFile(fileInp.files[0], 450);
 
       closeModal("modal-new-post");
       document.getElementById("newPostText").value = "";
@@ -4090,7 +4331,6 @@
       openDmConversation();
     };
 
-    // Voice Recording in Personal DM (15s Max)
     let mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
     window.toggleVoiceRecording = async () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4122,9 +4362,7 @@
           btn.textContent = "⏹️";
           showToast("Recording voice... Tap ⏹️ to send (Max 15s)");
           setTimeout(() => { if (isRecordingVoice) toggleVoiceRecording(); }, 15000);
-        } catch (e) {
-          showToast("Microphone permission allow karein!");
-        }
+        } catch (e) { showToast("Microphone permission allow karein!"); }
       } else {
         isRecordingVoice = false;
         btn.style.background = "var(--bg-soft)";
@@ -4246,7 +4484,7 @@
     };
 
     window.loginWithEmail = async () => {
-      const name = document.getElementById("authName").value.trim() || "Harry";
+      const name = document.getElementById("authName").value.trim() || "Itz Harry";
       const email = document.getElementById("authEmail").value.trim();
       const pass = document.getElementById("authPass").value.trim();
       if (!email || pass.length < 6) return showToast("Enter valid email & 6+ char password");
@@ -4271,7 +4509,8 @@
 
         userData = {
           uniqueId: genUniqueId, name: baseName, email: user.email, avatar: "🚀",
-          bio: "Creator & Freelancer", upi: "",
+          work: "Student", skills: "Thumbnail Design, Video Editing",
+          bio: "Creating high-CTR thumbnails and gaming edits on SkillDrop.", portfolioLink: "", upi: "",
           coins: 0, xp: 0, level: 1, gamesPlayedTotal: 0, gigsCompleted: 0,
           streakDay: 0, lastDailyDate: "",
           comboDate: "", comboTasksToday: 0, comboClaimedToday: false,
@@ -4351,7 +4590,10 @@
     window.openEditProfileModal = () => {
       if (!currentUser) return openModal("modal-auth");
       document.getElementById("editNameInput").value = userData.name || "";
+      document.getElementById("editWorkInput").value = userData.work || "Student";
+      document.getElementById("editSkillInput").value = userData.skills || "";
       document.getElementById("editBioInput").value = userData.bio || "";
+      document.getElementById("editLinkInput").value = userData.portfolioLink || "";
       document.getElementById("editUpiInput").value = userData.upi || "";
       selectedAvatar = userData.avatar || "🚀";
       openModal("modal-edit-profile");
@@ -4360,13 +4602,16 @@
     window.saveProfileChanges = async () => {
       if (!currentUser) return;
       userData.name = document.getElementById("editNameInput").value.trim() || userData.name;
+      userData.work = document.getElementById("editWorkInput").value;
+      userData.skills = document.getElementById("editSkillInput").value.trim();
       userData.bio = document.getElementById("editBioInput").value.trim();
+      userData.portfolioLink = document.getElementById("editLinkInput").value.trim();
       userData.upi = document.getElementById("editUpiInput").value.trim();
       userData.avatar = selectedAvatar;
       renderUI();
       closeModal("modal-edit-profile");
       await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
-      showToast("Profile saved!");
+      showToast("Full Profile Updated!");
     };
 
     // SECRET 5-TAP FOUNDER ADMIN PANEL + COMMISSION VAULT (PIN: 786090)
@@ -4403,7 +4648,6 @@
         const uSnap = await getDocs(collection(db, "users"));
         document.getElementById("admTotalUsers").textContent = uSnap.size;
 
-        // Load Submitted Freelance Orders
         const gSnap = await getDocs(query(collection(db, "freelanceGigs"), where("status", "==", "submitted")));
         const gigsBox = document.getElementById("admGigsBox");
         if (gSnap.empty) gigsBox.innerHTML = "<div style='color:var(--text-muted);'>No submitted gigs waiting.</div>";
@@ -4456,14 +4700,10 @@
     window.adminApproveFreelanceGig = async (gigId, workerUid, workerCoins, commCoins, title) => {
       await updateDoc(doc(db, "freelanceGigs", gigId), { status: "completed" });
       await updateDoc(doc(db, "users", workerUid), {
-        coins: increment(workerCoins),
-        xp: increment(50),
-        gigsCompleted: increment(1)
+        coins: increment(workerCoins), xp: increment(150), gigsCompleted: increment(1)
       });
       await addDoc(collection(db, "users", workerUid, "history"), {
-        title: `Freelance Completed: ${title}`,
-        coins: `+${workerCoins.toLocaleString()} 🪙`,
-        ts: Date.now()
+        title: `Freelance Completed: ${title}`, coins: `+${workerCoins.toLocaleString()} 🪙`, ts: Date.now()
       });
       founderVaultCoins += commCoins;
       await setDoc(doc(db, "config", "appSettings"), { founderVaultCoins: increment(commCoins) }, { merge: true });
@@ -4499,9 +4739,10 @@
 
     window.approveRedeemWithCode = async (docId) => {
       const codeVal = document.getElementById(`vcode_${docId}`)?.value.trim() || "";
-      await updateDoc(doc(db, "payouts", docId), { status: "approved", voucherCode: codeVal });
-      showToast("Approved!");
+      await updateDoc(doc(db, "payouts", docId), { status: "approved", voucherCode: codeVal, ts: Date.now() });
+      showToast("Approved & Live Ticker Updated!");
       loadAdminDashboard();
+      loadLiveApprovedTicker();
     };
 
     window.adminSearchUserById = async () => {
@@ -4561,6 +4802,7 @@
 
     loadAppConfig();
     loadAffiliateOffers();
+    loadLiveApprovedTicker();
     renderUI();
   </script>
 </body>
