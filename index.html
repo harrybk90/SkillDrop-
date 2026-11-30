@@ -4,28 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#135E3D" />
-  <title>SkillDrop — Play • Duel • Earn</title>
+  <title>SkillDrop — Play • Freelance • Earn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #F3F7F5;
+      --bg-main: #F2F7F4;
       --bg-card: #FFFFFF;
-      --bg-soft: #EBF3EF;
-      --border-subtle: #E2ECE7;
-      --border-strong: #B7D5C7;
+      --bg-soft: #E9F2ED;
+      --border-subtle: #DFECE5;
+      --border-strong: #B2D4C4;
       --emerald: #135E3D;
       --emerald-mid: #1B7A50;
       --emerald-light: #E6F4ED;
-      --blue-tile: #3B82F6;
+      --blue-tile: #2563EB;
+      --purple-accent: #7C3AED;
       --gold: #F59E0B;
       --gold-soft: #FEF3C7;
       --text-main: #0F172A;
       --text-muted: #64748B;
       --danger: #DC2626;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(19, 94, 61, 0.12);
+      --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.045);
+      --shadow-md: 0 10px 26px rgba(19, 94, 61, 0.14);
     }
 
     * {
@@ -40,7 +41,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 90px;
       overflow-x: hidden;
     }
 
@@ -52,12 +53,12 @@
 
     /* Live Withdrawal Ticker */
     .ticker-bar {
-      background: var(--emerald-light);
+      background: linear-gradient(90deg, #E6F4ED, #ECFDF5);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 6px 10px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--emerald);
       margin-bottom: 10px;
       overflow: hidden;
@@ -69,11 +70,11 @@
 
     .ticker-text {
       display: inline-block;
-      animation: tickerMove 22s linear infinite;
+      animation: tickerMove 24s linear infinite;
     }
 
     @keyframes tickerMove {
-      0% { transform: translateX(30%); }
+      0% { transform: translateX(25%); }
       100% { transform: translateX(-100%); }
     }
 
@@ -103,14 +104,14 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--emerald), #22A06B);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(19, 94, 61, 0.25);
+      box-shadow: 0 5px 14px rgba(19, 94, 61, 0.28);
       flex-shrink: 0;
     }
 
@@ -188,19 +189,19 @@
       background: #FFFBEB;
       border: 1px solid #FDE68A;
       border-radius: 16px;
-      padding: 11px 14px;
-      margin-bottom: 11px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
     }
 
     .notice-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .notice-badge {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #B45309;
       text-transform: uppercase;
@@ -208,7 +209,7 @@
     }
 
     .notice-body {
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.45;
       color: #78350F;
     }
@@ -219,7 +220,7 @@
       border: 1px dashed var(--border-strong);
       border-radius: 14px;
       padding: 6px;
-      margin: 10px 0;
+      margin: 9px 0;
       text-align: center;
     }
 
@@ -241,13 +242,13 @@
       overflow: hidden;
     }
 
-    /* Hero Emerald Wallet Card (Play Store Fintech Look) */
+    /* Hero Emerald Wallet Card */
     .hero-card {
-      background: linear-gradient(135deg, #135E3D 0%, #0D442B 100%);
+      background: linear-gradient(135deg, #135E3D 0%, #0B3B26 100%);
       color: #FFFFFF;
       border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 13px;
+      padding: 17px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
@@ -269,7 +270,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .level-badge {
@@ -287,10 +288,10 @@
     .uid-pill {
       display: inline-block;
       margin-top: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #D1FAE5;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       padding: 3px 9px;
       border-radius: 7px;
       cursor: pointer;
@@ -301,7 +302,7 @@
     }
 
     .coin-amount {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       color: #FFFFFF;
       display: flex;
@@ -311,7 +312,7 @@
     }
 
     .inr-equiv {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #A7F3D0;
       font-weight: 600;
     }
@@ -321,7 +322,7 @@
       justify-content: space-between;
       font-size: 11px;
       color: #D1FAE5;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
 
@@ -339,6 +340,18 @@
       background: linear-gradient(90deg, #FBBF24, #34D399);
       border-radius: 99px;
       transition: width 0.4s ease;
+    }
+
+    .ist-reset-strip {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #A7F3D0;
+      font-weight: 600;
     }
 
     /* 7-Day Streak Grid */
@@ -395,7 +408,7 @@
     }
 
     .sec-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--emerald);
       font-weight: 700;
     }
@@ -405,7 +418,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
     }
@@ -444,7 +457,7 @@
     }
 
     .task-info p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
@@ -457,27 +470,6 @@
       background: var(--gold-soft);
       padding: 2px 8px;
       border-radius: 6px;
-    }
-
-    /* Watch Bar */
-    .watch-bar-wrap {
-      margin-top: 9px;
-      display: none;
-    }
-
-    .watch-bar-track {
-      width: 100%;
-      height: 6px;
-      background: var(--bg-soft);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .watch-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--emerald);
-      transition: width 0.25s linear;
     }
 
     /* Buttons */
@@ -515,6 +507,13 @@
     .btn-blue {
       background: #2563EB;
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-purple {
+      background: #7C3AED;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
     }
 
     .btn-outline {
@@ -549,7 +548,7 @@
       font-size: 13px;
     }
 
-    /* Skill Games Grid */
+    /* Premium Skill Games Grid */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -560,22 +559,29 @@
     .game-tile {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 13px;
+      border-radius: 18px;
+      padding: 14px 12px;
       text-align: center;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
     .game-tile .g-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--emerald-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      margin: 0 auto 7px;
+      margin: 0 auto 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
     .game-tile h5 {
@@ -590,14 +596,25 @@
       margin-bottom: 9px;
     }
 
-    /* Matiks-Style Arena UI (Clean Bright Theme) */
+    .lvl-chip {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      margin-bottom: 6px;
+    }
+
+    /* Arena Banner */
     .arena-banner {
-      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #4F46E5 100%);
       color: #FFFFFF;
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
     }
 
     .arena-stats-row {
@@ -608,7 +625,7 @@
     }
 
     .arena-stat-pill {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       padding: 8px;
       border-radius: 12px;
       text-align: center;
@@ -625,7 +642,7 @@
       color: #DBEAFE;
     }
 
-    /* Matiks Custom Numpad & Memory Tiles */
+    /* Math Numpad & Memory Tiles */
     .duel-scoreboard {
       display: flex;
       justify-content: space-between;
@@ -694,27 +711,68 @@
 
     .mem-grid-board {
       display: grid;
-      grid-template-columns: repeat(3, 76px);
-      grid-template-rows: repeat(3, 76px);
-      gap: 9px;
+      gap: 8px;
       justify-content: center;
       margin: 14px auto;
     }
 
     .mem-tile {
       background: #E2E8F0;
-      border-radius: 13px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.16s ease;
     }
 
     .mem-tile.glow {
-      background: var(--blue-tile);
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.45);
+      background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.48);
+      transform: scale(0.97);
     }
 
     .mem-tile.wrong-tile {
       background: var(--danger);
+    }
+
+    /* Odd One Out & Color Reflex Grids */
+    .odd-grid {
+      display: grid;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px auto;
+    }
+
+    .odd-cell {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s;
+      user-select: none;
+    }
+
+    .odd-cell:active {
+      transform: scale(0.92);
+    }
+
+    .color-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .color-choice-btn {
+      padding: 13px;
+      border-radius: 13px;
+      border: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     }
 
     /* Scratch Card Canvas */
@@ -888,7 +946,7 @@
 
     /* Community Feed & Chat */
     .chat-box {
-      height: 280px;
+      height: 270px;
       overflow-y: auto;
       background: var(--bg-soft);
       border: 1px solid var(--border-subtle);
@@ -906,13 +964,22 @@
       border-radius: 12px;
       padding: 8px 11px;
       font-size: 12px;
+      max-width: 86%;
     }
 
     .chat-msg.mine {
       background: var(--emerald-light);
       border-color: var(--border-strong);
       align-self: flex-end;
-      max-width: 85%;
+    }
+
+    .post-media-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-subtle);
     }
 
     /* Referral & Stats */
@@ -969,7 +1036,7 @@
       font-weight: 600;
     }
 
-    /* Clean Profile & Settings List (Matches Play Store Reference) */
+    /* Clean Profile & Settings List */
     .settings-list-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1116,7 +1183,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -1138,7 +1205,8 @@
       padding: 18px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      position: relative;
     }
 
     .toast {
@@ -1202,7 +1270,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Maintenance Mode Screen (Owner itzharry556@gmail.com bypasses automatically) -->
+  <!-- Maintenance Mode Screen -->
   <div id="maintenanceScreen">
     <div id="maintSecretUnlock" style="font-size: 46px; margin-bottom: 12px; cursor: pointer;" title="Owner Unlock">🛠️</div>
     <h2 style="margin-bottom: 8px;">SkillDrop System Upgrade</h2>
@@ -1213,11 +1281,11 @@
   </div>
 
   <div class="app-container">
-    <!-- Live Withdrawal Ticker -->
+    <!-- Live Payouts Ticker -->
     <div class="ticker-bar">
       <span>💸</span>
       <div class="ticker-text" id="liveTickerText">
-        SkillDrop Official: 1,000 Coins = ₹10 Google Play & Amazon • 2,500 Coins = ₹25 UPI • 5,000 Coins = ₹50 UPI • 10% Lifetime Commission!
+        🎉 Rahul redeemed ₹10 Google Play • Simran won ₹25 UPI • Aman completed Thumbnail Gig (₹150 = 15,000 Coins) • Kabir redeemed ₹150 UPI!
       </div>
     </div>
 
@@ -1225,7 +1293,7 @@
     <header class="top-bar">
       <div class="brand-box" id="secretLogoTrigger" title="SkillDrop">
         <div class="brand-logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             <polygon points="10 10 15 13 10 16 10 10" fill="#FFFFFF"/>
           </svg>
@@ -1240,9 +1308,12 @@
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn" onclick="openModal('modal-rules')" title="Rules & FAQ">❓</button>
+        <button class="icon-btn" onclick="openModal('modal-rules')" title="Rules & FAQ">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
         <button class="icon-btn" onclick="openModal('modal-notif')" title="Announcements">
-          🔔<span class="notif-dot"></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
         </button>
         <button id="guestLoginTopBtn" class="btn btn-primary" style="padding: 7px 12px; font-size: 11.5px;" onclick="openModal('modal-auth')">Login</button>
       </div>
@@ -1251,11 +1322,11 @@
     <!-- Important Notice Board -->
     <section class="notice-card">
       <div class="notice-head">
-        <span class="notice-badge">📢 Important Notice • Zaroori Soochna</span>
-        <button style="background:none;border:none;color:#B45309;font-size:11px;font-weight:700;cursor:pointer;" onclick="openModal('modal-rules')">Full Rules →</button>
+        <span class="notice-badge">📢 SkillDrop Official Notice</span>
+        <button style="background:none;border:none;color:#B45309;font-size:11px;font-weight:700;cursor:pointer;" onclick="openModal('modal-rules')">Rules →</button>
       </div>
       <div class="notice-body" id="importantNoticeText">
-        <strong>1,000 Coins = ₹10</strong> (Google Play & Amazon) • <strong>2,500 Coins = ₹25 UPI</strong> • <strong>5,000 Coins = ₹50 UPI</strong>. Har friend ki earning par <strong>10% Lifetime Commission</strong>!
+        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (200 XP)</strong> to unlock <strong>Freelance Gigs</strong> (Thumbnail, Video Editing, Script Writing) & earn ₹150+ per order!
       </div>
     </section>
 
@@ -1283,8 +1354,8 @@
       <section class="hero-card">
         <div class="hero-top">
           <div>
-            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Starter</div>
-            <div style="font-size: 13px; font-weight: 700; margin-top: 7px;" id="welcomeUserText">
+            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Rookie</div>
+            <div style="font-size: 13.5px; font-weight: 700; margin-top: 7px;" id="welcomeUserText">
               Welcome, Guest Creator!
             </div>
             <div class="uid-pill" id="heroUserIdPill" onclick="copyMyUserId()">ID: GUEST • Tap to Copy</div>
@@ -1299,22 +1370,44 @@
         </div>
 
         <div class="xp-labels">
-          <span id="xpLabel">XP: 0 / 1500</span>
-          <span id="nextLvlLabel">Next: Level 2</span>
+          <span id="xpLabel">XP: 0 / 200</span>
+          <span id="nextLvlLabel">Next: Level 2 (Freelance Unlock)</span>
         </div>
         <div class="xp-bar">
           <div class="xp-fill" id="xpFillBar"></div>
         </div>
+
+        <div class="ist-reset-strip">
+          <span>🕛 Auto-Reset at 12:00 AM IST</span>
+          <span id="istCountdownLabel">Resets in --h --m</span>
+        </div>
       </section>
 
-      <!-- Daily 5-Task Combo Chest -->
+      <!-- Daily 5-Task Combo Claim Button -->
       <div class="card" style="border-color: #FDE68A;">
         <div class="task-row">
-          <div>
-            <h4 style="font-size: 13px;">🎁 Daily 5-Task Treasure Chest</h4>
-            <p style="font-size: 11px; color: var(--text-muted);" id="comboProgressText">Aaj ke koi 5 tasks/games complete karein (0 / 5)</p>
+          <div class="task-left">
+            <div class="social-icon-box" style="background: #FEF3C7; color: #D97706;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <div class="task-info">
+              <h4>Daily 5-Task Claim Bonus</h4>
+              <p id="comboProgressText">Aaj ke koi 5 tasks/games complete karein (0 / 5)</p>
+            </div>
           </div>
-          <button id="btnClaimCombo" class="btn btn-locked" onclick="claimDailyCombo()">+30 🪙</button>
+          <button id="btnClaimCombo" class="btn btn-locked" onclick="claimDailyCombo()">Claim +30 🪙</button>
+        </div>
+      </div>
+
+      <!-- Secret Telegram Promo Code Box -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <h4 style="font-size: 13px;">🎟️ Daily Telegram Secret Code</h4>
+          <a href="https://t.me/skill_drop07" target="_blank" style="font-size:10.5px;color:var(--emerald);font-weight:700;text-decoration:none;">@skill_drop07 ↗</a>
+        </div>
+        <div style="display: flex; gap: 7px;">
+          <input type="text" id="promoCodeInput" class="ref-input" placeholder="Enter Code (e.g. DROP25)" style="text-transform: uppercase;" />
+          <button class="btn btn-gold" onclick="redeemPromoCode()">Claim</button>
         </div>
       </div>
 
@@ -1325,75 +1418,106 @@
             <h4 style="font-size: 13.5px;" id="t-daily-title">🔥 7-Day Daily Check-In Streak</h4>
             <p style="font-size: 11px; color: var(--text-muted);">Roz check-in karein — Day 7 par +100 Mega Bonus</p>
           </div>
-          <button id="btnDailyClaim" class="btn btn-gold" onclick="claimDailyBonus()">Claim Day 1</button>
+          <button id="btnDailyClaim" class="btn btn-gold" onclick="claimDailyBonus()">Claim D1</button>
         </div>
         <div class="streak-grid" id="streakGrid"></div>
       </div>
 
       <div class="sec-head">
         <div class="sec-title" id="t-lvl1-title">⚡ Skill Games & Daily Tasks</div>
-        <span class="sec-sub">Play & Earn Coins</span>
+        <span class="sec-sub" id="homeSkillLvlBadge">Difficulty: Level 1</span>
       </div>
 
-      <!-- Watch Partner Spotlight (Connected to Adsterra Smartlink) -->
+      <!-- 30s Watch Ad (With × Close Button & 30s Cooldown) -->
       <div class="card">
         <div class="task-row">
           <div class="task-left">
-            <div class="social-icon-box">
-              <span style="font-size: 20px;">🎬</span>
+            <div class="social-icon-box" style="background: #DBEAFE; color: #1D4ED8;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 15 10 10 12 10 8" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
             <div class="task-info">
-              <h4 id="t-watch-title">Watch Partner Spotlight (15s)</h4>
-              <p id="watchLimitLabel">Today: 0 / 10 Watched • +10 Coins</p>
-              <span class="reward-pill">+10 Coins • +3 XP</span>
+              <h4 id="t-watch-title">Watch Ad Spotlight (30s)</h4>
+              <p id="watchLimitLabel">Today: 0 / 10 • +15 Coins & +5 XP</p>
+              <span class="reward-pill" id="watchCooldownBadge">Ready to Watch</span>
             </div>
           </div>
-          <button id="btnWatchAd" class="btn btn-primary" onclick="startWatchTask()">Watch</button>
-        </div>
-        <div class="watch-bar-wrap" id="watchBarWrap">
-          <div class="watch-bar-track">
-            <div class="watch-bar-fill" id="watchBarFill"></div>
-          </div>
+          <button id="btnWatchAd" class="btn btn-primary" onclick="openWatchAdModal()">Watch Ad</button>
         </div>
       </div>
 
-      <!-- 6 Skill-Based Games & Challenges (Roll Dice & Flip Win Removed!) -->
+      <!-- Skill Games Grid -->
       <div class="games-grid">
         <div class="game-tile">
-          <div class="g-ico" style="background: #DBEAFE;">⚡</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span class="lvl-chip" id="tileMathDiff">Lvl 1 • + / -</span>
           <h5>1v1 Math Dual</h5>
-          <p>Matiks Numpad Speed Race</p>
+          <p>Unlimited • Speed Race</p>
           <button class="btn btn-blue btn-full" onclick="openMatiksMathModal()">Play Dual</button>
         </div>
+
         <div class="game-tile">
-          <div class="g-ico" style="background: #DBEAFE;">🟦</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <span class="lvl-chip" id="tileMemDiff">Lvl 1 • 6 Tiles</span>
           <h5>Memory Pattern</h5>
-          <p>Glow Tiles Brain Grid</p>
+          <p>Unlimited • Brain Grid</p>
           <button class="btn btn-blue btn-full" onclick="openMemoryGridModal()">Play Grid</button>
         </div>
+
         <div class="game-tile">
-          <div class="g-ico">🎫</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #FEF3C7, #FFFBEB); color: #D97706;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l4-4 3 3 3-3"/></svg>
+          </div>
           <h5>Scratch Card</h5>
-          <p id="scratchLimitLabel">2 / 2 Left Today</p>
+          <p id="scratchLimitLabel">5 / 5 Left Today</p>
           <button id="btnOpenScratch" class="btn btn-gold btn-full" onclick="openScratchModal()">Scratch</button>
         </div>
+
         <div class="game-tile">
-          <div class="g-ico">🎡</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #DCFCE7, #F0FDF4); color: #15803D;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+          </div>
           <h5>Lucky Spin</h5>
-          <p id="spinLimitLabel">3 / 3 Left Today</p>
+          <p id="spinLimitLabel">5 / 5 Left Today</p>
           <button id="btnOpenSpin" class="btn btn-primary btn-full" onclick="openSpinModal()">Spin</button>
         </div>
+
         <div class="game-tile">
-          <div class="g-ico">⏱️</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #FCE7F3, #FDF2F8); color: #DB2777;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+          </div>
           <h5>15s Speed Rush</h5>
-          <p id="rushLimitLabel">2 / 2 Left Today</p>
+          <p id="rushLimitLabel">3 / 3 Left Today</p>
           <button id="btnOpenRush" class="btn btn-primary btn-full" onclick="openRushModal()">Play Rush</button>
         </div>
+
         <div class="game-tile">
-          <div class="g-ico">🧠</div>
+          <div class="g-ico" style="background: linear-gradient(135deg, #F3E8FF, #FAF5FF); color: #7C3AED;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+          </div>
           <h5>Mix Mood Quiz</h5>
-          <p id="quizLimitLabel">3 Left • +20 Pack (200🪙)</p>
+          <p id="quizLimitLabel">5 Free • +15 Buy</p>
           <button id="btnOpenQuiz" class="btn btn-gold btn-full" onclick="openQuizModal()">Play Quiz</button>
+        </div>
+      </div>
+
+      <!-- Hourly Mystery Box (50 Coins!) -->
+      <div class="card" style="border-color: #C7D2FE;">
+        <div class="task-row">
+          <div class="task-left">
+            <div class="social-icon-box" style="background: #EEF2FF; color: #4F46E5;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <div class="task-info">
+              <h4>Hourly Mystery Box</h4>
+              <p>Har 1 ghante baad Mega Box open karein</p>
+              <span class="reward-pill">+50 Coins • +15 XP</span>
+            </div>
+          </div>
+          <button id="btnHourlyClaim" class="btn btn-purple" onclick="claimHourlyBox()">Open Box</button>
         </div>
       </div>
 
@@ -1406,34 +1530,12 @@
         </div>
       </div>
 
-      <!-- Hourly Mystery Box -->
-      <div class="card">
-        <div class="task-row">
-          <div class="task-left">
-            <div class="social-icon-box" style="background: #EEF2FF;">
-              <span style="font-size: 20px;">⏳</span>
-            </div>
-            <div class="task-info">
-              <h4>Hourly Mystery Box</h4>
-              <p>Har 1 ghante baad free box open karein</p>
-              <span class="reward-pill">+5 Coins • +2 XP</span>
-            </div>
-          </div>
-          <button id="btnHourlyClaim" class="btn btn-outline" onclick="claimHourlyBox()">Open</button>
-        </div>
+      <!-- Affiliate / EarnKaro High-Commission Offerwall -->
+      <div class="sec-head">
+        <div class="sec-title">🔥 Hot Partner Offers & Deals</div>
+        <span class="sec-sub">Up to +300 Coins</span>
       </div>
-
-      <!-- Promo Code Redeem Box -->
-      <div class="card">
-        <h4 style="font-size: 13.5px; margin-bottom: 4px;">🎟️ Secret Promo Code</h4>
-        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-          @skill_drop07 channel par roz naya limited-user code aata hai!
-        </p>
-        <div style="display: flex; gap: 7px;">
-          <input type="text" id="promoCodeInput" class="ref-input" placeholder="Enter Promo Code (e.g. DROP25)" style="text-transform: uppercase;" />
-          <button class="btn btn-gold" onclick="redeemPromoCode()">Apply</button>
-        </div>
-      </div>
+      <div id="affiliateOffersList"></div>
 
       <!-- Official Community Tasks -->
       <div class="sec-head">
@@ -1449,7 +1551,7 @@
             </div>
             <div class="task-info">
               <h4>Join Official Telegram</h4>
-              <p>@skill_drop07 • Promo codes & payment updates</p>
+              <p>@skill_drop07 • Daily secret promo codes</p>
               <span class="reward-pill">+25 Coins • +10 XP</span>
             </div>
           </div>
@@ -1490,15 +1592,15 @@
       </div>
     </main>
 
-    <!-- VIEW 2: MATIKS-STYLE 1-VS-1 LIVE BATTLE ARENA -->
+    <!-- VIEW 2: UNLIMITED SKILL ARENA + FREELANCE SKILL MARKETPLACE -->
     <main id="view-arena" class="view">
       <div class="arena-banner">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <h3 style="font-size: 16px; font-weight: 800;">⚔️ Matiks-Style Brain Arena</h3>
-            <p style="font-size: 11px; color: #DBEAFE;">Custom Numpad Math Dual & Glow Memory Grid</p>
+            <h3 style="font-size: 16px; font-weight: 800;">⚔️ Unlimited Arena & Freelance</h3>
+            <p style="font-size: 11px; color: #DBEAFE;">Level-Scaled Skill Games & Paid Creator Gigs</p>
           </div>
-          <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;" id="arenaStreakPill">🔥 0 Streak</span>
+          <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;" id="arenaStreakPill">🔥 Lvl 1</span>
         </div>
         <div class="arena-stats-row">
           <div class="arena-stat-pill">
@@ -1507,78 +1609,124 @@
           </div>
           <div class="arena-stat-pill">
             <strong id="arenaWinsStat">0</strong>
-            <span>Duels Won</span>
+            <span>Games Won</span>
           </div>
           <div class="arena-stat-pill">
-            <strong id="arenaFreeLeftStat">3 / 3</strong>
-            <span>Free Duels</span>
+            <strong>UNLIMITED</strong>
+            <span>Arena Plays</span>
           </div>
         </div>
       </div>
 
-      <!-- Choose Free or 20-Coin Entry Pool -->
-      <div class="card" style="padding: 11px;">
-        <label style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Select Battle Stake Mode:</label>
-        <div class="sub-tabs" style="margin-top: 6px; margin-bottom: 0;">
-          <button class="sub-tab-btn active" onclick="setArenaStake('free', this)">🆓 Free Duel (+10 🪙 Win)</button>
-          <button class="sub-tab-btn" onclick="setArenaStake('coin20', this)">🪙 20-Coin Duel (Win 35 🪙)</button>
-        </div>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchArenaSubTab('games', this)">🎮 4 Skill Games (Unlimited)</button>
+        <button class="sub-tab-btn" onclick="switchArenaSubTab('freelance', this)">💼 Freelance Gigs</button>
       </div>
 
-      <!-- Mode 1: Matiks 1v1 Speed Math Dual -->
-      <div class="card">
-        <div class="task-row">
-          <div class="task-left">
-            <div class="social-icon-box" style="background: #DBEAFE; color: #2563EB;"><span style="font-size: 20px;">⚡</span></div>
-            <div class="task-info">
-              <h4>1v1 Speed Math Dual (Numpad)</h4>
-              <p>Custom on-screen numpad • Instant auto-submit</p>
+      <!-- SUB-TAB A: 4 UNLIMITED PROGRESSIVE-LEVEL GAMES -->
+      <div id="arena-sub-games">
+        <div class="card" style="background: #EFF6FF; border-color: #BFDBFE; padding: 10px 12px;">
+          <div style="font-size: 11.5px; color: #1E40AF; font-weight: 700;" id="arenaDiffExplainText">
+            ⚡ Level 1–3 Mode Active: Memory (6 Tiles), Math (+ / -), Odd Emoji (3×3), Color Reflex (3 Colors). Level up for harder grids & higher rewards!
+          </div>
+        </div>
+
+        <!-- Game 1: Memory Pattern Grid -->
+        <div class="card">
+          <div class="task-row">
+            <div class="task-left">
+              <div class="social-icon-box" style="background: #E0E7FF; color: #4338CA;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div class="task-info">
+                <h4>Memory Pattern Grid</h4>
+                <p id="arenaMemDesc">Lvl 1–3: 6 Glowing Tiles • Unlimited Plays</p>
+              </div>
             </div>
+            <button class="btn btn-blue" onclick="openMemoryGridModal()">Play</button>
           </div>
-          <button class="btn btn-blue" onclick="openMatiksMathModal()">Play Dual</button>
+        </div>
+
+        <!-- Game 2: 1v1 Speed Math Dual -->
+        <div class="card">
+          <div class="task-row">
+            <div class="task-left">
+              <div class="social-icon-box" style="background: #DBEAFE; color: #1D4ED8;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="task-info">
+                <h4>1v1 Speed Math Dual</h4>
+                <p id="arenaMathDesc">Lvl 1–3: Fast + / - Numpad Race • Unlimited</p>
+              </div>
+            </div>
+            <button class="btn btn-blue" onclick="openMatiksMathModal()">Play</button>
+          </div>
+        </div>
+
+        <!-- Game 3: Odd One Out (New!) -->
+        <div class="card">
+          <div class="task-row">
+            <div class="task-left">
+              <div class="social-icon-box" style="background: #FEF3C7; color: #D97706;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="task-info">
+                <h4>Odd One Out (Visual Reflex)</h4>
+                <p id="arenaOddDesc">Lvl 1–3: 3×3 Grid • Spot the different icon fast!</p>
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="openOddOneOutModal()">Play</button>
+          </div>
+        </div>
+
+        <!-- Game 4: Color Reflex Stroop (New!) -->
+        <div class="card">
+          <div class="task-row">
+            <div class="task-left">
+              <div class="social-icon-box" style="background: #F3E8FF; color: #7C3AED;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <div class="task-info">
+                <h4>Color Reflex (Stroop Brain)</h4>
+                <p id="arenaColorDesc">Lvl 1–3: Tap the ink color, not the word!</p>
+              </div>
+            </div>
+            <button class="btn btn-purple" onclick="openColorReflexModal()">Play</button>
+          </div>
         </div>
       </div>
 
-      <!-- Mode 2: Matiks Memory Pattern Grid -->
-      <div class="card">
-        <div class="task-row">
-          <div class="task-left">
-            <div class="social-icon-box" style="background: #DBEAFE; color: #2563EB;"><span style="font-size: 20px;">🟦</span></div>
-            <div class="task-info">
-              <h4>Memory Pattern Grid (3×3)</h4>
-              <p>Glowing blue tiles yaad karke tap karein</p>
+      <!-- SUB-TAB B: FREELANCE SKILL MARKETPLACE (Level 1 Locked -> Level 2 Unlocked!) -->
+      <div id="arena-sub-freelance" style="display: none;">
+        <div class="card" style="border-color: var(--border-strong); background: var(--emerald-light);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h4 style="font-size:13.5px;color:var(--emerald);">💼 SkillDrop Freelance Marketplace</h4>
+              <p style="font-size:11px;color:var(--text-main);" id="freelanceAccessBanner">
+                Level 2 (200 XP) required to accept orders. Dual Price: ₹150 = 15,000 Coins.
+              </p>
             </div>
+            <button class="btn btn-primary" style="padding:8px 11px;font-size:11px;" onclick="openModal('modal-post-gig')">+ Post Work</button>
           </div>
-          <button class="btn btn-blue" onclick="openMemoryGridModal()">Play Grid</button>
         </div>
-      </div>
 
-      <!-- Mode 3: Logic Sequence Dual -->
-      <div class="card">
-        <div class="task-row">
-          <div class="task-left">
-            <div class="social-icon-box"><span style="font-size: 20px;">🧩</span></div>
-            <div class="task-info">
-              <h4>Puzzle Sequence Dual</h4>
-              <p>Missing number pattern crack karein</p>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="startPuzzleDuel()">Play Dual</button>
+        <div id="freelanceGigsList">
+          <div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">Loading available freelance orders...</div>
         </div>
       </div>
     </main>
 
-    <!-- VIEW 3: COMMUNITY FEED (1 USER = 1 LIKE BUG FIXED!), GROUP CHAT & DM -->
+    <!-- VIEW 3: COMMUNITY FEED (PHOTO/VIDEO POSTS), GROUP CHAT & PERSONAL DM (VOICE + PHOTO + TEXT) -->
     <main id="view-community" class="view">
       <div class="sec-head" style="margin-top: 2px;">
-        <div class="sec-title">💬 Creator Community</div>
-        <button class="btn btn-primary" style="padding: 6px 11px; font-size: 11px;" onclick="openModal('modal-new-post')">+ New Post</button>
+        <div class="sec-title">💬 Creator Feed & DM</div>
+        <button class="btn btn-primary" style="padding: 6px 11px; font-size: 11px;" onclick="openModal('modal-new-post')">+ Photo / Post</button>
       </div>
 
       <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchCommTab('feed', this)">📰 Feed & Posts</button>
-        <button class="sub-tab-btn" onclick="switchCommTab('group', this)">🌐 Group Chat</button>
-        <button class="sub-tab-btn" onclick="switchCommTab('dm', this)">🔒 Personal DM</button>
+        <button class="sub-tab-btn active" onclick="switchCommTab('feed', this)">📰 Feed</button>
+        <button class="sub-tab-btn" onclick="switchCommTab('group', this)">🌐 Group</button>
+        <button class="sub-tab-btn" onclick="switchCommTab('dm', this)">🔒 DM & Friends</button>
       </div>
 
       <div id="comm-feed">
@@ -1596,111 +1744,105 @@
       </div>
 
       <div id="comm-dm" style="display: none;">
+        <!-- Friends List Bar -->
         <div class="card" style="padding: 10px;">
-          <label style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Start Personal Chat by User ID (e.g. SD-48291):</label>
-          <div style="display: flex; gap: 6px; margin-top: 5px;">
-            <input type="text" id="dmTargetIdInput" class="ref-input" placeholder="Enter Friend's SD-XXXXX ID" style="text-transform: uppercase;" />
-            <button class="btn btn-gold" onclick="openDmConversation()">Open Chat</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700;">👥 Friends List & Quick DM:</label>
+            <span style="font-size:10px;color:var(--emerald);font-weight:700;" id="friendsCountLabel">0 Friends</span>
+          </div>
+          <div id="friendsQuickList" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;"></div>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="dmTargetIdInput" class="ref-input" placeholder="Enter SD-XXXXX ID" style="text-transform: uppercase;" />
+            <button class="btn btn-outline" style="padding:8px 10px;" onclick="addFriendById()">+ Friend</button>
+            <button class="btn btn-gold" style="padding:8px 10px;" onclick="openDmConversation()">Chat</button>
           </div>
         </div>
+
         <div id="dmActiveHeader" style="font-size: 12px; font-weight: 800; color: var(--emerald); margin-bottom: 6px; display: none;"></div>
-        <div class="chat-box" id="dmChatBox" style="height: 230px;">
-          <div style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 80px;">
-            Upar kisi creator ki <strong>SD-XXXXX</strong> ID daalein ya Feed mein "DM" par click karein.
+        <div class="chat-box" id="dmChatBox" style="height: 220px;">
+          <div style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 75px;">
+            Upar kisi friend ki <strong>SD-XXXXX</strong> ID daalein ya Feed mein "DM" dabbaein.
           </div>
         </div>
-        <div style="display: flex; gap: 6px;">
-          <input type="text" id="dmMsgInput" class="ref-input" placeholder="Private personal message likhein..." />
+
+        <!-- Text + Photo + Voice Recording DM Controls -->
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <label class="icon-btn" title="Send Photo" style="flex-shrink:0;">
+            📷
+            <input type="file" id="dmPhotoInput" accept="image/*" style="display:none;" onchange="sendDmPhoto(this)" />
+          </label>
+          <button id="btnRecordVoice" class="icon-btn" title="Hold or Click to Record Voice (15s)" style="flex-shrink:0;" onclick="toggleVoiceRecording()">🎤</button>
+          <input type="text" id="dmMsgInput" class="ref-input" placeholder="Message likhein..." />
           <button class="btn btn-primary" onclick="sendPersonalDm()">Send</button>
         </div>
       </div>
     </main>
 
-    <!-- VIEW 4: REDEEM STORE & WALLET (WITH ₹25 & ₹50 UPI OPTIONS) -->
+    <!-- VIEW 4: WALLET & REDEEM STORE (Coin History Removed from Wallet -> Moved to Profile!) -->
     <main id="view-wallet" class="view">
-      <div class="sub-tabs" style="margin-top: 2px;">
-        <button class="sub-tab-btn active" onclick="switchWalletTab('store', this)">🎁 Redeem Store</button>
-        <button class="sub-tab-btn" onclick="switchWalletTab('history', this)">📒 Coin Passbook</button>
+      <div class="sec-head" style="margin-top: 2px;">
+        <div class="sec-title">🎁 Redeem Gift Cards & UPI</div>
+        <span class="sec-sub" id="walletCoinBadge">0 🪙 (₹0.00)</span>
       </div>
 
-      <div id="wallet-store">
-        <div class="sec-head" style="margin-top: 4px;">
-          <div class="sec-title">Select Gift Card / UPI Cash</div>
-          <span class="sec-sub">1,000 Coins = ₹10</span>
+      <div class="redeem-grid">
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
+          </div>
+          <h5>Google Play ₹10</h5>
+          <p>1,000 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹10 Redeem Code', 1000)">Redeem</button>
         </div>
 
-        <div class="redeem-grid">
-          <div class="redeem-card">
-            <div class="brand-svg-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
-            </div>
-            <h5>Google Play ₹10</h5>
-            <p>1,000 Coins</p>
-            <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹10 Redeem Code', 1000)">Redeem</button>
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: var(--emerald-light);">
+            <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
           </div>
+          <h5>Instant UPI ₹25</h5>
+          <p>2,500 Coins</p>
+          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹25 Cash', 2500)">Withdraw</button>
+        </div>
 
-          <div class="redeem-card">
-            <div class="brand-svg-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
-            </div>
-            <h5>Amazon Pay ₹10</h5>
-            <p>1,000 Coins</p>
-            <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹10 Gift Card', 1000)">Redeem</button>
+        <div class="redeem-card">
+          <div class="brand-svg-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
           </div>
+          <h5>Amazon Pay ₹50</h5>
+          <p>5,000 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
+        </div>
 
-          <div class="redeem-card">
-            <div class="brand-svg-wrap" style="background: var(--emerald-light);">
-              <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
-            </div>
-            <h5>Instant UPI ₹25</h5>
-            <p>2,500 Coins</p>
-            <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹25 Cash', 2500)">Withdraw</button>
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: var(--emerald-light);">
+            <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
           </div>
+          <h5>Instant UPI ₹50</h5>
+          <p>5,000 Coins</p>
+          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹50 Cash', 5000)">Withdraw</button>
+        </div>
 
-          <div class="redeem-card">
-            <div class="brand-svg-wrap" style="background: var(--emerald-light);">
-              <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
-            </div>
-            <h5>Instant UPI ₹50</h5>
-            <p>5,000 Coins</p>
-            <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹50 Cash', 5000)">Withdraw</button>
+        <div class="redeem-card" style="border-color: var(--gold); background: #FFFDF7;">
+          <div class="brand-svg-wrap" style="background: var(--gold-soft);">
+            <span style="font-weight: 900; font-size: 13px; color: #B45309;">UPI VIP</span>
           </div>
+          <h5>Mega UPI ₹150</h5>
+          <p>15,000 Coins</p>
+          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Mega UPI ₹150 Cash', 15000)">Withdraw</button>
+        </div>
 
-          <div class="redeem-card">
-            <div class="brand-svg-wrap" style="background: #EFF6FF;">
-              <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
-            </div>
-            <h5>Flipkart Voucher ₹25</h5>
-            <p>2,500 Coins</p>
-            <button class="btn btn-primary btn-full" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
+        <div class="redeem-card">
+          <div class="brand-svg-wrap" style="background: #EFF6FF;">
+            <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
           </div>
-
-          <div class="redeem-card">
-            <div class="brand-svg-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
-            </div>
-            <h5>Google Play ₹50</h5>
-            <p>5,000 Coins</p>
-            <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹50 Redeem Code', 5000)">Redeem</button>
-          </div>
+          <h5>Flipkart Voucher ₹25</h5>
+          <p>2,500 Coins</p>
+          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
         </div>
       </div>
 
-      <div id="wallet-history" style="display: none;">
-        <div class="sec-head" style="margin-top: 4px;">
-          <div class="sec-title">📤 My Withdrawals & Codes</div>
-          <span class="sec-sub" id="walletCoinBadge">0 🪙</span>
-        </div>
-        <div id="myWithdrawalsList" class="card" style="font-size: 12px; color: var(--text-muted); text-align: center;">
-          Abhi koi withdrawal request nahi hai.
-        </div>
-
-        <div class="sec-head">
-          <div class="sec-title">🪙 Full Coin Earning Passbook</div>
-        </div>
-        <div id="passbookList" class="card" style="font-size: 12px; color: var(--text-muted); text-align: center;">
-          Abhi koi transaction nahi hai.
-        </div>
+      <div class="card" style="text-align:center;font-size:12px;">
+        Apni <strong>Coin Earning & Transaction History</strong> dekhne ke liye <strong>Profile → Coin | Transaction</strong> tab kholein!
       </div>
     </main>
 
@@ -1713,7 +1855,7 @@
 
       <div class="ref-box">
         <p style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-          Har friend ke join par <strong>+100 Coins</strong> + jab tak woh kaam karega uski har earning ka <strong>10% Lifetime Commission</strong>! (5 Friends = +200 Bonus • 10 Friends = +500 Bonus)
+          Jab aapka friend join karke <strong>2 games</strong> khelega, aapko <strong>+100 Coins</strong> + uski har earning ka <strong>10% Lifetime Commission</strong> milega!
         </p>
 
         <div class="ref-link-row">
@@ -1751,10 +1893,10 @@
       </div>
     </main>
 
-    <!-- VIEW 6: CLEAN PROFILE & SEPARATE SETTINGS LIST -->
+    <!-- VIEW 6: PROFILE + LEVEL 1–6 DETAILS + DUAL-TAB (COIN | TRANSACTION) LEDGER -->
     <main id="view-profile" class="view">
-      <!-- Top User Card (Matches Play Store Reference) -->
-      <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <!-- Top User Card -->
+      <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px;">
         <div style="display: flex; align-items: center; gap: 12px;">
           <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--emerald-light); display: flex; align-items: center; justify-content: center; font-size: 26px; border: 2px solid var(--emerald);" id="profAvatarDisplay">🚀</div>
           <div>
@@ -1766,104 +1908,97 @@
         <button class="btn btn-outline" style="padding: 7px 13px;" onclick="openEditProfileModal()">Edit</button>
       </div>
 
-      <!-- Clean Settings Option Cards -->
-      <div class="settings-list-card" onclick="switchTab('view-refer', document.querySelectorAll('.nav-btn')[4])">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #DCFCE7; color: #15803D;">👥</div>
-          <div class="settings-text">
-            <h5>Refer & Earn</h5>
-            <p>Invite friends & earn 10% lifetime rewards</p>
-          </div>
-        </div>
-        <span class="bonus-tag">BONUS</span>
+      <!-- Profile Sub-Tabs: Account & Level Details vs Coin | Transaction Ledger -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchProfileSubTab('overview', this)">👤 Overview & Levels</button>
+        <button class="sub-tab-btn" onclick="switchProfileSubTab('ledger', this)">📒 Coin | Transaction</button>
       </div>
 
-      <div class="settings-list-card" onclick="openModal('modal-performance')">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #E0F2FE; color: #0284C7;">📊</div>
-          <div class="settings-text">
-            <h5>My Performance</h5>
-            <p>Level, ELO Rating & Arena Wins</p>
+      <!-- SUB-TAB 1: LEVEL 1 TO 6 ROADMAP & SETTINGS -->
+      <div id="prof-sub-overview">
+        <div class="settings-list-card" style="border-color: var(--border-strong); background: var(--emerald-light);" onclick="openModal('modal-levels')">
+          <div class="settings-left">
+            <div class="set-ico" style="background: var(--emerald); color: #fff;">🏅</div>
+            <div class="settings-text">
+              <h5>Level 1 to Level 6+ Details & Perks</h5>
+              <p>Check XP roadmap, Freelance unlock & game difficulty</p>
+            </div>
           </div>
+          <span class="bonus-tag">VIEW</span>
         </div>
-        <span style="color: var(--text-muted); font-weight: 800;">›</span>
+
+        <div class="settings-list-card" onclick="openModal('modal-performance')">
+          <div class="settings-left">
+            <div class="set-ico" style="background: #E0F2FE; color: #0284C7;">📊</div>
+            <div class="settings-text">
+              <h5>My Performance</h5>
+              <p>Level, ELO Rating, Freelance & Arena Wins</p>
+            </div>
+          </div>
+          <span style="color: var(--text-muted); font-weight: 800;">›</span>
+        </div>
+
+        <div class="settings-list-card" onclick="openModal('modal-lang')">
+          <div class="settings-left">
+            <div class="set-ico" style="background: #E0F2FE; color: #0369A1;">🌐</div>
+            <div class="settings-text">
+              <h5>App Language</h5>
+              <p id="currentLangLabel">Hinglish (Default)</p>
+            </div>
+          </div>
+          <span style="color: var(--text-muted); font-weight: 800;">›</span>
+        </div>
+
+        <div class="settings-list-card" onclick="openModal('modal-appeal')">
+          <div class="settings-left">
+            <div class="set-ico" style="background: #FEF3C7; color: #B45309;">🐞</div>
+            <div class="settings-text">
+              <h5>Report a Problem / Payment Appeal</h5>
+              <p>Submit delay ticket or dispute</p>
+            </div>
+          </div>
+          <span style="color: var(--text-muted); font-weight: 800;">›</span>
+        </div>
+
+        <div class="settings-list-card" style="cursor: default;">
+          <div class="settings-left">
+            <div class="set-ico" style="background: var(--emerald-light); color: var(--emerald);">🔔</div>
+            <div class="settings-text">
+              <h5>Coin credit sound</h5>
+              <p>Plays a chime when coins are earned</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="soundToggleCheckbox" checked onchange="toggleSoundSetting(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <button id="settingsAuthActionBtn" class="btn btn-danger btn-full" onclick="handleSettingsAuth()">
+            🚪 Sign Out
+          </button>
+        </div>
       </div>
 
-      <div class="settings-list-card" onclick="switchTab('view-wallet', document.querySelectorAll('.nav-btn')[3]); switchWalletTab('history', document.querySelectorAll('#view-wallet .sub-tab-btn')[1]);">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #FEF3C7; color: #B45309;">🎁</div>
-          <div class="settings-text">
-            <h5>My Gift Cards & Payouts</h5>
-            <p>Check redeem codes & status</p>
+      <!-- SUB-TAB 2: COIN | TRANSACTION LEDGER (MOVED FROM WALLET TO PROFILE) -->
+      <div id="prof-sub-ledger" style="display: none;">
+        <div class="sub-tabs" style="background: #E2E8F0;">
+          <button class="sub-tab-btn active" onclick="switchLedgerSide('coin', this)">🪙 Coin History</button>
+          <button class="sub-tab-btn" onclick="switchLedgerSide('transaction', this)">💸 Transaction</button>
+        </div>
+
+        <div id="ledger-coin-box">
+          <div id="passbookList" class="card" style="font-size: 12px; color: var(--text-muted); text-align: center;">
+            Abhi koi coin record nahi hai.
           </div>
         </div>
-        <span style="color: var(--text-muted); font-weight: 800;">›</span>
-      </div>
 
-      <div class="settings-list-card" onclick="switchTab('view-home', document.querySelectorAll('.nav-btn')[0]); document.getElementById('promoCodeInput').focus();">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #F3E8FF; color: #7E22CE;">🎟️</div>
-          <div class="settings-text">
-            <h5>Redeem Promo Code</h5>
-            <p>Enter secret code to claim bonus coins</p>
+        <div id="ledger-transaction-box" style="display: none;">
+          <div id="myWithdrawalsList" class="card" style="font-size: 12px; color: var(--text-muted); text-align: center;">
+            Abhi koi withdrawal ya transaction nahi hai.
           </div>
         </div>
-        <span style="background: #F3E8FF; color: #7E22CE; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px;">Claim ›</span>
-      </div>
-
-      <div class="settings-list-card" onclick="openModal('modal-lang')">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #E0F2FE; color: #0369A1;">🌐</div>
-          <div class="settings-text">
-            <h5>App Language</h5>
-            <p id="currentLangLabel">Hinglish (Default)</p>
-          </div>
-        </div>
-        <span style="color: var(--text-muted); font-weight: 800;">›</span>
-      </div>
-
-      <div class="settings-list-card" onclick="openModal('modal-appeal')">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #FEF3C7; color: #B45309;">🐞</div>
-          <div class="settings-text">
-            <h5>Report a Problem / Payment Appeal</h5>
-            <p>Submit delay ticket or bug report</p>
-          </div>
-        </div>
-        <span style="color: var(--text-muted); font-weight: 800;">›</span>
-      </div>
-
-      <div class="settings-list-card" onclick="openModal('modal-terms')">
-        <div class="settings-left">
-          <div class="set-ico" style="background: #F1F5F9; color: #475569;">🛡️</div>
-          <div class="settings-text">
-            <h5>Privacy Policy & Terms</h5>
-            <p>Anti-cheat rules & fair play guidelines</p>
-          </div>
-        </div>
-        <span style="color: var(--text-muted); font-weight: 800;">›</span>
-      </div>
-
-      <!-- Coin Credit Sound Toggle -->
-      <div class="settings-list-card" style="cursor: default;">
-        <div class="settings-left">
-          <div class="set-ico" style="background: var(--emerald-light); color: var(--emerald);">🔔</div>
-          <div class="settings-text">
-            <h5>Coin credit sound</h5>
-            <p>Plays a short chime when coins are added</p>
-          </div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="soundToggleCheckbox" checked onchange="toggleSoundSetting(this.checked)">
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <!-- Sign Out / Login Button -->
-      <div style="text-align: center; margin-top: 14px;">
-        <button id="settingsAuthActionBtn" class="btn btn-danger btn-full" onclick="handleSettingsAuth()">
-          🚪 Sign Out
-        </button>
       </div>
     </main>
 
@@ -1873,11 +2008,11 @@
       <button onclick="openModal('modal-terms')">Terms & Anti-Cheat Policy</button>
     </div>
     <div class="footer-note">
-      SkillDrop Creator Network • Powered by Community & Partner Ads
+      SkillDrop Creator Network • Play • Freelance • Earn
     </div>
   </div>
 
-  <!-- Bottom Navigation (6 Clean Tabs) -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-target="view-home" onclick="switchTab('view-home', this)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1905,7 +2040,71 @@
     </button>
   </nav>
 
-  <!-- MODAL 1: MATIKS-STYLE 1v1 SPEED MATH DUAL (CUSTOM NUMPAD) -->
+  <!-- MODAL: 30-SECOND WATCH AD WITH × CUT OPTION -->
+  <div id="modal-watch-ad" class="modal-backdrop">
+    <div class="modal-box" style="text-align: center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="reward-pill" style="margin:0;">🎬 Partner Ad Spotlight</span>
+        <button id="btnCloseWatchAdX" class="btn btn-locked" style="width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;" onclick="closeAndClaimWatchAd()">×</button>
+      </div>
+      <div style="background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 16px; margin-bottom: 12px;">
+        <div style="font-size: 28px; font-weight: 800; color: var(--emerald);" id="watchModalTimerText">30s</div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;" id="watchModalSubText">
+          30 second poora hone par upar <strong>×</strong> button dabakar +15 Coins claim karein!
+        </p>
+        <button class="btn btn-blue" style="margin-top: 10px;" onclick="window.open(SMARTLINK_URL, '_blank')">Open Partner Page ↗</button>
+      </div>
+      <div style="width:100%;height:7px;background:var(--bg-soft);border-radius:99px;overflow:hidden;">
+        <div id="watchModalProgressBar" style="width:0%;height:100%;background:var(--emerald);transition:width 0.3s linear;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS & PERKS -->
+  <div id="modal-levels" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 6+ Progress</h3>
+      <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">
+        Games khel kar XP badhaein, Freelance Gigs unlock karein aur zyada rewards paein!
+      </p>
+      <div id="levelsRoadmapContainer"></div>
+      <button class="btn btn-primary btn-full" style="margin-top: 8px;" onclick="closeModal('modal-levels')">Close</button>
+    </div>
+  </div>
+
+  <!-- MODAL: POST FREELANCE WORK GIG -->
+  <div id="modal-post-gig" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 4px;">💼 Post a Freelance Gig</h3>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+        Budget coins mein lock hoga (e.g. ₹150 = 15,000 Coins). Order complete hone par freelancer ko payment milegi.
+      </p>
+      <div class="field">
+        <label>Skill Category</label>
+        <select id="gigCategoryInput">
+          <option value="Thumbnail Design">🎨 Thumbnail Design</option>
+          <option value="Video / Reels Editing">🎬 Video / Reels Editing</option>
+          <option value="Script Writing">✍️ Script Writing</option>
+          <option value="Logo / Banner Design">🖌️ Logo / Banner Design</option>
+          <option value="Other Creator Work">⚡ Other Creator Work</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Work Title & Details</label>
+        <input type="text" id="gigTitleInput" placeholder="e.g. Gaming YouTube Thumbnail Needed" />
+      </div>
+      <div class="field">
+        <label>Budget in Rupees (₹100 = 10,000 Coins | ₹150 = 15,000 Coins)</label>
+        <input type="number" id="gigBudgetRsInput" value="150" min="50" step="10" />
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modal-post-gig')">Cancel</button>
+        <button class="btn btn-primary" style="flex:2;" onclick="publishFreelanceGig()">Lock Coins & Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: 1v1 SPEED MATH DUAL (PROGRESSIVE LEVEL) -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -1913,7 +2112,7 @@
           <div style="font-size: 11px; color: var(--emerald); font-weight: 800;">YOU</div>
           <div id="mYouScore" style="font-size: 20px; font-weight: 800;">0</div>
         </div>
-        <div style="background: #DBEAFE; color: #1D4ED8; padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 13px;" id="mTimerPill">⏱ 00:45</div>
+        <div style="background: #DBEAFE; color: #1D4ED8; padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 13px;" id="mTimerPill">⏱ 00:40</div>
         <div>
           <div style="font-size: 11px; color: #B45309; font-weight: 800;" id="mBotName">Sero</div>
           <div id="mBotScore" style="font-size: 20px; font-weight: 800;">0</div>
@@ -1921,14 +2120,13 @@
       </div>
 
       <div id="mHintBadge" style="display: inline-block; background: var(--gold-soft); color: #B45309; padding: 4px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">
-        Solve fast to beat Sero!
+        Solve fast!
       </div>
 
       <div id="mEqDisplay" style="font-size: 36px; font-weight: 800; line-height: 1.15; margin: 6px 0; color: var(--text-main);">
         21<br>+ 7
       </div>
 
-      <div style="font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 1px;">TYPE OUT YOUR ANSWER</div>
       <div class="matiks-ans-box" id="mAnsBox"><span style="color: #2563EB;">|</span></div>
 
       <div class="matiks-numpad">
@@ -1950,18 +2148,18 @@
     </div>
   </div>
 
-  <!-- MODAL 2: MATIKS-STYLE MEMORY PATTERN GRID -->
+  <!-- MODAL 2: MEMORY PATTERN GRID (LEVEL 1-3 = 6 TILES, LEVEL 4-7 = 7 TILES, ETC.) -->
   <div id="modal-memory-grid" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <span class="reward-pill" style="margin: 0;">Level <span id="memLvlDisplay">1</span></span>
-        <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Points: <span id="memPtsDisplay">0</span></span>
+        <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Rounds: <span id="memPtsDisplay">0</span></span>
       </div>
 
       <div id="memPromptPill" style="background: #EFF6FF; color: #1D4ED8; padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
         Remember the glowing tiles...
       </div>
-      <div id="memTapsCounter" style="font-size: 13px; font-weight: 700; color: var(--text-muted);">0 / 4 taps</div>
+      <div id="memTapsCounter" style="font-size: 13px; font-weight: 700; color: var(--text-muted);">0 / 6 taps</div>
 
       <div class="mem-grid-board" id="memGridBoard"></div>
 
@@ -1969,23 +2167,30 @@
     </div>
   </div>
 
-  <!-- MODAL 3: PUZZLE SEQUENCE DUAL -->
-  <div id="modal-puzzle-duel" class="modal-backdrop">
+  <!-- MODAL 3: ODD ONE OUT (PROGRESSIVE LEVEL DIFFICULTY) -->
+  <div id="modal-odd-one" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
-      <div class="duel-scoreboard">
-        <div>
-          <div style="font-size: 11px; color: var(--emerald); font-weight: 800;">YOU</div>
-          <div id="pzMyScore" style="font-size: 20px; font-weight: 800;">0</div>
-        </div>
-        <div class="reward-pill" id="pzTimerPill" style="margin: 0;">30s</div>
-        <div>
-          <div style="font-size: 11px; color: #B45309; font-weight: 800;">RIVAL</div>
-          <div id="pzOppScore" style="font-size: 20px; font-weight: 800;">0</div>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="reward-pill" style="margin:0;">Score: <span id="oddScoreVal">0</span></span>
+        <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;" id="oddTimerVal">⏱ 15s</span>
       </div>
-      <div id="pzPromptBox" style="font-size: 22px; font-weight: 800; margin: 14px 0;">2, 5, 8, ?</div>
-      <div id="pzOptionsGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;"></div>
-      <button class="btn btn-outline btn-full" onclick="closePuzzleDuel()">Leave Match</button>
+      <h4 style="font-size:14px;margin-bottom:4px;">🔍 Spot the Odd Icon Fast!</h4>
+      <div class="odd-grid" id="oddGridBoard"></div>
+      <button class="btn btn-outline btn-full" onclick="closeOddOneOut()">Exit Game</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: COLOR REFLEX STROOP (PROGRESSIVE LEVEL DIFFICULTY) -->
+  <div id="modal-color-reflex" class="modal-backdrop">
+    <div class="modal-box" style="text-align: center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="reward-pill" style="margin:0;">Score: <span id="colorScoreVal">0</span></span>
+        <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;" id="colorTimerVal">⏱ 15s</span>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-muted);">Select the <strong>INK COLOR</strong> of the word below (ignore text!):</p>
+      <div id="colorWordDisplay" style="font-size:34px;font-weight:800;margin:14px 0;letter-spacing:1px;">RED</div>
+      <div class="color-btn-grid" id="colorChoicesGrid"></div>
+      <button class="btn btn-outline btn-full" onclick="closeColorReflex()">Exit Game</button>
     </div>
   </div>
 
@@ -2004,11 +2209,11 @@
         </div>
         <div class="stat-mini">
           <strong id="perfWinsVal">0</strong>
-          <span>Arena Duels Won</span>
+          <span>Skill Games Won</span>
         </div>
         <div class="stat-mini">
-          <strong id="perfStreakVal">0 Days</strong>
-          <span>Login Streak</span>
+          <strong id="perfGigsVal">0</strong>
+          <span>Freelance Gigs Done</span>
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-performance')">Close</button>
@@ -2040,13 +2245,13 @@
         <label>Issue Type</label>
         <select id="appealTypeInput">
           <option value="Payment Delay (48h+)">Payment / Gift Card Delay (48h+)</option>
-          <option value="Wrong Code Received">Gift Card Code Issue</option>
-          <option value="Task / Referral Issue">Referral / Coin Issue</option>
+          <option value="Freelance Escrow Dispute">Freelance Order Dispute</option>
+          <option value="Affiliate / Coin Issue">Offer / Coin Issue</option>
         </select>
       </div>
       <div class="field">
         <label>Describe Your Issue</label>
-        <textarea id="appealDescInput" rows="3" placeholder="Apni redeem request ya problem ki detail likhein..."></textarea>
+        <textarea id="appealDescInput" rows="3" placeholder="Apni request ya problem ki detail likhein..."></textarea>
       </div>
       <div style="display: flex; gap: 8px; margin-bottom: 8px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-appeal')">Cancel</button>
@@ -2058,15 +2263,19 @@
     </div>
   </div>
 
-  <!-- MODAL: NEW COMMUNITY POST -->
+  <!-- MODAL: NEW COMMUNITY POST (TEXT + COMPRESSED PHOTO UPLOAD) -->
   <div id="modal-new-post" class="modal-backdrop">
     <div class="modal-box">
-      <h3 style="margin-bottom: 6px;">✍️ Post in Creator Community</h3>
+      <h3 style="margin-bottom: 6px;">✍️ Post Photo / Portfolio / Update</h3>
       <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-        Apni progress, editing sample link ya question share karein!
+        Apna thumbnail sample, video link ya creator update share karein!
       </p>
       <div class="field">
-        <textarea id="newPostText" rows="3" placeholder="Kya chal raha hai? Apni baat likhein..."></textarea>
+        <textarea id="newPostText" rows="3" placeholder="Apni post likhein... (e.g. Made this gaming thumbnail — DM for ₹150 orders!)"></textarea>
+      </div>
+      <div class="field">
+        <label>Attach Photo / Sample (Optional)</label>
+        <input type="file" id="newPostPhotoFile" accept="image/*" />
       </div>
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-new-post')">Cancel</button>
@@ -2093,7 +2302,7 @@
   <div id="modal-spin" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <h3 style="margin-bottom: 4px;">🎡 Daily Lucky Spin</h3>
-      <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">3 Free Spins Daily</p>
+      <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">5 Free Spins Daily</p>
       <div class="wheel-ring" id="spinWheelEl">
         <div class="wheel-center">🪙</div>
       </div>
@@ -2119,16 +2328,16 @@
     </div>
   </div>
 
-  <!-- MODAL: MIX MOOD QUIZ -->
+  <!-- MODAL: MIX MOOD QUIZ (5 FREE ROUNDS + 15 ROUNDS BUY) -->
   <div id="modal-quiz" class="modal-backdrop">
     <div class="modal-box">
       <div id="quizModeStep">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
           <h3>🧠 Mix Mood Quiz</h3>
-          <span class="reward-pill" id="quizAvailableRoundsBadge" style="margin: 0;">3 Rounds Left</span>
+          <span class="reward-pill" id="quizAvailableRoundsBadge" style="margin: 0;">5 Rounds Left</span>
         </div>
         <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px;">
-          Funny, Sad Shayari & Brain Riddles — koi bhi sawal repeat nahi hoga!
+          5 Free Rounds daily — Funny, Shayari & Brain Riddles!
         </p>
         <div class="diff-grid">
           <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
@@ -2152,10 +2361,10 @@
         <div class="card" style="padding: 10px; margin-top: 8px; border-color: #FDE68A;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
             <div>
-              <strong style="font-size: 12px; color: #B45309;">🔓 Unlock +20 Quiz Rounds</strong>
-              <p style="font-size: 10.5px; color: var(--text-muted);">200 Coins kharch karke 20 extra rounds khelein!</p>
+              <strong style="font-size: 12px; color: #B45309;">🔓 Buy +15 Extra Rounds</strong>
+              <p style="font-size: 10.5px; color: var(--text-muted);">150 Coins kharch karke 15 rounds unlock karein!</p>
             </div>
-            <button class="btn btn-gold" style="padding: 7px 11px; font-size: 11px;" onclick="buyQuiz20Pack()">200 🪙</button>
+            <button class="btn btn-gold" style="padding: 7px 11px; font-size: 11px;" onclick="buyQuiz15Pack()">150 🪙</button>
           </div>
         </div>
 
@@ -2180,11 +2389,11 @@
       <h3 id="redeemModalTitle" style="margin-bottom: 6px;">🎁 Redeem Gift Card</h3>
       <p id="redeemModalCost" style="font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 12px;">Cost: 1,000 Coins</p>
       <div class="field">
-        <label>Your Gmail ID or UPI ID (Voucher / UPI delivery ke liye)</label>
+        <label>Your Gmail ID or UPI ID</label>
         <input type="text" id="redeemTargetInput" placeholder="yourname@gmail.com / name@upi" />
       </div>
       <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
-        Verification ke baad 24–48 ghante mein aapka payout "Coin Passbook" tab mein update ho jayega.
+        Verification ke baad 24–48 ghante mein aapka payout "Profile → Coin | Transaction" mein update ho jayega.
       </p>
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-redeem')">Cancel</button>
@@ -2199,12 +2408,12 @@
       <h3 style="margin-bottom: 10px;">🔔 Latest Announcements</h3>
       <div style="font-size: 12px; line-height: 1.5;">
         <div class="card" style="padding: 10px;">
-          <strong>⚡ Matiks-Style 1v1 Math & Memory Grid Live!</strong><br/>
-          Custom on-screen numpad aur glowing memory grid khel kar real skill se coins jeetein!
+          <strong>💼 Freelance Marketplace Live (Level 2+):</strong><br/>
+          200 XP (Level 2) poora karke Thumbnail Design, Video Editing & Script orders accept karein!
         </div>
         <div class="card" style="padding: 10px;">
-          <strong>💸 New Short UPI Options:</strong><br/>
-          Ab aap 2,500 Coins mein ₹25 UPI aur 5,000 Coins mein ₹50 UPI direct withdraw kar sakte hain!
+          <strong>💸 New Payouts Added:</strong><br/>
+          ₹50 Amazon Gift Card (5,000 Coins) aur ₹150 Mega UPI (15,000 Coins) ab live hain!
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-notif')">Got It</button>
@@ -2216,9 +2425,9 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 10px;">📘 How SkillDrop Works & Rules</h3>
       <div style="font-size: 12px; line-height: 1.55; color: var(--text-main);">
-        <p style="margin-bottom: 8px;"><strong>1. Coins & Conversion:</strong><br/>1,000 Coins = ₹10 Gift Card (Google Play, Amazon Pay). 2,500 Coins = ₹25 UPI • 5,000 Coins = ₹50 UPI.</p>
-        <p style="margin-bottom: 8px;"><strong>2. Skill Games & Arena:</strong><br/>1v1 Speed Math Dual (Numpad), Memory Pattern Grid aur Puzzle Dual mein jeetne par +10 se +35 Coins milte hain.</p>
-        <p style="margin-bottom: 8px;"><strong>3. Referral Bonus:</strong><br/>Har friend par +100 Coins + 10% Lifetime Commission!</p>
+        <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 UPI • 5,000 Coins = ₹50 Amazon/UPI • 15,000 Coins = ₹150 UPI.</p>
+        <p style="margin-bottom: 8px;"><strong>2. Freelance Marketplace:</strong><br/>Level 1 par freelance locked rehta hai. Level 2 (200 XP) unlock hone par aap Thumbnail, Video Editing aur Script orders kar sakte hain (13% platform fee).</p>
+        <p style="margin-bottom: 8px;"><strong>3. 12:00 AM IST Reset:</strong><br/>Har raat 12:00 AM IST par daily tasks, 5/5 spin & scratch, aur 5 free quiz rounds automatic refresh hote hain.</p>
       </div>
       <button class="btn btn-primary btn-full" style="margin-top: 10px;" onclick="closeModal('modal-rules')">Close</button>
     </div>
@@ -2229,9 +2438,8 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 10px;">⚖️ Terms & Anti-Cheat Policy</h3>
       <div style="font-size: 11.5px; line-height: 1.55; color: var(--text-muted);">
-        <p style="margin-bottom: 8px;">• Ek device par sirf ek hi account allowed hai. Multiple fake referrals banane par account permanent ban kar diya jayega.</p>
-        <p style="margin-bottom: 8px;">• Sponsored ads par self-click ya VPN ka istemal sakht mana hai.</p>
-        <p style="margin-bottom: 8px;">• Gift card aur UPI payouts verification ke baad 24–48 ghante mein deliver kiye jaate hain.</p>
+        <p style="margin-bottom: 8px;">• Ek device par sirf ek hi account allowed hai. Referral bonus tabhi milega jab invited friend kam-az-kam 2 games khele.</p>
+        <p style="margin-bottom: 8px;">• Freelance deals sirf SkillDrop Escrow mein karein. Bahar direct payment karne par platform zimmedar nahi hoga.</p>
       </div>
       <button class="btn btn-outline btn-full" style="margin-top: 10px;" onclick="closeModal('modal-terms')">I Agree</button>
     </div>
@@ -2266,7 +2474,7 @@
         <button class="btn btn-outline av-opt" data-av="🦁">🦁</button>
       </div>
       <div class="field"><label>Display Name</label><input type="text" id="editNameInput" /></div>
-      <div class="field"><label>Short Bio</label><input type="text" id="editBioInput" /></div>
+      <div class="field"><label>My Skills (e.g. Thumbnail Maker, Video Editor)</label><input type="text" id="editBioInput" /></div>
       <div class="field"><label>Saved UPI ID or Gmail for Payouts</label><input type="text" id="editUpiInput" /></div>
       <div style="display: flex; gap: 8px; margin-top: 10px;">
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-edit-profile')">Cancel</button>
@@ -2278,7 +2486,7 @@
   <!-- MODAL: FOUNDER ADMIN PANEL (5-Tap Logo • PIN: 786090) -->
   <div id="modal-admin" class="modal-backdrop">
     <div class="modal-box">
-      <h3 style="color: var(--emerald); margin-bottom: 10px;">🛡️ Founder Admin Control</h3>
+      <h3 style="color: var(--emerald); margin-bottom: 10px;">🛡️ Founder Admin & Profit Vault</h3>
       <div id="adminPinGate">
         <div class="field">
           <label>Enter 6-Digit Secret PIN</label>
@@ -2291,6 +2499,18 @@
       </div>
 
       <div id="adminDashboardContent" style="display: none;">
+        <!-- Founder Commission Vault -->
+        <div class="card" style="background: linear-gradient(135deg, #135E3D, #0D442B); color: #fff;">
+          <div style="font-size: 11px; color: #A7F3D0; font-weight: 700;">💰 FOUNDER COMMISSION VAULT (FREELANCE + AFFILIATE)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+            <div>
+              <div style="font-size: 22px; font-weight: 800;" id="admVaultCoins">0 🪙</div>
+              <div style="font-size: 12px; color: #FDE68A;" id="admVaultInr">Available Profit: ₹0.00</div>
+            </div>
+            <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="adminSettleCommissionVault()">Withdraw / Settle</button>
+          </div>
+        </div>
+
         <div class="ref-stats" style="margin-bottom: 10px;">
           <div class="stat-mini">
             <strong id="admTotalUsers">—</strong>
@@ -2300,6 +2520,23 @@
             <strong id="admPendingRedeems">—</strong>
             <span>Pending Redeems</span>
           </div>
+        </div>
+
+        <!-- Add Affiliate / EarnKaro Link -->
+        <div class="card" style="font-size: 12px;">
+          <strong>🔗 Add Affiliate / EarnKaro Offer:</strong>
+          <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; margin-top: 6px;">
+            <input type="text" id="admOfferTitle" class="ref-input" placeholder="Offer Title (e.g. Angel One)" />
+            <input type="number" id="admOfferCoins" class="ref-input" value="150" placeholder="User Coins" />
+          </div>
+          <input type="text" id="admOfferUrl" class="ref-input" style="width:100%;margin-top:5px;" placeholder="https://earnkaro.com/..." />
+          <button class="btn btn-primary btn-full" style="margin-top: 6px;" onclick="adminAddAffiliateOffer()">Publish Affiliate Offer</button>
+        </div>
+
+        <!-- Pending Freelance Gigs Approval -->
+        <div class="card" style="font-size: 12px;">
+          <strong>💼 Submitted Freelance Orders (Release & Take Commission):</strong>
+          <div id="admGigsBox" style="margin-top: 6px; max-height: 150px; overflow-y: auto;">Loading...</div>
         </div>
 
         <div class="card" style="font-size: 12px;">
@@ -2312,7 +2549,7 @@
         </div>
 
         <div class="card" style="font-size: 12px;">
-          <strong>🎟️ Set Promo Code + User Limit:</strong>
+          <strong>🎟️ Set Telegram Promo Code:</strong>
           <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 5px; margin-top: 7px;">
             <input type="text" id="admNewPromo" class="ref-input" placeholder="CODE" style="text-transform:uppercase;" />
             <input type="number" id="admPromoCoins" class="ref-input" value="25" placeholder="Coins" />
@@ -2323,16 +2560,11 @@
 
         <div class="card" style="font-size: 12px;">
           <div class="sub-tabs">
-            <button class="sub-tab-btn active" onclick="switchAdminPayoutTab('pending', this)">⏳ Pending</button>
-            <button class="sub-tab-btn" onclick="switchAdminPayoutTab('approved', this)">✅ Approved List</button>
+            <button class="sub-tab-btn active" onclick="switchAdminPayoutTab('pending', this)">⏳ Pending Payouts</button>
+            <button class="sub-tab-btn" onclick="switchAdminPayoutTab('approved', this)">✅ Approved</button>
           </div>
-          <div id="admPendingBox" style="max-height: 180px; overflow-y: auto;">Loading...</div>
-          <div id="admApprovedBox" style="display: none; max-height: 180px; overflow-y: auto;">Loading...</div>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <strong>📩 Payment Appeals & Help Inbox:</strong>
-          <div id="admAppealsBox" style="margin-top: 7px; max-height: 140px; overflow-y: auto;">Loading...</div>
+          <div id="admPendingBox" style="max-height: 170px; overflow-y: auto;">Loading...</div>
+          <div id="admApprovedBox" style="display: none; max-height: 170px; overflow-y: auto;">Loading...</div>
         </div>
 
         <div class="card" style="font-size: 12px;">
@@ -2351,7 +2583,7 @@
     </div>
   </div>
 
-  <!-- Firebase & Complete SkillDrop v6.0 Master Logic -->
+  <!-- Firebase & Complete SkillDrop v2 Master Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -2400,21 +2632,25 @@
     let currentUser = null;
     let isMaintenanceActive = false;
     let activePromo = { code: "DROP25", coins: 25, maxUses: 50, usedCount: 0 };
+    let founderVaultCoins = 0;
     let selectedRedeemItem = { title: "", coins: 0 };
     let watchCooldownUntil = 0;
     let activeDmTargetId = "";
     let soundEnabled = localStorage.getItem("sd_sound") !== "off";
+    let currentISTDateCache = "";
 
     let userData = {
       uniqueId: "",
       name: "Guest Creator",
       email: "",
       avatar: "🚀",
-      bio: "Learning & earning on SkillDrop",
+      bio: "Thumbnail Designer & Creator",
       upi: "",
       coins: 0,
       xp: 0,
       level: 1,
+      gamesPlayedTotal: 0,
+      gigsCompleted: 0,
       streakDay: 0,
       lastDailyDate: "",
       comboDate: "",
@@ -2434,30 +2670,28 @@
       seenQuizIds: [],
       arenaRating: 1000,
       arenaWins: 0,
-      arenaStreak: 0,
-      lastArenaDate: "",
-      arenaFreeDate: "",
-      arenaFreeUsed: 0,
       lastHourlyTs: 0,
       usedPromos: [],
       completedActions: {},
+      friends: [],
       refCode: "",
       referredBy: "",
+      refRewarded: false,
       refCount: 0,
       refCoins: 0,
       banned: false
     };
 
     const LEVELS = [
-      { lvl: 1, name: "Starter", minXp: 0 },
-      { lvl: 2, name: "Explorer", minXp: 1500 },
-      { lvl: 3, name: "Junior Creator", minXp: 4500 },
-      { lvl: 4, name: "Pro Creator", minXp: 10000 },
-      { lvl: 5, name: "Elite Studio", minXp: 20000 },
-      { lvl: 6, name: "Verified Partner", minXp: 40000 }
+      { lvl: 1, name: "Rookie", minXp: 0, perk: "Arena Games (Easy), 50-Coin Hourly Box & Daily Streak" },
+      { lvl: 2, name: "Hustler", minXp: 200, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
+      { lvl: 3, name: "Challenger", minXp: 500, perk: "+1 Extra Coin on Arena wins + Medium Difficulty Games" },
+      { lvl: 4, name: "Strategist", minXp: 1000, perk: "Pro Freelance Orders (₹150–₹500) + Hard Grid Mode" },
+      { lvl: 5, name: "Champion", minXp: 2000, perk: "+2 Extra Coins on Arena wins + Top-10 Leaderboard Highlight" },
+      { lvl: 6, name: "Grandmaster", minXp: 3500, perk: "👑 VIP Partner Badge + Priority Instant Payouts + Master Games" }
     ];
 
-    const STREAK_REWARDS = [10, 15, 20, 25, 30, 40, 100];
+    const STREAK_REWARDS = [10, 20, 25, 30, 40, 50, 100];
 
     const QUIZ_BANK = [
       { id: "ez1", diff: "easy", mood: "😂 Funny", q: "Subah alarm bajne ke baad 'Sirf 5 minute aur sounga' bolne se kitne ghante beet jaate hain?", opts: ["Poore 2 ghante", "5 second", "Alarm toot jaata hai", "Neend ud jaati hai"], ans: 0 },
@@ -2475,18 +2709,41 @@
     ];
 
     const I18N = {
-      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Partner Spotlight (15s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
-      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", watchTitle: "ਪਾਰਟਨਰ ਸਪੌਟਲਾਈਟ ਦੇਖੋ (15s)", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
-      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", watchTitle: "पार्टनर स्पॉटलाइट देखें (15s)", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
-      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Partner Spotlight (15s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
+      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Ad Spotlight (30s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
+      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", watchTitle: "ਐਡ ਦੇਖੋ ਤੇ ਕਮਾਓ (30s)", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
+      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", watchTitle: "विज्ञापन देखें (30s)", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
+      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Ad Spotlight (30s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
     };
 
-    function getISTDateStr() {
+    // STRICT IST (UTC+5:30) 12:00 AM MIDNIGHT AUTO-RESET ENGINE
+    function getISTDateObj() {
       const now = new Date();
       const istOffset = 5.5 * 60 * 60 * 1000;
-      const istDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + istOffset);
-      return istDate.toISOString().slice(0, 10);
+      return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + istOffset);
     }
+
+    function getISTDateStr() {
+      return getISTDateObj().toISOString().slice(0, 10);
+    }
+
+    function updateISTMidnightTicker() {
+      const istNow = getISTDateObj();
+      const todayStr = istNow.toISOString().slice(0, 10);
+      if (currentISTDateCache && currentISTDateCache !== todayStr) {
+        currentISTDateCache = todayStr;
+        renderUI();
+        showToast("🕛 12:00 AM IST! All daily limits refreshed!");
+      }
+      currentISTDateCache = todayStr;
+
+      const minsLeftTotal = (23 - istNow.getHours()) * 60 + (59 - istNow.getMinutes());
+      const h = Math.floor(minsLeftTotal / 60);
+      const m = minsLeftTotal % 60;
+      const el = document.getElementById("istCountdownLabel");
+      if (el) el.textContent = `Resets in ${h}h ${m}m`;
+    }
+    setInterval(updateISTMidnightTicker, 15000);
+    updateISTMidnightTicker();
 
     function playCoinSound() {
       if (!soundEnabled) return;
@@ -2546,10 +2803,13 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2600);
+      setTimeout(() => { t.style.display = "none"; }, 2700);
     };
 
-    window.openModal = (id) => document.getElementById(id).classList.add("open");
+    window.openModal = (id) => {
+      if (id === "modal-levels") renderLevelsRoadmap();
+      document.getElementById(id).classList.add("open");
+    };
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
 
     window.switchTab = (viewId, btnEl) => {
@@ -2557,9 +2817,18 @@
       document.getElementById(viewId).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      if (viewId === "view-community") loadCommunityFeed();
-      if (viewId === "view-wallet") { loadMyWithdrawals(); loadPassbook(); }
+      if (viewId === "view-community") { loadCommunityFeed(); renderFriendsList(); }
+      if (viewId === "view-arena") loadFreelanceGigs();
       if (viewId === "view-refer") loadLeaderboard();
+      if (viewId === "view-profile") { loadMyWithdrawals(); loadPassbook(); }
+    };
+
+    window.switchArenaSubTab = (sub, btnEl) => {
+      document.querySelectorAll("#view-arena .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("arena-sub-games").style.display = sub === "games" ? "block" : "none";
+      document.getElementById("arena-sub-freelance").style.display = sub === "freelance" ? "block" : "none";
+      if (sub === "freelance") loadFreelanceGigs();
     };
 
     window.switchCommTab = (sub, btnEl) => {
@@ -2569,14 +2838,22 @@
       document.getElementById("comm-group").style.display = sub === "group" ? "block" : "none";
       document.getElementById("comm-dm").style.display = sub === "dm" ? "block" : "none";
       if (sub === "group") loadGroupChat();
+      if (sub === "dm") renderFriendsList();
     };
 
-    window.switchWalletTab = (sub, btnEl) => {
-      document.querySelectorAll("#view-wallet .sub-tab-btn").forEach(b => b.classList.remove("active"));
+    window.switchProfileSubTab = (sub, btnEl) => {
+      document.querySelectorAll("#view-profile > .sub-tabs .sub-tab-btn").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
-      document.getElementById("wallet-store").style.display = sub === "store" ? "block" : "none";
-      document.getElementById("wallet-history").style.display = sub === "history" ? "block" : "none";
-      if (sub === "history") { loadMyWithdrawals(); loadPassbook(); }
+      document.getElementById("prof-sub-overview").style.display = sub === "overview" ? "block" : "none";
+      document.getElementById("prof-sub-ledger").style.display = sub === "ledger" ? "block" : "none";
+      if (sub === "ledger") { loadPassbook(); loadMyWithdrawals(); }
+    };
+
+    window.switchLedgerSide = (side, btnEl) => {
+      document.querySelectorAll("#prof-sub-ledger .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("ledger-coin-box").style.display = side === "coin" ? "block" : "none";
+      document.getElementById("ledger-transaction-box").style.display = side === "transaction" ? "block" : "none";
     };
 
     window.copyMyUserId = () => {
@@ -2600,31 +2877,21 @@
     };
 
     window.handleSettingsAuth = () => {
-      if (currentUser) {
-        signOut(auth);
-        showToast("Signed out successfully");
-      } else {
-        openModal("modal-auth");
-      }
+      if (currentUser) { signOut(auth); showToast("Signed out"); }
+      else openModal("modal-auth");
     };
 
-    // Real Firebase Live Online Presence
+    // Live Presence
     const sessionVisitorId = localStorage.getItem("sd_session_id") || ("v_" + Math.random().toString(36).slice(2, 10));
     localStorage.setItem("sd_session_id", sessionVisitorId);
 
     async function updateRealLivePresence() {
       try {
         const nowMs = Date.now();
-        await setDoc(doc(db, "presence", sessionVisitorId), {
-          uid: currentUser ? currentUser.uid : "guest",
-          lastActive: nowMs
-        }, { merge: true });
-        const twoMinsAgo = nowMs - 120000;
-        const snap = await getDocs(query(collection(db, "presence"), where("lastActive", ">=", twoMinsAgo)));
+        await setDoc(doc(db, "presence", sessionVisitorId), { uid: currentUser ? currentUser.uid : "guest", lastActive: nowMs }, { merge: true });
+        const snap = await getDocs(query(collection(db, "presence"), where("lastActive", ">=", nowMs - 120000)));
         document.getElementById("onlineCountText").textContent = `${Math.max(1, snap.size)} Online`;
-      } catch (e) {
-        document.getElementById("onlineCountText").textContent = "1 Online";
-      }
+      } catch (e) {}
     }
     setInterval(updateRealLivePresence, 30000);
     updateRealLivePresence();
@@ -2635,10 +2902,55 @@
       return current;
     }
 
+    function getLevelDifficultySpecs() {
+      const lvl = userData.level || 1;
+      if (lvl <= 3) {
+        return {
+          tier: "Lvl 1–3",
+          memTiles: 6, memCols: 3, memTotalCells: 9, memPreviewMs: 2200,
+          mathOps: ["+", "-"], mathLabel: "Lvl 1–3 • + / -",
+          oddCols: 3, oddTotal: 9, oddLabel: "Lvl 1–3 • 3×3 Grid",
+          colorCount: 3, colorLabel: "Lvl 1–3 • 3 Colors"
+        };
+      } else if (lvl <= 7) {
+        return {
+          tier: "Lvl 4–7",
+          memTiles: 7, memCols: 4, memTotalCells: 16, memPreviewMs: 2000,
+          mathOps: ["+", "-", "×"], mathLabel: "Lvl 4–7 • + / - / ×",
+          oddCols: 4, oddTotal: 16, oddLabel: "Lvl 4–7 • 4×4 Grid",
+          colorCount: 5, colorLabel: "Lvl 4–7 • 5 Colors"
+        };
+      } else {
+        return {
+          tier: `Lvl ${lvl}+`,
+          memTiles: 9, memCols: 4, memTotalCells: 16, memPreviewMs: 1700,
+          mathOps: ["+", "-", "×"], mathLabel: `Lvl ${lvl} • Pro Speed`,
+          oddCols: 5, oddTotal: 25, oddLabel: `Lvl ${lvl} • 5×5 Grid`,
+          colorCount: 6, colorLabel: `Lvl ${lvl} • 6 Colors`
+        };
+      }
+    }
+
+    function renderLevelsRoadmap() {
+      const curLvl = userData.level || 1;
+      const box = document.getElementById("levelsRoadmapContainer");
+      box.innerHTML = LEVELS.map(item => {
+        const isCurrent = item.lvl === curLvl;
+        const isUnlocked = curLvl >= item.lvl;
+        return `<div class="card" style="padding:11px;border-color:${isCurrent ? 'var(--emerald)' : 'var(--border-subtle)'};background:${isCurrent ? 'var(--emerald-light)' : '#fff'};">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+            <strong style="font-size:13px;color:var(--text-main);">Level ${item.lvl} • ${item.name}</strong>
+            <span class="reward-pill" style="margin:0;">${item.minXp} XP ${isUnlocked ? '✅' : '🔒'}</span>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);">${item.perk}</p>
+        </div>`;
+      }).join("");
+    }
+
     function getTotalQuizRoundsLeft() {
       const today = getISTDateStr();
       const usedToday = userData.quizDate === today ? (Number(userData.quizPlaysToday) || 0) : 0;
-      return Math.max(0, 3 - usedToday) + (Number(userData.extraQuizCredits) || 0);
+      return Math.max(0, 5 - usedToday) + (Number(userData.extraQuizCredits) || 0);
     }
 
     function renderUI() {
@@ -2646,6 +2958,7 @@
       const lvlObj = computeLevel(userData.xp || 0);
       userData.level = lvlObj.lvl;
       const nextLvlObj = LEVELS.find(l => l.lvl === lvlObj.lvl + 1);
+      const specs = getLevelDifficultySpecs();
 
       const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes((currentUser?.email || "").toLowerCase());
       document.getElementById("userLevelBadge").textContent = isOwner
@@ -2670,80 +2983,80 @@
       const nextXp = nextLvlObj ? nextLvlObj.minXp : lvlObj.minXp;
       const pct = nextLvlObj ? Math.min(100, Math.round(((userData.xp - lvlObj.minXp) / (nextXp - lvlObj.minXp)) * 100)) : 100;
       document.getElementById("xpLabel").textContent = `XP: ${userData.xp} / ${nextXp}`;
-      document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl}` : "Max Level";
+      document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl} (${nextLvlObj.name})` : "Max Level";
       document.getElementById("xpFillBar").style.width = `${pct}%`;
+
+      // Update Level-Scaled Game Labels
+      document.getElementById("homeSkillLvlBadge").textContent = `Difficulty: ${specs.tier}`;
+      document.getElementById("tileMathDiff").textContent = specs.mathLabel;
+      document.getElementById("tileMemDiff").textContent = `Lvl ${lvlObj.lvl} • ${specs.memTiles} Tiles`;
+      document.getElementById("arenaStreakPill").textContent = `🔥 Level ${lvlObj.lvl}`;
+      document.getElementById("arenaMemDesc").textContent = `${specs.tier}: ${specs.memTiles} Glowing Tiles • Unlimited Plays`;
+      document.getElementById("arenaMathDesc").textContent = `${specs.mathLabel} • Unlimited Speed Race`;
+      document.getElementById("arenaOddDesc").textContent = `${specs.oddLabel} • Spot odd icon fast!`;
+      document.getElementById("arenaColorDesc").textContent = `${specs.colorLabel} • Tap ink color!`;
+
+      // Freelance Access Banner (Level 1 Locked -> Level 2 Unlocked)
+      const flBanner = document.getElementById("freelanceAccessBanner");
+      if (lvlObj.lvl < 2 && !isOwner) {
+        flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (200 XP)</strong> to accept Thumbnail, Video & Script orders.`;
+      } else {
+        flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
+      }
 
       // Daily 5-Task Combo
       const comboCount = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
       const comboClaimed = userData.comboDate === today && userData.comboClaimedToday;
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
       const btnCombo = document.getElementById("btnClaimCombo");
-      if (comboClaimed) {
-        markBtnDone("btnClaimCombo", "Claimed ✓");
-      } else if (comboCount >= 5) {
-        btnCombo.disabled = false;
-        btnCombo.className = "btn btn-gold";
-        btnCombo.textContent = "Claim +30 🪙";
-      } else {
-        btnCombo.disabled = true;
-        btnCombo.className = "btn btn-locked";
-        btnCombo.textContent = `${comboCount}/5`;
-      }
+      if (comboClaimed) markBtnDone("btnClaimCombo", "Claimed ✓");
+      else if (comboCount >= 5) { btnCombo.disabled = false; btnCombo.className = "btn btn-gold"; btnCombo.textContent = "Claim +30 🪙"; }
+      else { btnCombo.disabled = true; btnCombo.className = "btn btn-locked"; btnCombo.textContent = `${comboCount}/5`; }
 
-      // 7-Day Daily Check-In (100% Fixed for both old & new accounts)
+      // 7-Day Streak
       const claimedToday = String(userData.lastDailyDate || "").slice(0, 10) === today;
       const curDayIdx = Number(userData.streakDay) || 0;
       const nextDayNum = claimedToday ? curDayIdx : (curDayIdx % 7) + 1;
       const btnDaily = document.getElementById("btnDailyClaim");
-      if (claimedToday) {
-        markBtnDone("btnDailyClaim", `Day ${curDayIdx || 1} ✓`);
-      } else {
-        btnDaily.disabled = false;
-        btnDaily.className = "btn btn-gold";
-        btnDaily.textContent = `Claim D${nextDayNum}`;
-      }
+      if (claimedToday) markBtnDone("btnDailyClaim", `Day ${curDayIdx || 1} ✓`);
+      else { btnDaily.disabled = false; btnDaily.className = "btn btn-gold"; btnDaily.textContent = `Claim D${nextDayNum}`; }
+
       document.getElementById("streakGrid").innerHTML = STREAK_REWARDS.map((rew, idx) => {
         const dNum = idx + 1;
         const isDone = dNum <= curDayIdx;
         const isToday = !claimedToday && dNum === nextDayNum;
-        return `<div class="streak-day ${isDone ? 'claimed' : ''} ${isToday ? 'today' : ''}">
-          D${dNum}<strong>+${rew}</strong>
-        </div>`;
+        return `<div class="streak-day ${isDone ? 'claimed' : ''} ${isToday ? 'today' : ''}">D${dNum}<strong>+${rew}</strong></div>`;
       }).join("");
 
       // Watch Ad 10/Day
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 10 Watched • +10 Coins`;
+      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 10 • +15 Coins & +5 XP`;
       if (watchedToday >= 10) markBtnDone("btnWatchAd", "10/10 ✓");
 
-      // Scratch, Spin, Rush, Quiz Limits
-      const scratchLeft = Math.max(0, 2 - (userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0));
-      document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 2 Left Today`;
+      // Scratch 5/5, Spin 5/5, Rush 3/3, Quiz 5 Free
+      const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0));
+      document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 5 Left Today`;
       if (scratchLeft === 0) markBtnDone("btnOpenScratch", "Done ✓");
 
-      const spinLeft = Math.max(0, 3 - (userData.spinDate === today ? (userData.spinCountToday || 0) : 0));
-      document.getElementById("spinLimitLabel").textContent = `${spinLeft} / 3 Left Today`;
+      const spinLeft = Math.max(0, 5 - (userData.spinDate === today ? (userData.spinCountToday || 0) : 0));
+      document.getElementById("spinLimitLabel").textContent = `${spinLeft} / 5 Left Today`;
       if (spinLeft === 0) markBtnDone("btnOpenSpin", "Done ✓");
 
-      const rushLeft = Math.max(0, 2 - (userData.rushDate === today ? (userData.rushCountToday || 0) : 0));
-      document.getElementById("rushLimitLabel").textContent = `${rushLeft} / 2 Left Today`;
+      const rushLeft = Math.max(0, 3 - (userData.rushDate === today ? (userData.rushCountToday || 0) : 0));
+      document.getElementById("rushLimitLabel").textContent = `${rushLeft} / 3 Left Today`;
       if (rushLeft === 0) markBtnDone("btnOpenRush", "Done ✓");
 
       const totalQuizLeft = getTotalQuizRoundsLeft();
-      document.getElementById("quizLimitLabel").textContent = `${totalQuizLeft} Rounds • +20 Pack (200🪙)`;
+      document.getElementById("quizLimitLabel").textContent = `${totalQuizLeft} Free • +15 Buy`;
       document.getElementById("quizAvailableRoundsBadge").textContent = `${totalQuizLeft} Rounds Left`;
 
-      // Arena & Performance Stats
-      document.getElementById("arenaStreakPill").textContent = `🔥 ${userData.arenaStreak || 0} Streak`;
+      // Arena & Performance
       document.getElementById("arenaRatingStat").textContent = userData.arenaRating || 1000;
       document.getElementById("arenaWinsStat").textContent = userData.arenaWins || 0;
-      const arenaFreeLeft = Math.max(0, 3 - (userData.arenaFreeDate === today ? (userData.arenaFreeUsed || 0) : 0));
-      document.getElementById("arenaFreeLeftStat").textContent = `${arenaFreeLeft} / 3`;
-
       document.getElementById("perfLevelVal").textContent = `Level ${userData.level}`;
       document.getElementById("perfEloVal").textContent = userData.arenaRating || 1000;
       document.getElementById("perfWinsVal").textContent = userData.arenaWins || 0;
-      document.getElementById("perfStreakVal").textContent = `${userData.streakDay || 0} Days`;
+      document.getElementById("perfGigsVal").textContent = userData.gigsCompleted || 0;
 
       // Social Buttons
       const done = userData.completedActions || {};
@@ -2781,16 +3094,13 @@
     }
 
     async function awardReward(coinsToAdd, xpToAdd, reasonLabel, actionKey = null, extraFields = {}, countTowardsCombo = true) {
-      if (!currentUser) {
-        openModal("modal-auth");
-        showToast("Login first to earn Coins!");
-        return false;
-      }
+      if (!currentUser) { openModal("modal-auth"); showToast("Login first to earn Coins!"); return false; }
       if (userData.banned) return showToast("Account restricted.");
 
       const today = getISTDateStr();
       userData.coins = (Number(userData.coins) || 0) + coinsToAdd;
       userData.xp = (Number(userData.xp) || 0) + xpToAdd;
+      userData.gamesPlayedTotal = (Number(userData.gamesPlayedTotal) || 0) + 1;
 
       if (countTowardsCombo) {
         const prevCombo = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
@@ -2810,14 +3120,26 @@
         await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
         await logPassbook(reasonLabel, `+${coinsToAdd} 🪙`);
 
-        if (userData.referredBy && coinsToAdd >= 10) {
+        // Anti-Cheat Referral Reward Check: Trigger +100 Coins to referrer once invited friend plays 2 games!
+        if (userData.referredBy && !userData.refRewarded && userData.gamesPlayedTotal >= 2) {
+          userData.refRewarded = true;
+          await setDoc(doc(db, "users", currentUser.uid), { refRewarded: true }, { merge: true });
+          const qSnap = await getDocs(query(collection(db, "users"), where("refCode", "==", userData.referredBy), limit(1)));
+          qSnap.forEach(async (docSnap) => {
+            const d = docSnap.data();
+            const newCount = (d.refCount || 0) + 1;
+            let bonus = 100;
+            if (newCount === 5) bonus += 200;
+            if (newCount === 10) bonus += 500;
+            await updateDoc(doc(db, "users", docSnap.id), {
+              refCount: increment(1), refCoins: increment(bonus), coins: increment(bonus), xp: increment(20)
+            });
+          });
+        } else if (userData.referredBy && userData.refRewarded && coinsToAdd >= 10) {
           const commCoins = Math.max(1, Math.floor(coinsToAdd * 0.10));
           const qSnap = await getDocs(query(collection(db, "users"), where("refCode", "==", userData.referredBy), limit(1)));
           qSnap.forEach(async (docSnap) => {
-            await updateDoc(doc(db, "users", docSnap.id), {
-              coins: increment(commCoins),
-              refCoins: increment(commCoins)
-            });
+            await updateDoc(doc(db, "users", docSnap.id), { coins: increment(commCoins), refCoins: increment(commCoins) });
           });
         }
       } catch (e) {}
@@ -2833,108 +3155,101 @@
       const count = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
       if (count < 5) return showToast("Complete 5 tasks/games first!");
       if (userData.comboDate === today && userData.comboClaimedToday) return showToast("Already claimed today!");
-      await awardReward(30, 8, "Daily 5-Task Treasure Chest", null, { comboClaimedToday: true }, false);
+      await awardReward(30, 10, "Daily 5-Task Claim Bonus", null, { comboClaimedToday: true }, false);
     };
 
-    // Fixed 7-Day Daily Check-In Claim
+    // 7-Day Daily Check-In
     window.claimDailyBonus = async () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      if (String(userData.lastDailyDate || "").slice(0, 10) === today) {
-        return showToast("Aaj ka Daily Bonus already claimed hai!");
-      }
-      const btn = document.getElementById("btnDailyClaim");
-      if (btn) { btn.disabled = true; btn.textContent = "Claiming..."; }
-
+      if (String(userData.lastDailyDate || "").slice(0, 10) === today) return showToast("Aaj ka Daily Check-In already claimed!");
       const nextDay = ((Number(userData.streakDay) || 0) % 7) + 1;
       const rewardCoins = STREAK_REWARDS[nextDay - 1] || 10;
-
-      await awardReward(rewardCoins, 5, `Day ${nextDay} Check-In Streak`, null, {
-        lastDailyDate: today,
-        streakDay: nextDay
-      });
+      await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // Watch Partner Spotlight
-    window.startWatchTask = () => {
+    // 30-SECOND WATCH AD WITH × CLOSE BUTTON + 30-SECOND COOLDOWN
+    let watchModalIv = null, watchReadyToClose = false;
+    window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
       if (watchedToday >= 10) return showToast("Daily limit (10/10) reached!");
       const now = Date.now();
-      if (now < watchCooldownUntil) return showToast(`Wait ${Math.ceil((watchCooldownUntil - now) / 1000)}s cooldown!`);
-      const btn = document.getElementById("btnWatchAd");
-      if (btn.disabled) return;
-      btn.disabled = true;
+      if (now < watchCooldownUntil) return showToast(`Next ad in ${Math.ceil((watchCooldownUntil - now) / 1000)}s!`);
 
+      watchReadyToClose = false;
+      const closeXBtn = document.getElementById("btnCloseWatchAdX");
+      closeXBtn.className = "btn btn-locked";
+      closeXBtn.style.opacity = "0.45";
+      document.getElementById("watchModalProgressBar").style.width = "0%";
+      openModal("modal-watch-ad");
       window.open(SMARTLINK_URL, "_blank");
-      const wrap = document.getElementById("watchBarWrap");
-      const fill = document.getElementById("watchBarFill");
-      wrap.style.display = "block";
-      fill.style.width = "0%";
 
-      let elapsed = 0;
-      const total = 15;
-      btn.textContent = `${total}s...`;
-      const timer = setInterval(async () => {
-        elapsed++;
-        fill.style.width = `${Math.round((elapsed / total) * 100)}%`;
-        btn.textContent = (total - elapsed) > 0 ? `${total - elapsed}s...` : "Done";
-        if (elapsed >= total) {
-          clearInterval(timer);
-          wrap.style.display = "none";
-          btn.disabled = false;
-          btn.textContent = "Watch";
-          watchCooldownUntil = Date.now() + 20000;
-          await awardReward(10, 3, "Partner Spotlight Watch", null, {
-            watchDate: today, watchCountToday: watchedToday + 1
-          });
+      let secLeft = 30;
+      document.getElementById("watchModalTimerText").textContent = `${secLeft}s`;
+      clearInterval(watchModalIv);
+      watchModalIv = setInterval(() => {
+        secLeft--;
+        const pct = Math.round(((30 - secLeft) / 30) * 100);
+        document.getElementById("watchModalProgressBar").style.width = `${pct}%`;
+        if (secLeft > 0) {
+          document.getElementById("watchModalTimerText").textContent = `${secLeft}s`;
+        } else {
+          clearInterval(watchModalIv);
+          watchReadyToClose = true;
+          document.getElementById("watchModalTimerText").textContent = "DONE ✅";
+          document.getElementById("watchModalSubText").innerHTML = `Upar <strong>×</strong> button dabakar <strong>+15 Coins</strong> claim karein!`;
+          closeXBtn.className = "btn btn-danger";
+          closeXBtn.style.opacity = "1";
         }
       }, 1000);
     };
 
-    // MATIKS-STYLE 1v1 SPEED MATH DUAL (CUSTOM NUMPAD + AUTO-SUBMIT)
-    let arenaStakeMode = "free";
-    let mYouPts = 0, mBotPts = 0, mTimeLeft = 45, mMathInt, mBotInt;
-    let mCurrentAns = 0, mUserInput = "";
+    window.closeAndClaimWatchAd = async () => {
+      if (!watchReadyToClose) return showToast("30 second poora hone ke baad × dabbaein!");
+      watchReadyToClose = false;
+      closeModal("modal-watch-ad");
 
-    window.setArenaStake = (mode, btnEl) => {
-      arenaStakeMode = mode;
-      document.querySelectorAll("#view-arena .sub-tab-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+      const today = getISTDateStr();
+      const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
+      await awardReward(15, 5, "Watch Ad (30s Spotlight)", null, {
+        watchDate: today, watchCountToday: watchedToday + 1
+      });
+
+      // Start 30-second cooldown for next ad
+      watchCooldownUntil = Date.now() + 30000;
+      const btn = document.getElementById("btnWatchAd");
+      const badge = document.getElementById("watchCooldownBadge");
+      btn.disabled = true;
+      const cdIv = setInterval(() => {
+        const rem = Math.ceil((watchCooldownUntil - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.textContent = `Wait ${rem}s`;
+          badge.textContent = `Next Ad in ${rem}s`;
+        } else {
+          clearInterval(cdIv);
+          btn.disabled = false;
+          btn.textContent = "Watch Ad";
+          badge.textContent = "Ready to Watch";
+        }
+      }, 1000);
     };
 
-    async function deductArenaEntry() {
-      if (!currentUser) { openModal("modal-auth"); return false; }
-      const today = getISTDateStr();
-      const freeUsed = userData.arenaFreeDate === today ? (Number(userData.arenaFreeUsed) || 0) : 0;
+    // GAME 1: 1v1 SPEED MATH DUAL (UNLIMITED + PROGRESSIVE LEVEL)
+    let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
+    let mCurrentAns = 0, mUserInput = "";
 
-      if (arenaStakeMode === "free") {
-        if (freeUsed >= 3) { showToast("Aaj ke 3 Free Duels poore! 20-Coin Duel khelein."); return false; }
-        userData.arenaFreeDate = today;
-        userData.arenaFreeUsed = freeUsed + 1;
-      } else {
-        if ((Number(userData.coins) || 0) < 20) { showToast("20-Coin Duel ke liye kam-az-kam 20 Coins chahiye!"); return false; }
-        userData.coins -= 20;
-        await logPassbook("Arena 20-Coin Duel Entry", "-20 🪙");
-      }
-      renderUI();
-      await setDoc(doc(db, "users", currentUser.uid), {
-        coins: userData.coins, arenaFreeDate: userData.arenaFreeDate, arenaFreeUsed: userData.arenaFreeUsed
-      }, { merge: true });
-      return true;
-    }
-
-    window.openMatiksMathModal = async () => {
-      if (!(await deductArenaEntry())) return;
+    window.openMatiksMathModal = () => {
+      if (!currentUser) return openModal("modal-auth");
       clearInterval(mMathInt); clearInterval(mBotInt);
-      mYouPts = 0; mBotPts = 0; mTimeLeft = 45;
+      mYouPts = 0; mBotPts = 0; mTimeLeft = 40;
       const rivals = ["Sero", "Rohan_07", "SimranK", "Kabir_X", "Ananya_Pro"];
       const rName = rivals[Math.floor(Math.random() * rivals.length)];
       document.getElementById("mBotName").textContent = rName;
       document.getElementById("mYouScore").textContent = "0";
       document.getElementById("mBotScore").textContent = "0";
-      document.getElementById("mHintBadge").textContent = `Solve fast to beat ${rName}!`;
+      document.getElementById("mHintBadge").textContent = `Level ${userData.level} Mode • Beat ${rName}!`;
       openModal("modal-matiks-math");
       mNextQuestion();
 
@@ -2944,28 +3259,30 @@
         if (mTimeLeft <= 0) finishMatiksMath(rName);
       }, 1000);
 
+      const botSpeed = userData.level >= 4 ? 3000 : 3800;
       mBotInt = setInterval(() => {
-        if (Math.random() > 0.38) {
+        if (Math.random() > 0.35) {
           mBotPts++;
           document.getElementById("mBotScore").textContent = mBotPts;
         }
-      }, 3600);
+      }, botSpeed);
     };
 
     function mNextQuestion() {
       mUserInput = "";
       mUpdateAnsBox();
-      const ops = ["+", "-", "×"];
-      const op = ops[Math.floor(Math.random() * ops.length)];
+      const specs = getLevelDifficultySpecs();
+      const op = specs.mathOps[Math.floor(Math.random() * specs.mathOps.length)];
+      const mult = userData.level >= 8 ? 2 : 1;
       let a, b;
-      if (op === "+") { a = Math.floor(Math.random() * 35) + 10; b = Math.floor(Math.random() * 25) + 5; mCurrentAns = a + b; }
-      else if (op === "-") { a = Math.floor(Math.random() * 40) + 20; b = Math.floor(Math.random() * 18) + 3; mCurrentAns = a - b; }
-      else { a = Math.floor(Math.random() * 11) + 2; b = Math.floor(Math.random() * 9) + 2; mCurrentAns = a * b; }
+      if (op === "+") { a = (Math.floor(Math.random() * 35) + 10) * mult; b = (Math.floor(Math.random() * 25) + 5) * mult; mCurrentAns = a + b; }
+      else if (op === "-") { a = (Math.floor(Math.random() * 40) + 25) * mult; b = (Math.floor(Math.random() * 18) + 3) * mult; mCurrentAns = a - b; }
+      else { a = Math.floor(Math.random() * 12) + 3; b = Math.floor(Math.random() * 9) + 2; mCurrentAns = a * b; }
       document.getElementById("mEqDisplay").innerHTML = `${a}<br>${op} ${b}`;
     }
 
     window.mPressNum = (n) => {
-      if (mUserInput.length >= 3) return;
+      if (mUserInput.length >= 4) return;
       mUserInput += n;
       mUpdateAnsBox();
       if (parseInt(mUserInput, 10) === mCurrentAns) {
@@ -2973,78 +3290,63 @@
         document.getElementById("mYouScore").textContent = mYouPts;
         const box = document.getElementById("mAnsBox");
         box.classList.add("correct");
-        document.getElementById("mHintBadge").textContent = mYouPts > mBotPts ? "🔥 You're in the lead!" : "⚡ Keep pushing!";
-        setTimeout(() => { box.classList.remove("correct"); mNextQuestion(); }, 180);
+        setTimeout(() => { box.classList.remove("correct"); mNextQuestion(); }, 160);
       } else if (mUserInput.length >= String(mCurrentAns).length) {
         const box = document.getElementById("mAnsBox");
         box.classList.add("wrong");
-        setTimeout(() => { box.classList.remove("wrong"); mUserInput = ""; mUpdateAnsBox(); }, 240);
+        setTimeout(() => { box.classList.remove("wrong"); mUserInput = ""; mUpdateAnsBox(); }, 220);
       }
     };
 
     window.mBackspace = () => { mUserInput = mUserInput.slice(0, -1); mUpdateAnsBox(); };
     window.mClearInput = () => { mUserInput = ""; mUpdateAnsBox(); };
-    function mUpdateAnsBox() {
-      document.getElementById("mAnsBox").innerHTML = mUserInput || '<span style="color:#2563EB;">|</span>';
-    }
+    function mUpdateAnsBox() { document.getElementById("mAnsBox").innerHTML = mUserInput || '<span style="color:#2563EB;">|</span>'; }
 
-    window.closeMatiksMath = () => {
-      clearInterval(mMathInt); clearInterval(mBotInt);
-      closeModal("modal-matiks-math");
-    };
+    window.closeMatiksMath = () => { clearInterval(mMathInt); clearInterval(mBotInt); closeModal("modal-matiks-math"); };
 
     async function finishMatiksMath(rName) {
       closeMatiksMath();
-      const today = getISTDateStr();
-      let newStreak = Number(userData.arenaStreak) || 0;
-      if (userData.lastArenaDate !== today) newStreak++;
-
-      if (mYouPts >= mBotPts) {
-        const winCoins = arenaStakeMode === "coin20" ? 35 : 10;
-        await awardReward(winCoins, 5, "1v1 Math Dual Victory", null, {
-          arenaRating: (Number(userData.arenaRating) || 1000) + 15,
-          arenaWins: (Number(userData.arenaWins) || 0) + 1,
-          arenaStreak: newStreak,
-          lastArenaDate: today
+      const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
+      if (mYouPts >= mBotPts && mYouPts > 0) {
+        await awardReward(6 + bonus, 8, `1v1 Math Dual Win (Lvl ${userData.level})`, null, {
+          arenaRating: (Number(userData.arenaRating) || 1000) + 12,
+          arenaWins: (Number(userData.arenaWins) || 0) + 1
         });
-        showToast(`🏆 Beat ${rName} (${mYouPts} vs ${mBotPts})! +${winCoins} Coins!`);
       } else {
-        userData.arenaRating = Math.max(800, (Number(userData.arenaRating) || 1000) - 8);
-        userData.arenaStreak = newStreak;
-        userData.lastArenaDate = today;
-        renderUI();
-        await setDoc(doc(db, "users", currentUser.uid), {
-          arenaRating: userData.arenaRating, arenaStreak: newStreak, lastArenaDate: today
-        }, { merge: true });
-        showToast(`Lost (${mYouPts} vs ${mBotPts}). Try again!`);
+        showToast(`Match finished (${mYouPts} vs ${mBotPts}). Try again!`);
       }
     }
 
-    // MATIKS-STYLE MEMORY PATTERN GRID (3x3)
-    let memPattern = [], memUserTaps = [], memCanTap = false, memLvl = 1, memPts = 0;
+    // GAME 2: MEMORY PATTERN GRID (LEVEL 1-3 = 6 TILES, LEVEL 4-7 = 7 TILES, LEVEL 8+ = 9 TILES)
+    let memPattern = [], memUserTaps = [], memCanTap = false, memRound = 1;
 
-    window.openMemoryGridModal = async () => {
-      if (!(await deductArenaEntry())) return;
-      memLvl = 1; memPts = 0;
-      document.getElementById("memLvlDisplay").textContent = memLvl;
-      document.getElementById("memPtsDisplay").textContent = memPts;
+    window.openMemoryGridModal = () => {
+      if (!currentUser) return openModal("modal-auth");
+      memRound = 1;
+      document.getElementById("memLvlDisplay").textContent = userData.level;
+      document.getElementById("memPtsDisplay").textContent = "0";
       openModal("modal-memory-grid");
       setupMemoryGridBoard();
     };
 
     function setupMemoryGridBoard() {
+      const specs = getLevelDifficultySpecs();
       const board = document.getElementById("memGridBoard");
+      const cellSize = specs.memCols === 3 ? "76px" : "60px";
+      board.style.gridTemplateColumns = `repeat(${specs.memCols}, ${cellSize})`;
+      board.style.gridTemplateRows = `repeat(${specs.memCols}, ${cellSize})`;
       board.innerHTML = "";
+
       memPattern = []; memUserTaps = []; memCanTap = false;
-      const count = Math.min(3 + memLvl, 7);
-      while (memPattern.length < count) {
-        const r = Math.floor(Math.random() * 9);
+      const targetTiles = Math.min(specs.memTotalCells - 1, specs.memTiles + (memRound - 1));
+      while (memPattern.length < targetTiles) {
+        const r = Math.floor(Math.random() * specs.memTotalCells);
         if (!memPattern.includes(r)) memPattern.push(r);
       }
-      document.getElementById("memPromptPill").textContent = "Remember the glowing tiles...";
-      document.getElementById("memTapsCounter").textContent = `0 / ${count} taps`;
+      document.getElementById("memPromptPill").textContent = `Memorize ${targetTiles} glowing tiles...`;
+      document.getElementById("memTapsCounter").textContent = `0 / ${targetTiles} taps`;
 
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < specs.memTotalCells; i++) {
         const t = document.createElement("div");
         t.className = "mem-tile";
         t.onclick = () => tapMemoryTile(i, t);
@@ -3057,9 +3359,9 @@
         setTimeout(() => {
           memPattern.forEach(idx => tiles[idx].classList.remove("glow"));
           memCanTap = true;
-          document.getElementById("memPromptPill").textContent = "Select the correct pattern";
-        }, 1250);
-      }, 450);
+          document.getElementById("memPromptPill").textContent = "Tap the exact glowing pattern!";
+        }, specs.memPreviewMs);
+      }, 400);
     }
 
     async function tapMemoryTile(idx, el) {
@@ -3067,87 +3369,262 @@
       if (memPattern.includes(idx)) {
         el.classList.add("glow");
         memUserTaps.push(idx);
-        memPts++;
-        document.getElementById("memPtsDisplay").textContent = memPts;
         document.getElementById("memTapsCounter").textContent = `${memUserTaps.length} / ${memPattern.length} taps`;
         if (memUserTaps.length === memPattern.length) {
           memCanTap = false;
-          memLvl++;
-          document.getElementById("memLvlDisplay").textContent = memLvl;
+          document.getElementById("memPtsDisplay").textContent = memRound;
           document.getElementById("memPromptPill").textContent = "✅ Pattern Matched!";
-          setTimeout(setupMemoryGridBoard, 850);
+          if (memRound >= 2) {
+            setTimeout(async () => {
+              closeModal("modal-memory-grid");
+              const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
+              await awardReward(6 + bonus, 8, `Memory Pattern Win (Lvl ${userData.level})`, null, {
+                arenaWins: (Number(userData.arenaWins) || 0) + 1
+              });
+            }, 600);
+          } else {
+            memRound++;
+            setTimeout(setupMemoryGridBoard, 750);
+          }
         }
       } else {
         memCanTap = false;
         el.classList.add("wrong-tile");
-        setTimeout(async () => {
-          closeModal("modal-memory-grid");
-          const earned = Math.min(35, Math.max(5, Math.floor(memPts * 1.5)));
-          await awardReward(earned, 4, `Memory Pattern Grid (Lvl ${memLvl})`, null, {
-            arenaWins: (Number(userData.arenaWins) || 0) + 1
-          });
-        }, 600);
+        setTimeout(() => { closeModal("modal-memory-grid"); showToast("Wrong tile! Try again."); }, 550);
       }
     }
 
-    // PUZZLE SEQUENCE DUAL
-    let pzTimerIv = null, pzMyPts = 0, pzOppPts = 0, pzCorrectAns = "";
-    window.startPuzzleDuel = async () => {
-      if (!(await deductArenaEntry())) return;
-      pzMyPts = 0; pzOppPts = 0;
-      document.getElementById("pzMyScore").textContent = "0";
-      document.getElementById("pzOppScore").textContent = "0";
-      openModal("modal-puzzle-duel");
-      let timeLeft = 30;
-      document.getElementById("pzTimerPill").textContent = `${timeLeft}s`;
-      nextPuzzleQ();
-      clearInterval(pzTimerIv);
-      pzTimerIv = setInterval(async () => {
-        timeLeft--;
-        document.getElementById("pzTimerPill").textContent = `${timeLeft}s`;
-        if (Math.random() > 0.65) {
-          pzOppPts += 10;
-          document.getElementById("pzOppScore").textContent = pzOppPts;
-        }
-        if (timeLeft <= 0) {
-          closePuzzleDuel();
-          if (pzMyPts >= pzOppPts) {
-            const winCoins = arenaStakeMode === "coin20" ? 35 : 10;
-            await awardReward(winCoins, 5, "Puzzle Sequence Duel Win");
-          } else {
-            showToast(`Puzzle Duel Lost (${pzMyPts} vs ${pzOppPts})`);
-          }
+    // GAME 3: ODD ONE OUT (UNLIMITED + PROGRESSIVE LEVEL GRID)
+    let oddScore = 0, oddTimerIv = null;
+    const ODD_PAIRS = [
+      ["😀", "😃"], ["🍎", "🍅"], ["⚽", "🏀"], ["🦊", "🐱"], ["🌞", "🌝"], ["💎", "🔷"], ["🍀", "☘️"], ["🚗", "🚕"]
+    ];
+
+    window.openOddOneOutModal = () => {
+      if (!currentUser) return openModal("modal-auth");
+      oddScore = 0;
+      let sec = 15;
+      document.getElementById("oddScoreVal").textContent = "0";
+      document.getElementById("oddTimerVal").textContent = `⏱ ${sec}s`;
+      openModal("modal-odd-one");
+      nextOddRound();
+      clearInterval(oddTimerIv);
+      oddTimerIv = setInterval(async () => {
+        sec--;
+        document.getElementById("oddTimerVal").textContent = `⏱ ${sec}s`;
+        if (sec <= 0) {
+          closeOddOneOut();
+          if (oddScore >= 4) {
+            const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
+            await awardReward(5 + bonus, 7, `Odd One Out Win (${oddScore} pts)`, null, {
+              arenaWins: (Number(userData.arenaWins) || 0) + 1
+            });
+          } else showToast(`Score: ${oddScore}. Score 4+ to win coins!`);
         }
       }, 1000);
     };
 
-    function nextPuzzleQ() {
-      const start = 2 + Math.floor(Math.random() * 6);
-      const step = 3 + Math.floor(Math.random() * 5);
-      const ans = start + step * 3;
-      pzCorrectAns = String(ans);
-      document.getElementById("pzPromptBox").textContent = `${start}, ${start + step}, ${start + step * 2}, ?`;
-      const choices = [ans, ans + step, ans - 1, ans + 2].map(String).sort(() => 0.5 - Math.random());
-      document.getElementById("pzOptionsGrid").innerHTML = choices.map(c =>
-        `<button class="btn btn-primary" style="padding:12px;font-size:15px;" onclick="ansPuzzleQ('${c}')">${c}</button>`
+    function nextOddRound() {
+      const specs = getLevelDifficultySpecs();
+      const board = document.getElementById("oddGridBoard");
+      const size = specs.oddCols === 3 ? "68px" : (specs.oddCols === 4 ? "54px" : "45px");
+      board.style.gridTemplateColumns = `repeat(${specs.oddCols}, ${size})`;
+      board.style.gridTemplateRows = `repeat(${specs.oddCols}, ${size})`;
+      board.innerHTML = "";
+
+      const pair = ODD_PAIRS[Math.floor(Math.random() * ODD_PAIRS.length)];
+      const oddIdx = Math.floor(Math.random() * specs.oddTotal);
+      for (let i = 0; i < specs.oddTotal; i++) {
+        const cell = document.createElement("div");
+        cell.className = "odd-cell";
+        cell.style.fontSize = specs.oddCols === 3 ? "28px" : "22px";
+        cell.textContent = i === oddIdx ? pair[1] : pair[0];
+        cell.onclick = () => {
+          if (i === oddIdx) {
+            oddScore++;
+            document.getElementById("oddScoreVal").textContent = oddScore;
+            nextOddRound();
+          } else showToast("Wrong icon!");
+        };
+        board.appendChild(cell);
+      }
+    }
+
+    window.closeOddOneOut = () => { clearInterval(oddTimerIv); closeModal("modal-odd-one"); };
+
+    // GAME 4: COLOR REFLEX STROOP (UNLIMITED + PROGRESSIVE LEVEL COLORS)
+    let colorScore = 0, colorTimerIv = null, targetInkName = "";
+    const COLOR_POOL = [
+      { name: "RED", hex: "#DC2626" },
+      { name: "BLUE", hex: "#2563EB" },
+      { name: "GREEN", hex: "#16A34A" },
+      { name: "ORANGE", hex: "#EA580C" },
+      { name: "PURPLE", hex: "#7C3AED" },
+      { name: "PINK", hex: "#DB2777" }
+    ];
+
+    window.openColorReflexModal = () => {
+      if (!currentUser) return openModal("modal-auth");
+      colorScore = 0;
+      let sec = 15;
+      document.getElementById("colorScoreVal").textContent = "0";
+      document.getElementById("colorTimerVal").textContent = `⏱ ${sec}s`;
+      openModal("modal-color-reflex");
+      nextColorRound();
+      clearInterval(colorTimerIv);
+      colorTimerIv = setInterval(async () => {
+        sec--;
+        document.getElementById("colorTimerVal").textContent = `⏱ ${sec}s`;
+        if (sec <= 0) {
+          closeColorReflex();
+          if (colorScore >= 5) {
+            const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
+            await awardReward(5 + bonus, 7, `Color Reflex Win (${colorScore} pts)`, null, {
+              arenaWins: (Number(userData.arenaWins) || 0) + 1
+            });
+          } else showToast(`Score: ${colorScore}. Score 5+ to win coins!`);
+        }
+      }, 1000);
+    };
+
+    function nextColorRound() {
+      const specs = getLevelDifficultySpecs();
+      const subset = COLOR_POOL.slice(0, specs.colorCount);
+      const wordObj = subset[Math.floor(Math.random() * subset.length)];
+      const inkObj = subset[Math.floor(Math.random() * subset.length)];
+      targetInkName = inkObj.name;
+
+      const disp = document.getElementById("colorWordDisplay");
+      disp.textContent = wordObj.name;
+      disp.style.color = inkObj.hex;
+
+      const grid = document.getElementById("colorChoicesGrid");
+      grid.innerHTML = subset.map(c =>
+        `<button class="color-choice-btn" style="background:${c.hex};" onclick="pickColorReflex('${c.name}')">${c.name}</button>`
       ).join("");
     }
 
-    window.ansPuzzleQ = (c) => {
-      pzMyPts = c === pzCorrectAns ? pzMyPts + 10 : Math.max(0, pzMyPts - 5);
-      document.getElementById("pzMyScore").textContent = pzMyPts;
-      nextPuzzleQ();
+    window.pickColorReflex = (chosen) => {
+      if (chosen === targetInkName) {
+        colorScore++;
+        document.getElementById("colorScoreVal").textContent = colorScore;
+        nextColorRound();
+      } else {
+        showToast("Tap the INK COLOR, not the text!");
+      }
     };
 
-    window.closePuzzleDuel = () => { clearInterval(pzTimerIv); closeModal("modal-puzzle-duel"); };
+    window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // Scratch Card
+    // FREELANCE SKILL MARKETPLACE (LEVEL 1 LOCKED -> LEVEL 2 UNLOCKED)
+    window.publishFreelanceGig = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      const cat = document.getElementById("gigCategoryInput").value;
+      const title = document.getElementById("gigTitleInput").value.trim();
+      const budgetRs = parseInt(document.getElementById("gigBudgetRsInput").value, 10) || 150;
+      const budgetCoins = budgetRs * 100;
+
+      if (!title) return showToast("Enter work title");
+      if ((userData.coins || 0) < budgetCoins) return showToast(`Need ${budgetCoins.toLocaleString()} Coins (₹${budgetRs}) to post!`);
+
+      userData.coins -= budgetCoins;
+      renderUI();
+      closeModal("modal-post-gig");
+      document.getElementById("gigTitleInput").value = "";
+
+      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins }, { merge: true });
+      await logPassbook(`Freelance Escrow Lock: ${title}`, `-${budgetCoins.toLocaleString()} 🪙`);
+      await addDoc(collection(db, "freelanceGigs"), {
+        clientUid: currentUser.uid,
+        clientUniqueId: userData.uniqueId,
+        clientName: userData.name,
+        category: cat,
+        title,
+        budgetRs,
+        budgetCoins,
+        status: "open",
+        workerUid: "",
+        workerName: "",
+        deliveryLink: "",
+        ts: Date.now()
+      });
+      showToast(`Gig posted! ₹${budgetRs} (${budgetCoins.toLocaleString()} Coins) locked.`);
+      loadFreelanceGigs();
+    };
+
+    async function loadFreelanceGigs() {
+      const box = document.getElementById("freelanceGigsList");
+      const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes((currentUser?.email || "").toLowerCase());
+      const canAccept = (userData.level || 1) >= 2 || isOwner;
+
+      try {
+        const snap = await getDocs(query(collection(db, "freelanceGigs"), limit(25)));
+        const gigs = [];
+        snap.forEach(d => gigs.push({ id: d.id, ...d.data() }));
+        gigs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        if (gigs.length === 0) {
+          box.innerHTML = `<div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">
+            Abhi koi active gig nahi hai. "+ Post Work" se Thumbnail/Editing order post karein!
+          </div>`;
+          return;
+        }
+
+        box.innerHTML = gigs.map(g => {
+          const commCoins = Math.round(g.budgetCoins * 0.13);
+          const workerGetsCoins = g.budgetCoins - commCoins;
+          const workerGetsRs = (workerGetsCoins / 100).toFixed(0);
+          let actionHtml = "";
+
+          if (g.status === "open") {
+            if (currentUser && g.clientUid === currentUser.uid) {
+              actionHtml = `<span class="reward-pill">Your Posted Order (Waiting)</span>`;
+            } else if (!canAccept) {
+              actionHtml = `<button class="btn btn-locked" style="width:100%;" onclick="showToast('Level 2 (200 XP) unlock karein!')">🔒 Unlock at Level 2 (200 XP)</button>`;
+            } else {
+              actionHtml = `<button class="btn btn-primary btn-full" onclick="acceptAndDeliverGig('${g.id}', '${g.title.replace(/'/g, "\\'")}')">Accept & Submit Work (Earn ₹${workerGetsRs} / ${workerGetsCoins.toLocaleString()} 🪙)</button>`;
+            }
+          } else if (g.status === "submitted") {
+            actionHtml = `<div style="font-size:11px;color:#B45309;font-weight:700;">⏳ Submitted by ${g.workerName} • Under Admin/Client Review</div>`;
+          } else {
+            actionHtml = `<div style="font-size:11px;color:var(--emerald);font-weight:800;">✅ Completed by ${g.workerName}</div>`;
+          }
+
+          return `<div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <span class="reward-pill" style="margin:0;">${g.category}</span>
+              <strong style="font-size:12.5px;color:var(--emerald);">₹${g.budgetRs} = ${g.budgetCoins.toLocaleString()} 🪙</strong>
+            </div>
+            <h4 style="font-size:13.5px;margin-bottom:3px;">${g.title}</h4>
+            <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Client: ${g.clientName} (${g.clientUniqueId}) • Worker Payout: ₹${workerGetsRs} (${workerGetsCoins.toLocaleString()} Coins)</p>
+            ${actionHtml}
+          </div>`;
+        }).join("");
+      } catch (e) {}
+    }
+
+    window.acceptAndDeliverGig = async (gigId, gigTitle) => {
+      if (!currentUser) return openModal("modal-auth");
+      const link = prompt(`Submit Google Drive / Preview Link for "${gigTitle}":`);
+      if (!link || !link.trim()) return;
+      await updateDoc(doc(db, "freelanceGigs", gigId), {
+        status: "submitted",
+        workerUid: currentUser.uid,
+        workerUniqueId: userData.uniqueId,
+        workerName: userData.name,
+        deliveryLink: link.trim()
+      });
+      showToast("Work submitted! Admin verification ke baad coins add honge.");
+      loadFreelanceGigs();
+    };
+
+    // Scratch Card (5/5)
     let scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
       const used = userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0;
-      if (used >= 2) return showToast("Aaj ke 2 Scratch Cards khatam ho gaye!");
+      if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
       scratchStrokes = 0; scratchAwarded = false;
       const prizes = [5, 10, 12, 15, 20];
       currentScratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
@@ -3175,7 +3652,7 @@
         if (scratchStrokes >= 18 && !scratchAwarded) {
           scratchAwarded = true;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          await awardReward(currentScratchPrize, 2, "Lucky Scratch Card", null, {
+          await awardReward(currentScratchPrize, 3, "Lucky Scratch Card", null, {
             scratchDate: today, scratchCountToday: used + 1
           });
         }
@@ -3185,13 +3662,13 @@
       openModal("modal-scratch");
     };
 
-    // Lucky Spin
+    // Lucky Spin (5/5)
     let isSpinning = false;
     window.openSpinModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
       const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
-      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 3 - used)} / 3`;
+      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5`;
       document.getElementById("spinResultText").textContent = "";
       openModal("modal-spin");
     };
@@ -3200,7 +3677,7 @@
       if (isSpinning || !currentUser) return;
       const today = getISTDateStr();
       const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
-      if (used >= 3) return showToast("Aaj ke 3 spins khatam ho gaye!");
+      if (used >= 5) return showToast("Aaj ke 5 spins khatam ho gaye!");
       isSpinning = true;
       const wheel = document.getElementById("spinWheelEl");
       const deg = 1440 + Math.floor(Math.random() * 360);
@@ -3214,8 +3691,8 @@
         setTimeout(() => { wheel.style.transition = "transform 2.4s cubic-bezier(0.17, 0.67, 0.14, 0.99)"; }, 50);
         document.getElementById("spinResultText").textContent = `🎉 Won +${won} Coins!`;
         const nextUsed = used + 1;
-        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 3 - nextUsed)} / 3`;
-        await awardReward(won, 2, "Lucky Spin Wheel", null, { spinDate: today, spinCountToday: nextUsed });
+        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - nextUsed)} / 5`;
+        await awardReward(won, 3, "Lucky Spin Wheel", null, { spinDate: today, spinCountToday: nextUsed });
       }, 2500);
     };
 
@@ -3225,7 +3702,7 @@
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
       const used = userData.rushDate === today ? (userData.rushCountToday || 0) : 0;
-      if (used >= 2) return showToast("Aaj ke 2 Speed Rush khatam ho gaye!");
+      if (used >= 3) return showToast("Aaj ke 3 Speed Rush khatam ho gaye!");
       rushScore = 0;
       let timeLeft = 15;
       document.getElementById("rushTimerBadge").textContent = `${timeLeft}s`;
@@ -3256,12 +3733,12 @@
           clearInterval(rushTimerIv); closeModal("modal-rush");
           const today = getISTDateStr();
           const used = userData.rushDate === today ? (userData.rushCountToday || 0) : 0;
-          await awardReward(15, 4, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
+          await awardReward(15, 5, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
         } else nextRushQuestion();
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // Mix Mood Quiz
+    // Mix Mood Quiz (5 Free Rounds + 15 Buy Pack)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
     const MODE_REWARDS = { easy: 5, medium: 10, hard: 15, ultra: 25 };
 
@@ -3273,20 +3750,20 @@
       openModal("modal-quiz");
     };
 
-    window.buyQuiz20Pack = async () => {
+    window.buyQuiz15Pack = async () => {
       if (!currentUser) return openModal("modal-auth");
-      if ((Number(userData.coins) || 0) < 200) return showToast("Need 200 Coins to unlock +20 Quiz Rounds!");
-      userData.coins -= 200;
-      userData.extraQuizCredits = (Number(userData.extraQuizCredits) || 0) + 20;
+      if ((Number(userData.coins) || 0) < 150) return showToast("Need 150 Coins to buy +15 Quiz Rounds!");
+      userData.coins -= 150;
+      userData.extraQuizCredits = (Number(userData.extraQuizCredits) || 0) + 15;
       renderUI();
       document.getElementById("quizAvailableRoundsBadge").textContent = `${getTotalQuizRoundsLeft()} Rounds Left`;
       await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins, extraQuizCredits: userData.extraQuizCredits }, { merge: true });
-      await logPassbook("Unlocked +20 Quiz Rounds Pack", "-200 🪙");
-      showToast("🎉 +20 Quiz Rounds Unlocked!");
+      await logPassbook("Bought +15 Mix Quiz Rounds", "-150 🪙");
+      showToast("🎉 +15 Quiz Rounds Unlocked!");
     };
 
     window.startQuizWithMode = (mode) => {
-      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 200 Coins mein +20 Pack unlock karein.");
+      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 150 Coins mein +15 Pack buy karein.");
       selectedQuizMode = mode;
       const seen = new Set(userData.seenQuizIds || []);
       let pool = QUIZ_BANK.filter(item => item.diff === mode && !seen.has(item.id));
@@ -3324,20 +3801,20 @@
         const today = getISTDateStr();
         const prevPlays = userData.quizDate === today ? (Number(userData.quizPlaysToday) || 0) : 0;
         let extraFields = { seenQuizIds: userData.seenQuizIds };
-        if (prevPlays < 3) { extraFields.quizDate = today; extraFields.quizPlaysToday = prevPlays + 1; }
+        if (prevPlays < 5) { extraFields.quizDate = today; extraFields.quizPlaysToday = prevPlays + 1; }
         else if ((Number(userData.extraQuizCredits) || 0) > 0) extraFields.extraQuizCredits = Number(userData.extraQuizCredits) - 1;
-        if (quizEarnedCoins > 0) await awardReward(quizEarnedCoins, 4, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
+        if (quizEarnedCoins > 0) await awardReward(quizEarnedCoins, 5, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
         else { Object.assign(userData, extraFields); renderUI(); await setDoc(doc(db, "users", currentUser.uid), extraFields, { merge: true }); }
       }
     };
 
-    // Hourly Box & Promo Code
+    // Hourly Mystery Box = 50 Coins!
     window.claimHourlyBox = async () => {
       if (!currentUser) return openModal("modal-auth");
       const now = Date.now();
       const diffMins = Math.floor((now - (userData.lastHourlyTs || 0)) / 60000);
-      if (diffMins < 60) return showToast(`Agla box ${60 - diffMins} minute baad khulega!`);
-      await awardReward(5, 2, "Hourly Mystery Box", null, { lastHourlyTs: now });
+      if (diffMins < 60) return showToast(`Agla 50-Coin box ${60 - diffMins} minute baad khulega!`);
+      await awardReward(50, 15, "Hourly Mystery Box (Mega)", null, { lastHourlyTs: now });
     };
 
     window.redeemPromoCode = async () => {
@@ -3348,11 +3825,11 @@
       if (used.includes(code)) return showToast("Code already used!");
       await loadAppConfig();
       if (code === activePromo.code) {
-        if ((activePromo.usedCount || 0) >= (activePromo.maxUses || 50)) return showToast("Promo code user limit full ho gayi hai!");
+        if ((activePromo.usedCount || 0) >= (activePromo.maxUses || 50)) return showToast("Promo code limit full!");
         used.push(code);
         document.getElementById("promoCodeInput").value = "";
         await setDoc(doc(db, "config", "appSettings"), { promoUsedCount: increment(1) }, { merge: true });
-        await awardReward(activePromo.coins, 4, `Promo Code (${code})`, null, { usedPromos: used });
+        await awardReward(activePromo.coins, 5, `Telegram Promo (${code})`, null, { usedPromos: used });
       } else showToast("Invalid or expired Promo Code");
     };
 
@@ -3360,25 +3837,104 @@
       if (!currentUser) return openModal("modal-auth");
       if (userData.completedActions && userData.completedActions[key]) return;
       window.open(url, "_blank");
-      setTimeout(async () => { await awardReward(coins, xp, `Community Follow (${key.toUpperCase()})`, key); }, 2500);
+      setTimeout(async () => { await awardReward(coins, xp, `Community Task (${key.toUpperCase()})`, key); }, 2500);
     };
 
-    // COMMUNITY FEED (1 USER = 1 LIKE BUG 100% FIXED!)
+    // AFFILIATE / EARNKARO OFFERWALL
+    async function loadAffiliateOffers() {
+      const box = document.getElementById("affiliateOffersList");
+      try {
+        const snap = await getDocs(query(collection(db, "affiliateOffers"), limit(10)));
+        if (snap.empty) {
+          box.innerHTML = `<div class="card">
+            <div class="task-row">
+              <div class="task-left">
+                <div class="social-icon-box" style="background:#FEF3C7;color:#D97706;">🛍️</div>
+                <div class="task-info">
+                  <h4>SkillDrop Partner Deal & App Bonus</h4>
+                  <p>Complete partner task & earn instant bonus coins</p>
+                  <span class="reward-pill">+100 Coins • +15 XP</span>
+                </div>
+              </div>
+              <button class="btn btn-gold" onclick="window.open('${SMARTLINK_URL}', '_blank'); showToast('Complete partner task to unlock bonus!');">Open</button>
+            </div>
+          </div>`;
+          return;
+        }
+        let html = "";
+        snap.forEach(d => {
+          const o = d.data();
+          html += `<div class="card">
+            <div class="task-row">
+              <div class="task-left">
+                <div class="social-icon-box" style="background:#FEF3C7;color:#D97706;">🔥</div>
+                <div class="task-info">
+                  <h4>${o.title}</h4>
+                  <p>Partner Offer • Complete & submit proof</p>
+                  <span class="reward-pill">+${o.coins} Coins</span>
+                </div>
+              </div>
+              <button class="btn btn-gold" onclick="claimAffiliateOffer('${d.id}', '${o.title.replace(/'/g, "\\'")}', '${o.url}', ${o.coins})">Claim</button>
+            </div>
+          </div>`;
+        });
+        box.innerHTML = html;
+      } catch (e) {}
+    }
+
+    window.claimAffiliateOffer = async (offerId, title, url, coins) => {
+      if (!currentUser) return openModal("modal-auth");
+      window.open(url, "_blank");
+      const proof = prompt(`After completing "${title}", enter your registered Mobile/Name for verification:`);
+      if (!proof || !proof.trim()) return;
+      await addDoc(collection(db, "appeals"), {
+        uid: currentUser.uid, uniqueId: userData.uniqueId, name: userData.name,
+        type: `Affiliate Offer (+${coins} Coins)`, desc: `${title} | Proof: ${proof.trim()}`, ts: Date.now()
+      });
+      showToast("Offer proof submitted! Coins will credit after check.");
+    };
+
+    // IMAGE COMPRESSION HELPER (KEEPS FIREBASE STORAGE FREE & FAST)
+    function compressImageFile(file, maxWidth = 420) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // COMMUNITY FEED (PHOTO + TEXT) & FRIENDS LIST & DM (TEXT + PHOTO + VOICE RECORDING)
     window.publishCommunityPost = async () => {
       if (!currentUser) return openModal("modal-auth");
       const txt = document.getElementById("newPostText").value.trim();
-      if (!txt) return showToast("Post text likhein");
+      const fileInp = document.getElementById("newPostPhotoFile");
+      if (!txt && (!fileInp.files || !fileInp.files[0])) return showToast("Write text or choose a photo!");
+
+      let photoDataUrl = "";
+      if (fileInp.files && fileInp.files[0]) {
+        photoDataUrl = await compressImageFile(fileInp.files[0], 450);
+      }
+
       closeModal("modal-new-post");
       document.getElementById("newPostText").value = "";
+      fileInp.value = "";
+
       await addDoc(collection(db, "posts"), {
-        uid: currentUser.uid,
-        uniqueId: userData.uniqueId,
-        name: userData.name,
-        avatar: userData.avatar || "🚀",
-        level: userData.level || 1,
-        text: txt,
-        likedBy: [],
-        ts: Date.now()
+        uid: currentUser.uid, uniqueId: userData.uniqueId, name: userData.name,
+        avatar: userData.avatar || "🚀", level: userData.level || 1,
+        text: txt, photoUrl: photoDataUrl, likedBy: [], ts: Date.now()
       });
       showToast("Post published!");
       loadCommunityFeed();
@@ -3393,21 +3949,21 @@
         list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
         if (list.length === 0) {
-          box.innerHTML = `<div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">Abhi koi post nahi hai. "+ New Post" se shuruat karein!</div>`;
+          box.innerHTML = `<div class="card" style="font-size:12px;color:var(--text-muted);text-align:center;">Abhi koi post nahi hai. "+ Photo / Post" se shuruat karein!</div>`;
           return;
         }
         box.innerHTML = list.map(p => {
           const likedArr = Array.isArray(p.likedBy) ? p.likedBy : [];
           const hasLiked = currentUser && likedArr.includes(currentUser.uid);
-          const count = likedArr.length > 0 ? likedArr.length : (p.likes || 0);
           return `<div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:12.5px;font-weight:800;">${p.avatar || '🚀'} ${p.name} <small style="color:var(--emerald);">(${p.uniqueId || 'Member'} • Lvl ${p.level || 1})</small></span>
+              <span style="font-size:12px;font-weight:800;">${p.avatar || '🚀'} ${p.name} <small style="color:var(--emerald);">(${p.uniqueId || 'SD'} • Lvl ${p.level || 1})</small></span>
               <button class="btn btn-outline" style="padding:4px 9px;font-size:10px;" onclick="startDmWith('${p.uniqueId || ''}')">💬 DM</button>
             </div>
-            <p style="font-size:12.5px;line-height:1.45;margin-bottom:9px;">${p.text}</p>
+            ${p.photoUrl ? `<img src="${p.photoUrl}" class="post-media-img" alt="Post Media" />` : ''}
+            ${p.text ? `<p style="font-size:12.5px;line-height:1.45;margin-bottom:9px;">${p.text}</p>` : ''}
             <button class="btn ${hasLiked ? 'btn-primary' : 'btn-outline'}" style="padding:5px 11px;font-size:11px;" onclick="toggleLikePost('${p.id}', ${hasLiked})">
-              ${hasLiked ? '❤️ Liked' : '🤍 Like'} (${count})
+              ${hasLiked ? '❤️ Liked' : '🤍 Like'} (${likedArr.length})
             </button>
           </div>`;
         }).join("");
@@ -3417,16 +3973,39 @@
     window.toggleLikePost = async (postId, alreadyLiked) => {
       if (!currentUser) return openModal("modal-auth");
       const postRef = doc(db, "posts", postId);
-      if (alreadyLiked) {
-        await updateDoc(postRef, { likedBy: arrayRemove(currentUser.uid) });
-      } else {
-        await updateDoc(postRef, { likedBy: arrayUnion(currentUser.uid) });
-      }
+      if (alreadyLiked) await updateDoc(postRef, { likedBy: arrayRemove(currentUser.uid) });
+      else await updateDoc(postRef, { likedBy: arrayUnion(currentUser.uid) });
       loadCommunityFeed();
     };
 
+    window.addFriendById = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      const fid = document.getElementById("dmTargetIdInput").value.trim().toUpperCase();
+      if (!fid || fid === userData.uniqueId) return showToast("Valid friend SD-XXXXX ID daalein!");
+      userData.friends = userData.friends || [];
+      if (!userData.friends.includes(fid)) {
+        userData.friends.push(fid);
+        await setDoc(doc(db, "users", currentUser.uid), { friends: userData.friends }, { merge: true });
+      }
+      renderFriendsList();
+      showToast(`${fid} added to Friends List!`);
+    };
+
+    function renderFriendsList() {
+      const list = userData.friends || [];
+      document.getElementById("friendsCountLabel").textContent = `${list.length} Friends`;
+      const box = document.getElementById("friendsQuickList");
+      if (list.length === 0) {
+        box.innerHTML = `<span style="font-size:10.5px;color:var(--text-muted);">No friends added yet.</span>`;
+        return;
+      }
+      box.innerHTML = list.map(fid =>
+        `<button class="btn btn-outline" style="padding:4px 9px;font-size:10.5px;" onclick="startDmWith('${fid}')">👤 ${fid}</button>`
+      ).join("");
+    }
+
     window.startDmWith = (targetUid) => {
-      if (!targetUid) return showToast("User ID available nahi hai");
+      if (!targetUid) return;
       switchCommTab("dm", document.querySelectorAll("#view-community .sub-tab-btn")[2]);
       document.getElementById("dmTargetIdInput").value = targetUid;
       openDmConversation();
@@ -3441,7 +4020,7 @@
         msgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         box.innerHTML = msgs.map(m => `
           <div class="chat-msg ${m.uniqueId === userData.uniqueId ? 'mine' : ''}">
-            <div style="font-size:10px;color:var(--emerald);font-weight:700;margin-bottom:2px;">${m.name} (${m.uniqueId || 'Member'})</div>
+            <div style="font-size:10px;color:var(--emerald);font-weight:700;margin-bottom:2px;">${m.name} (${m.uniqueId || 'SD'})</div>
             <div>${m.text}</div>
           </div>
         `).join("") || "<div style='font-size:11px;color:var(--text-muted);text-align:center;'>Group chat mein pehla message bhejein!</div>";
@@ -3466,7 +4045,7 @@
       activeDmTargetId = targetId;
       const head = document.getElementById("dmActiveHeader");
       head.style.display = "block";
-      head.textContent = `🔒 Private Personal Chat with ${targetId}`;
+      head.textContent = `🔒 Private DM with ${targetId} (Text • Photo • Voice)`;
       const roomKey = [userData.uniqueId, targetId].sort().join("_");
       const box = document.getElementById("dmChatBox");
       try {
@@ -3474,19 +4053,23 @@
         const msgs = [];
         snap.forEach(d => msgs.push(d.data()));
         msgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        box.innerHTML = msgs.map(m => `
-          <div class="chat-msg ${m.senderId === userData.uniqueId ? 'mine' : ''}">
+        box.innerHTML = msgs.map(m => {
+          let bodyHtml = "";
+          if (m.photoUrl) bodyHtml += `<img src="${m.photoUrl}" style="max-width:160px;border-radius:8px;display:block;margin-top:4px;" />`;
+          if (m.audioUrl) bodyHtml += `<audio controls src="${m.audioUrl}" style="width:185px;height:32px;margin-top:4px;"></audio>`;
+          if (m.text) bodyHtml += `<div>${m.text}</div>`;
+          return `<div class="chat-msg ${m.senderId === userData.uniqueId ? 'mine' : ''}">
             <div style="font-size:10px;color:#B45309;font-weight:700;">${m.senderName} (${m.senderId})</div>
-            <div>${m.text}</div>
-          </div>
-        `).join("") || `<div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:60px;">${targetId} ko personal message bhejein!</div>`;
+            ${bodyHtml}
+          </div>`;
+        }).join("") || `<div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:60px;">${targetId} ko Text, Photo ya Voice message bhejein!</div>`;
         box.scrollTop = box.scrollHeight;
       } catch (e) {}
     };
 
     window.sendPersonalDm = async () => {
       if (!currentUser) return openModal("modal-auth");
-      if (!activeDmTargetId) return showToast("Pehle friend ki SD-XXXXX ID daal kar Open Chat dabbaein");
+      if (!activeDmTargetId) return showToast("Pehle friend ki SD-XXXXX ID daal kar Chat dabbaein");
       const inp = document.getElementById("dmMsgInput");
       const txt = inp.value.trim();
       if (!txt) return;
@@ -3496,7 +4079,61 @@
       openDmConversation();
     };
 
-    // REDEEM STORE & PASSBOOK
+    window.sendDmPhoto = async (fileInput) => {
+      if (!currentUser) return openModal("modal-auth");
+      if (!activeDmTargetId) return showToast("Pehle DM chat open karein!");
+      if (!fileInput.files || !fileInput.files[0]) return;
+      const photoUrl = await compressImageFile(fileInput.files[0], 340);
+      fileInput.value = "";
+      const roomKey = [userData.uniqueId, activeDmTargetId].sort().join("_");
+      await addDoc(collection(db, "dms", roomKey, "messages"), { senderId: userData.uniqueId, senderName: userData.name, photoUrl, ts: Date.now() });
+      openDmConversation();
+    };
+
+    // Voice Recording in Personal DM (15s Max)
+    let mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
+    window.toggleVoiceRecording = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      if (!activeDmTargetId) return showToast("Pehle DM chat open karein!");
+      const btn = document.getElementById("btnRecordVoice");
+
+      if (!isRecordingVoice) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              const roomKey = [userData.uniqueId, activeDmTargetId].sort().join("_");
+              await addDoc(collection(db, "dms", roomKey, "messages"), {
+                senderId: userData.uniqueId, senderName: userData.name, audioUrl: reader.result, ts: Date.now()
+              });
+              openDmConversation();
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          isRecordingVoice = true;
+          btn.style.background = "#FEE2E2";
+          btn.textContent = "⏹️";
+          showToast("Recording voice... Tap ⏹️ to send (Max 15s)");
+          setTimeout(() => { if (isRecordingVoice) toggleVoiceRecording(); }, 15000);
+        } catch (e) {
+          showToast("Microphone permission allow karein!");
+        }
+      } else {
+        isRecordingVoice = false;
+        btn.style.background = "var(--bg-soft)";
+        btn.textContent = "🎤";
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      }
+    };
+
+    // REDEEM STORE & PROFILE COIN | TRANSACTION LEDGER
     window.openRedeemModal = (title, coinsCost) => {
       if (!currentUser) return openModal("modal-auth");
       selectedRedeemItem = { title, coins: coinsCost };
@@ -3510,7 +4147,7 @@
       if (!currentUser) return;
       const target = document.getElementById("redeemTargetInput").value.trim();
       if (!target) return showToast("Enter valid Gmail or UPI ID");
-      if ((userData.coins || 0) < selectedRedeemItem.coins) return showToast(`Need ${selectedRedeemItem.coins} Coins!`);
+      if ((userData.coins || 0) < selectedRedeemItem.coins) return showToast(`Need ${selectedRedeemItem.coins.toLocaleString()} Coins!`);
       userData.coins -= selectedRedeemItem.coins;
       renderUI();
       closeModal("modal-redeem");
@@ -3520,9 +4157,8 @@
         item: selectedRedeemItem.title, coins: selectedRedeemItem.coins, target,
         status: "pending", voucherCode: "", ts: Date.now()
       });
-      await logPassbook(`Redeem: ${selectedRedeemItem.title}`, `-${selectedRedeemItem.coins} 🪙`);
-      showToast("Redeem request submitted! Check Coin Passbook.");
-      loadMyWithdrawals(); loadPassbook();
+      await logPassbook(`Redeem: ${selectedRedeemItem.title}`, `-${selectedRedeemItem.coins.toLocaleString()} 🪙`);
+      showToast("Redeem submitted! Check Profile → Coin | Transaction.");
     };
 
     async function loadMyWithdrawals() {
@@ -3542,7 +4178,7 @@
                 ${r.status === 'approved' ? 'APPROVED ✅' : 'PENDING ⏳'}
               </span>
             </div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Sent to: ${r.target}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">To: ${r.target} • -${Number(r.coins).toLocaleString()} 🪙</div>
             ${r.voucherCode ? `<div style="background:var(--emerald-light);padding:5px 8px;border-radius:7px;margin-top:5px;color:var(--emerald);font-weight:800;">🎟️ Code: ${r.voucherCode}</div>` : ''}
           </div>
         `).join("");
@@ -3553,16 +4189,20 @@
       if (!currentUser) return;
       const box = document.getElementById("passbookList");
       try {
-        const snap = await getDocs(query(collection(db, "users", currentUser.uid, "history"), limit(25)));
+        const snap = await getDocs(query(collection(db, "users", currentUser.uid, "history"), limit(30)));
         if (snap.empty) return;
         const list = [];
         snap.forEach(d => list.push(d.data()));
         list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
         box.innerHTML = list.map(item => {
           const isPlus = String(item.coins).startsWith("+");
-          return `<div style="display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--border-subtle);text-align:left;">
-            <span>${item.title}</span>
-            <strong style="color:${isPlus ? 'var(--emerald)' : '#B45309'};">${item.coins}</strong>
+          const timeStr = item.ts ? new Date(item.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "";
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 2px;border-bottom:1px solid var(--border-subtle);text-align:left;">
+            <div>
+              <div style="font-weight:700;color:var(--text-main);">${item.title}</div>
+              <div style="font-size:10px;color:var(--text-muted);">${timeStr}</div>
+            </div>
+            <strong style="color:${isPlus ? 'var(--emerald)' : '#DC2626'};">${item.coins}</strong>
           </div>`;
         }).join("");
       } catch (e) {}
@@ -3576,7 +4216,7 @@
       await addDoc(collection(db, "appeals"), { uid: currentUser.uid, uniqueId: userData.uniqueId, name: userData.name, type, desc, ts: Date.now() });
       document.getElementById("appealDescInput").value = "";
       closeModal("modal-appeal");
-      showToast(`Appeal submitted with ID ${userData.uniqueId}!`);
+      showToast(`Ticket submitted with ID ${userData.uniqueId}!`);
     };
 
     async function loadLeaderboard() {
@@ -3585,12 +4225,12 @@
         const snap = await getDocs(query(collection(db, "users"), limit(30)));
         const list = [];
         snap.forEach(d => list.push(d.data()));
-        list.sort((a, b) => (b.coins || 0) - (a.coins || 0));
+        list.sort((a, b) => (b.xp || 0) - (a.xp || 0));
         box.innerHTML = list.slice(0, 10).map((u, idx) => {
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
           return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 2px;border-bottom:1px solid var(--border-subtle);font-size:12px;">
-            <span><strong>${medal}</strong> ${u.avatar || "🚀"} ${u.name || "Creator"} <small style="color:var(--text-muted);">(${u.uniqueId || 'SD'})</small></span>
-            <strong style="color:var(--emerald);">${u.coins || 0} 🪙</strong>
+            <span><strong>${medal}</strong> ${u.avatar || "🚀"} ${u.name || "Creator"} <small style="color:var(--text-muted);">(Lvl ${u.level || 1})</small></span>
+            <strong style="color:var(--emerald);">${u.xp || 0} XP</strong>
           </div>`;
         }).join("");
       } catch (e) {}
@@ -3601,7 +4241,7 @@
       try { await signInWithPopup(auth, new GoogleAuthProvider()); closeModal("modal-auth"); }
       catch (err) {
         try { await signInWithRedirect(auth, new GoogleAuthProvider()); }
-        catch (e2) { showToast("Use Email Login below for in-app browsers!"); }
+        catch (e2) { showToast("Use Email Login below!"); }
       }
     };
 
@@ -3631,31 +4271,18 @@
 
         userData = {
           uniqueId: genUniqueId, name: baseName, email: user.email, avatar: "🚀",
-          bio: "Learning & earning on SkillDrop", upi: "",
-          coins: 0, xp: 0, level: 1, streakDay: 0, lastDailyDate: "",
+          bio: "Creator & Freelancer", upi: "",
+          coins: 0, xp: 0, level: 1, gamesPlayedTotal: 0, gigsCompleted: 0,
+          streakDay: 0, lastDailyDate: "",
           comboDate: "", comboTasksToday: 0, comboClaimedToday: false,
           watchDate: "", watchCountToday: 0, scratchDate: "", scratchCountToday: 0,
           spinDate: "", spinCountToday: 0, rushDate: "", rushCountToday: 0,
           quizDate: "", quizPlaysToday: 0, extraQuizCredits: 0, seenQuizIds: [],
-          arenaRating: 1000, arenaWins: 0, arenaStreak: 0, lastArenaDate: "", arenaFreeDate: "", arenaFreeUsed: 0,
-          lastHourlyTs: 0, usedPromos: [], completedActions: {},
-          refCode: genRefCode, referredBy: appliedRef, refCount: 0, refCoins: 0, banned: false
+          arenaRating: 1000, arenaWins: 0,
+          lastHourlyTs: 0, usedPromos: [], completedActions: {}, friends: [],
+          refCode: genRefCode, referredBy: appliedRef, refRewarded: false, refCount: 0, refCoins: 0, banned: false
         };
         await setDoc(ref, JSON.parse(JSON.stringify(userData)));
-
-        if (appliedRef && appliedRef !== genRefCode) {
-          const qSnap = await getDocs(query(collection(db, "users"), where("refCode", "==", appliedRef), limit(1)));
-          qSnap.forEach(async (docSnap) => {
-            const d = docSnap.data();
-            const newCount = (d.refCount || 0) + 1;
-            let bonus = 100;
-            if (newCount === 5) bonus += 200;
-            if (newCount === 10) bonus += 500;
-            await updateDoc(doc(db, "users", docSnap.id), {
-              refCount: increment(1), refCoins: increment(bonus), coins: increment(bonus), xp: increment(15)
-            });
-          });
-        }
       } else {
         userData = { ...userData, ...snap.data() };
         if (!userData.uniqueId) {
@@ -3695,7 +4322,7 @@
           const u = d.data();
           html += `<div style="display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--border-subtle);">
             <span>${u.avatar || "👤"} <strong>${u.name}</strong> <small style="color:var(--text-muted);">(${u.uniqueId || 'SD'})</small></span>
-            <span style="color:var(--emerald);font-weight:700;">+100 + 10%</span>
+            <span style="color:var(--emerald);font-weight:700;">${u.refRewarded ? '+100 + 10% ✅' : 'Pending 2 Games'}</span>
           </div>`;
         });
         box.innerHTML = html;
@@ -3711,17 +4338,14 @@
 
     window.shareRefLink = () => {
       const link = document.getElementById("myRefLinkInput").value;
-      const text = `Join SkillDrop — 1,000 Coins = ₹10 Google Play & Amazon • 2,500 Coins = ₹25 UPI! 1v1 Math Dual & Memory Grid: ${link}`;
+      const text = `Join SkillDrop — Play Brain Games & Do Freelance Work (Thumbnail, Video Editing)! 1,000 Coins = ₹10: ${link}`;
       if (navigator.share) navigator.share({ title: "SkillDrop", text, url: link });
       else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     };
 
     let selectedAvatar = "🚀";
     document.querySelectorAll(".av-opt").forEach(el => {
-      el.addEventListener("click", () => {
-        selectedAvatar = el.dataset.av;
-        showToast(`Avatar ${selectedAvatar} selected`);
-      });
+      el.addEventListener("click", () => { selectedAvatar = el.dataset.av; showToast(`Avatar ${selectedAvatar} selected`); });
     });
 
     window.openEditProfileModal = () => {
@@ -3745,7 +4369,7 @@
       showToast("Profile saved!");
     };
 
-    // SECRET 5-TAP ADMIN PANEL (PIN: 786090)
+    // SECRET 5-TAP FOUNDER ADMIN PANEL + COMMISSION VAULT (PIN: 786090)
     let logoTapCount = 0, logoTapTimer = null;
     document.getElementById("secretLogoTrigger").addEventListener("click", () => {
       logoTapCount++;
@@ -3772,8 +4396,34 @@
 
     async function loadAdminDashboard() {
       try {
+        await loadAppConfig();
+        document.getElementById("admVaultCoins").textContent = `${founderVaultCoins.toLocaleString()} 🪙`;
+        document.getElementById("admVaultInr").textContent = `Available Profit: ₹${(founderVaultCoins / 100).toFixed(2)}`;
+
         const uSnap = await getDocs(collection(db, "users"));
         document.getElementById("admTotalUsers").textContent = uSnap.size;
+
+        // Load Submitted Freelance Orders
+        const gSnap = await getDocs(query(collection(db, "freelanceGigs"), where("status", "==", "submitted")));
+        const gigsBox = document.getElementById("admGigsBox");
+        if (gSnap.empty) gigsBox.innerHTML = "<div style='color:var(--text-muted);'>No submitted gigs waiting.</div>";
+        else {
+          let gHtml = "";
+          gSnap.forEach(d => {
+            const g = d.data();
+            const comm = Math.round(g.budgetCoins * 0.13);
+            const payout = g.budgetCoins - comm;
+            gHtml += `<div style="padding:7px 4px;border-bottom:1px solid var(--border-subtle);">
+              <strong>${g.title}</strong> (₹${g.budgetRs} = ${g.budgetCoins} 🪙)<br/>
+              Worker: <strong>${g.workerName}</strong> • <a href="${g.deliveryLink}" target="_blank">View Work ↗</a><br/>
+              <button class="btn btn-primary" style="padding:4px 9px;font-size:10px;margin-top:4px;" onclick="adminApproveFreelanceGig('${d.id}', '${g.workerUid}', ${payout}, ${comm}, '${g.title.replace(/'/g, "\\'")}')">
+                Approve (+${payout} to Worker, +${comm} to Vault)
+              </button>
+            </div>`;
+          });
+          gigsBox.innerHTML = gHtml;
+        }
+
         const pSnap = await getDocs(collection(db, "payouts"));
         const pendingArr = [], approvedArr = [];
         pSnap.forEach(d => {
@@ -3800,19 +4450,52 @@
             <span style="color:var(--text-muted);">${p.item} (${p.target})</span>
           </div>
         `).join("") || "<div style='color:var(--text-muted);'>No approved payouts yet.</div>";
-
-        const aSnap = await getDocs(query(collection(db, "appeals"), limit(20)));
-        const appeals = [];
-        aSnap.forEach(d => appeals.push(d.data()));
-        appeals.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-        document.getElementById("admAppealsBox").innerHTML = appeals.map(a => `
-          <div style="padding:6px 4px;border-bottom:1px solid var(--border-subtle);">
-            <strong style="color:#B45309;">${a.uniqueId || 'SD'} • ${a.name}</strong> (${a.type})<br/>
-            <span>${a.desc}</span>
-          </div>
-        `).join("") || "<div style='color:var(--text-muted);'>No payment appeals.</div>";
       } catch (e) {}
     }
+
+    window.adminApproveFreelanceGig = async (gigId, workerUid, workerCoins, commCoins, title) => {
+      await updateDoc(doc(db, "freelanceGigs", gigId), { status: "completed" });
+      await updateDoc(doc(db, "users", workerUid), {
+        coins: increment(workerCoins),
+        xp: increment(50),
+        gigsCompleted: increment(1)
+      });
+      await addDoc(collection(db, "users", workerUid, "history"), {
+        title: `Freelance Completed: ${title}`,
+        coins: `+${workerCoins.toLocaleString()} 🪙`,
+        ts: Date.now()
+      });
+      founderVaultCoins += commCoins;
+      await setDoc(doc(db, "config", "appSettings"), { founderVaultCoins: increment(commCoins) }, { merge: true });
+      showToast(`Gig Approved! +${commCoins} Coins added to Founder Vault!`);
+      loadAdminDashboard();
+    };
+
+    window.adminSettleCommissionVault = async () => {
+      if (founderVaultCoins <= 0) return showToast("Vault is currently 0.");
+      if (currentUser) {
+        userData.coins = (Number(userData.coins) || 0) + founderVaultCoins;
+        await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins }, { merge: true });
+        await logPassbook("Founder Commission Vault Transfer", `+${founderVaultCoins.toLocaleString()} 🪙`);
+      }
+      founderVaultCoins = 0;
+      await setDoc(doc(db, "config", "appSettings"), { founderVaultCoins: 0 }, { merge: true });
+      renderUI();
+      loadAdminDashboard();
+      showToast("Commission Vault transferred to your Wallet!");
+    };
+
+    window.adminAddAffiliateOffer = async () => {
+      const title = document.getElementById("admOfferTitle").value.trim();
+      const coins = parseInt(document.getElementById("admOfferCoins").value, 10) || 100;
+      const url = document.getElementById("admOfferUrl").value.trim();
+      if (!title || !url) return showToast("Enter offer title & affiliate URL");
+      await addDoc(collection(db, "affiliateOffers"), { title, coins, url, ts: Date.now() });
+      document.getElementById("admOfferTitle").value = "";
+      document.getElementById("admOfferUrl").value = "";
+      showToast("Affiliate Offer Published!");
+      loadAffiliateOffers();
+    };
 
     window.approveRedeemWithCode = async (docId) => {
       const codeVal = document.getElementById(`vcode_${docId}`)?.value.trim() || "";
@@ -3832,7 +4515,7 @@
         let uInfo = null;
         uSnap.forEach(d => uInfo = d.data());
         resBox.innerHTML = `<div style="background:var(--bg-soft);padding:8px;border-radius:9px;">
-          <strong>👤 ${uInfo.name} (${uInfo.uniqueId})</strong> • Coins: <strong>${uInfo.coins} 🪙</strong>
+          <strong>👤 ${uInfo.name} (${uInfo.uniqueId})</strong> • Level ${uInfo.level || 1} • Coins: <strong>${uInfo.coins} 🪙</strong>
         </div>`;
       } catch (e) { resBox.textContent = "Error searching user."; }
     };
@@ -3869,6 +4552,7 @@
           const cfg = snap.data();
           if (cfg.promoCode) activePromo = { code: cfg.promoCode, coins: cfg.promoCoins || 25, maxUses: cfg.promoMaxUses || 50, usedCount: cfg.promoUsedCount || 0 };
           if (cfg.notice) document.getElementById("importantNoticeText").textContent = cfg.notice;
+          if (typeof cfg.founderVaultCoins === "number") founderVaultCoins = cfg.founderVaultCoins;
           isMaintenanceActive = !!cfg.maintenance;
           applyMaintenanceCheck();
         }
@@ -3876,6 +4560,7 @@
     }
 
     loadAppConfig();
+    loadAffiliateOffers();
     renderUI();
   </script>
 </body>
