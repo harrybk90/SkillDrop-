@@ -8,6 +8,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // 1. SAFE REFERRAL CAPTURE & BACK-BUTTON GUARD (Prevents exiting site when cutting/backing from ads)
+    (function () {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const refParam = params.get("ref");
+        if (refParam) {
+          localStorage.setItem("skilldrop_ref", refParam.trim().toUpperCase());
+        }
+        // Push safe base state so phone Back button keeps user inside SkillDrop instead of closing tab
+        if (!window.history.state || !window.history.state.sdGuard) {
+          window.history.replaceState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
+          window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
+        }
+        window.addEventListener("popstate", function () {
+          window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname);
+          const openModals = document.querySelectorAll(".modal-backdrop.open");
+          if (openModals.length > 0) {
+            openModals.forEach(m => m.classList.remove("open"));
+          } else if (typeof window.switchTab === "function") {
+            const homeBtn = document.querySelector('.nav-btn[data-target="view-home"]');
+            window.switchTab("view-home", homeBtn);
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg-main: #F2F7F4;
@@ -51,7 +78,6 @@
       padding: 10px 14px;
     }
 
-    /* Live Approved Withdrawal Ticker */
     .ticker-bar {
       background: linear-gradient(90deg, #E6F4ED, #ECFDF5);
       border: 1px solid var(--border-strong);
@@ -78,7 +104,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -123,9 +148,7 @@
       line-height: 1.1;
     }
 
-    .brand-title span {
-      color: var(--emerald);
-    }
+    .brand-title span { color: var(--emerald); }
 
     .live-pill {
       display: inline-flex;
@@ -184,7 +207,6 @@
       border-radius: 50%;
     }
 
-    /* Notice Banner */
     .notice-card {
       background: #FFFBEB;
       border: 1px solid #FDE68A;
@@ -214,7 +236,7 @@
       color: #78350F;
     }
 
-    /* Adsterra Sponsored Box */
+    /* Sandboxed Ad Wrapper (Prevents Top-Page Hijack Redirects) */
     .ad-wrapper {
       background: var(--bg-card);
       border: 1px dashed var(--border-strong);
@@ -235,14 +257,13 @@
     }
 
     .ad-slot-box {
-      min-height: 50px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    /* Hero Emerald Wallet Card */
     .hero-card {
       background: linear-gradient(135deg, #135E3D 0%, #0B3B26 100%);
       color: #FFFFFF;
@@ -297,9 +318,7 @@
       cursor: pointer;
     }
 
-    .coin-wallet {
-      text-align: right;
-    }
+    .coin-wallet { text-align: right; }
 
     .coin-amount {
       font-size: 25px;
@@ -354,7 +373,6 @@
       font-weight: 600;
     }
 
-    /* 7-Day Streak Grid */
     .streak-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -390,7 +408,6 @@
       margin-top: 2px;
     }
 
-    /* Section Headers */
     .sec-head {
       display: flex;
       align-items: center;
@@ -413,7 +430,6 @@
       font-weight: 700;
     }
 
-    /* Clean White Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -472,7 +488,6 @@
       border-radius: 6px;
     }
 
-    /* Buttons */
     .btn {
       border: none;
       border-radius: 12px;
@@ -488,67 +503,17 @@
       flex-shrink: 0;
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--emerald); color: #FFFFFF; box-shadow: 0 4px 12px rgba(19, 94, 61, 0.2); }
+    .btn-gold { background: #F59E0B; color: #FFFFFF; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22); }
+    .btn-blue { background: #2563EB; color: #FFFFFF; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    .btn-purple { background: #7C3AED; color: #FFFFFF; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2); }
+    .btn-outline { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-danger { background: #FEE2E2; color: var(--danger); border: 1px solid #FECACA; }
+    .btn-done { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--border-strong); cursor: default; }
+    .btn-locked { background: #F1F5F9; color: #94A3B8; border: 1px solid #E2E8F0; cursor: not-allowed; }
+    .btn-full { width: 100%; padding: 12px; font-size: 13.5px; }
 
-    .btn-primary {
-      background: var(--emerald);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(19, 94, 61, 0.2);
-    }
-
-    .btn-gold {
-      background: #F59E0B;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
-    }
-
-    .btn-blue {
-      background: #2563EB;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-    }
-
-    .btn-purple {
-      background: #7C3AED;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
-    }
-
-    .btn-outline {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-danger {
-      background: #FEE2E2;
-      color: var(--danger);
-      border: 1px solid #FECACA;
-    }
-
-    .btn-done {
-      background: var(--emerald-light);
-      color: var(--emerald);
-      border: 1px solid var(--border-strong);
-      cursor: default;
-    }
-
-    .btn-locked {
-      background: #F1F5F9;
-      color: #94A3B8;
-      border: 1px solid #E2E8F0;
-      cursor: not-allowed;
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 12px;
-      font-size: 13.5px;
-    }
-
-    /* Premium Skill Games Grid */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -576,17 +541,8 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
 
-    .game-tile h5 {
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .game-tile p {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-bottom: 9px;
-    }
+    .game-tile h5 { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+    .game-tile p { font-size: 10.5px; color: var(--text-muted); margin-bottom: 9px; }
 
     .lvl-chip {
       display: inline-block;
@@ -599,7 +555,6 @@
       margin-bottom: 6px;
     }
 
-    /* Arena Banner */
     .arena-banner {
       background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #4F46E5 100%);
       color: #FFFFFF;
@@ -623,18 +578,9 @@
       text-align: center;
     }
 
-    .arena-stat-pill strong {
-      display: block;
-      font-size: 15px;
-      color: #fff;
-    }
+    .arena-stat-pill strong { display: block; font-size: 15px; color: #fff; }
+    .arena-stat-pill span { font-size: 10px; color: #DBEAFE; }
 
-    .arena-stat-pill span {
-      font-size: 10px;
-      color: #DBEAFE;
-    }
-
-    /* Large Pro Game Modals */
     .game-modal-large {
       min-height: 70vh;
       display: flex;
@@ -668,16 +614,8 @@
       color: var(--text-main);
     }
 
-    .matiks-ans-box.correct {
-      border-color: #16A34A;
-      background: #DCFCE7;
-    }
-
-    .matiks-ans-box.wrong {
-      border-color: #DC2626;
-      background: #FEE2E2;
-      animation: shake 0.25s;
-    }
+    .matiks-ans-box.correct { border-color: #16A34A; background: #DCFCE7; }
+    .matiks-ans-box.wrong { border-color: #DC2626; background: #FEE2E2; animation: shake 0.25s; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -703,10 +641,7 @@
       cursor: pointer;
     }
 
-    .m-key:active {
-      background: #CBD5E1;
-      transform: scale(0.96);
-    }
+    .m-key:active { background: #CBD5E1; transform: scale(0.96); }
 
     .mem-grid-board {
       display: grid;
@@ -728,11 +663,8 @@
       transform: scale(0.97);
     }
 
-    .mem-tile.wrong-tile {
-      background: var(--danger);
-    }
+    .mem-tile.wrong-tile { background: var(--danger); }
 
-    /* Odd One Out & Color Reflex Large Boards */
     .odd-grid {
       display: grid;
       gap: 9px;
@@ -751,9 +683,7 @@
       user-select: none;
     }
 
-    .odd-cell:active {
-      transform: scale(0.92);
-    }
+    .odd-cell:active { transform: scale(0.92); }
 
     .color-btn-grid {
       display: grid;
@@ -773,7 +703,6 @@
       box-shadow: 0 5px 12px rgba(0,0,0,0.14);
     }
 
-    /* LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH) */
     .scratch-wrap {
       position: relative;
       width: 100%;
@@ -800,7 +729,6 @@
       cursor: pointer;
     }
 
-    /* REAL SVG SPIN WHEEL WITH NUMBERS */
     .spin-stage {
       position: relative;
       width: 250px;
@@ -851,7 +779,6 @@
       z-index: 5;
     }
 
-    /* Quiz Grid */
     .diff-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -868,17 +795,8 @@
       cursor: pointer;
     }
 
-    .diff-card h5 {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .diff-card span {
-      font-size: 11px;
-      font-weight: 700;
-      color: #B45309;
-    }
+    .diff-card h5 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .diff-card span { font-size: 11px; font-weight: 700; color: #B45309; }
 
     .quiz-opt {
       width: 100%;
@@ -894,7 +812,6 @@
       cursor: pointer;
     }
 
-    /* Redeem Store Grid */
     .redeem-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -922,20 +839,9 @@
       margin: 0 auto 7px;
     }
 
-    .redeem-card h5 {
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .redeem-card h5 { font-size: 12.5px; font-weight: 800; margin-bottom: 3px; }
+    .redeem-card p { font-size: 11px; color: var(--emerald); font-weight: 700; margin-bottom: 8px; }
 
-    .redeem-card p {
-      font-size: 11px;
-      color: var(--emerald);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    /* Sub-tabs */
     .sub-tabs {
       display: flex;
       gap: 6px;
@@ -963,7 +869,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Community Feed & Chat */
     .chat-box {
       height: 270px;
       overflow-y: auto;
@@ -1001,7 +906,6 @@
       border: 1px solid var(--border-subtle);
     }
 
-    /* Referral & Stats */
     .ref-box {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -1043,19 +947,9 @@
       text-align: center;
     }
 
-    .stat-mini strong {
-      display: block;
-      font-size: 16px;
-      color: var(--emerald);
-    }
+    .stat-mini strong { display: block; font-size: 16px; color: var(--emerald); }
+    .stat-mini span { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
 
-    .stat-mini span {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Clean Profile & Settings List */
     .settings-list-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1069,11 +963,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .settings-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .settings-left { display: flex; align-items: center; gap: 12px; }
 
     .set-ico {
       width: 38px;
@@ -1085,16 +975,8 @@
       font-size: 17px;
     }
 
-    .settings-text h5 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .settings-text p {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .settings-text h5 { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+    .settings-text p { font-size: 11px; color: var(--text-muted); }
 
     .bonus-tag {
       background: #DCFCE7;
@@ -1105,39 +987,15 @@
       border-radius: 7px;
     }
 
-    /* Toggle Switch */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-    }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0;
-      background-color: #CBD5E1; transition: .3s; border-radius: 24px;
-    }
-    .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px;
-      left: 3px; bottom: 3px; background-color: white;
-      transition: .3s; border-radius: 50%;
-    }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #CBD5E1; transition: .3s; border-radius: 24px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
     input:checked + .slider { background-color: var(--emerald); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Form Controls */
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      font-weight: 700;
-    }
-
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
     .field input, .field select, .field textarea {
       width: 100%;
       background: var(--bg-soft);
@@ -1149,7 +1007,6 @@
       outline: none;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1179,20 +1036,10 @@
       border-radius: 12px;
     }
 
-    .nav-btn.active {
-      color: var(--emerald);
-      background: var(--emerald-light);
-    }
+    .nav-btn.active { color: var(--emerald); background: var(--emerald-light); }
 
-    /* Views & Modals */
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -1211,9 +1058,7 @@
       z-index: 120;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
@@ -1245,31 +1090,9 @@
       white-space: nowrap;
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 16px;
-      font-size: 11px;
-    }
-
-    .footer-links button {
-      background: none;
-      border: none;
-      color: var(--emerald);
-      text-decoration: underline;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      padding-bottom: 8px;
-    }
+    .footer-links { display: flex; justify-content: center; gap: 14px; margin-top: 16px; font-size: 11px; }
+    .footer-links button { background: none; border: none; color: var(--emerald); text-decoration: underline; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .footer-note { text-align: center; font-size: 10.5px; color: var(--text-muted); margin-top: 5px; padding-bottom: 8px; }
 
     #maintenanceScreen {
       position: fixed;
@@ -1300,7 +1123,7 @@
   </div>
 
   <div class="app-container">
-    <!-- Live Approved Payouts Ticker (Updates Automatically when Admin Approves Payout!) -->
+    <!-- Live Approved Payouts Ticker -->
     <div class="ticker-bar">
       <span>💸</span>
       <div class="ticker-text" id="liveTickerText">
@@ -1349,27 +1172,22 @@
       </div>
     </section>
 
-    <!-- ADSTERRA BANNER SLOT 1 (320x50) -->
+    <!-- SANDBOXED ADSTERRA BANNER SLOT 1 (No Top-Page Redirect Bug!) -->
     <div class="ad-wrapper">
       <span class="ad-tag">Sponsored Partner</span>
-      <div class="ad-slot-box" id="adsterra-slot-1">
-        <script>
-          atOptions = {
-            'key' : '7e13d37fdd39ee6defaf2a91a2dba0ce',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"></script>
+      <div class="ad-slot-box">
+        <iframe
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          style="width:320px;height:50px;border:0;overflow:hidden;"
+          scrolling="no"
+          srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"7e13d37fdd39ee6defaf2a91a2dba0ce","format":"iframe","height":50,"width":320,"params":{}};<\/script><script src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"><\/script></body></html>'>
+        </iframe>
       </div>
     </div>
 
     <!-- VIEW 1: HOME -->
     <main id="view-home" class="view active">
 
-      <!-- Emerald Hero Wallet Card -->
       <section class="hero-card">
         <div class="hero-top">
           <div>
@@ -1422,7 +1240,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <h4 style="font-size: 13px;">🎟️ Daily Telegram Secret Code</h4>
-          <a href="https://t.me/skill_drop07" target="_blank" style="font-size:10.5px;color:var(--emerald);font-weight:700;text-decoration:none;">@skill_drop07 ↗</a>
+          <a href="https://t.me/skill_drop07" target="_blank" rel="noopener" style="font-size:10.5px;color:var(--emerald);font-weight:700;text-decoration:none;">@skill_drop07 ↗</a>
         </div>
         <div style="display: flex; gap: 7px;">
           <input type="text" id="promoCodeInput" class="ref-input" placeholder="Enter Code (e.g. DROP25)" style="text-transform: uppercase;" />
@@ -1540,16 +1358,20 @@
         </div>
       </div>
 
-      <!-- ADSTERRA NATIVE BANNER SLOT -->
+      <!-- SANDBOXED ADSTERRA NATIVE BANNER SLOT -->
       <div class="ad-wrapper">
         <span class="ad-tag">Featured Partner Offer</span>
-        <div class="ad-slot-box">
-          <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5c5b671840c7dcecd700700a9d9a9adb"></script>
-          <div id="container-5c5b671840c7dcecd700700a9d9a9adb"></div>
+        <div class="ad-slot-box" style="min-height:90px;">
+          <iframe
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            style="width:100%;height:95px;border:0;overflow:hidden;"
+            scrolling="no"
+            srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script async data-cfasync="false" src="https://bauval.org/21/5c5b671840c7dcecd700700a9d9a9adb"><\/script><div id="container-5c5b671840c7dcecd700700a9d9a9adb"></div></body></html>'>
+          </iframe>
         </div>
       </div>
 
-      <!-- Affiliate / EarnKaro Offerwall (Strictly Admin-Added Real Affiliate Links Only!) -->
+      <!-- Affiliate / EarnKaro Offerwall -->
       <div class="sec-head">
         <div class="sec-title">🔥 Verified Affiliate & App Deals</div>
         <span class="sec-sub">EarnKaro / Partner Offers</span>
@@ -1642,7 +1464,6 @@
         <button class="sub-tab-btn" onclick="switchArenaSubTab('freelance', this)">💼 Freelance Gigs</button>
       </div>
 
-      <!-- SUB-TAB A: 4 UNLIMITED PROGRESSIVE-LEVEL GAMES -->
       <div id="arena-sub-games">
         <div class="card" style="background: #EFF6FF; border-color: #BFDBFE; padding: 10px 12px;">
           <div style="font-size: 11.5px; color: #1E40AF; font-weight: 700;" id="arenaDiffExplainText">
@@ -1711,7 +1532,6 @@
         </div>
       </div>
 
-      <!-- SUB-TAB B: FREELANCE SKILL MARKETPLACE (Level 1 Locked -> Level 2 / 1,500 XP Unlocked) -->
       <div id="arena-sub-freelance" style="display: none;">
         <div class="card" style="border-color: var(--border-strong); background: var(--emerald-light);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -1791,7 +1611,7 @@
       </div>
     </main>
 
-    <!-- VIEW 4: COMPLETE WALLET & REDEEM STORE (ALL ₹10, ₹25, ₹50 + ₹150 UPI OPTIONS) -->
+    <!-- VIEW 4: COMPLETE WALLET & REDEEM STORE -->
     <main id="view-wallet" class="view">
       <div class="sec-head" style="margin-top: 2px;">
         <div class="sec-title">🎁 Redeem Gift Cards & UPI</div>
@@ -1799,7 +1619,6 @@
       </div>
 
       <div class="redeem-grid">
-        <!-- Google Play ₹10, ₹25, ₹50 -->
         <div class="redeem-card">
           <div class="brand-svg-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/><path fill="#34A853" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z"/><path fill="#FBBC05" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/><path fill="#EA4335" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/></svg>
@@ -1827,7 +1646,6 @@
           <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹50 Redeem Code', 5000)">Redeem</button>
         </div>
 
-        <!-- Amazon Pay ₹10, ₹25, ₹50 -->
         <div class="redeem-card">
           <div class="brand-svg-wrap">
             <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#111827" d="M15.6 14.3c-.6-.5-.7-1.1-.7-1.9V9.1c0-1.4.1-2.7-.9-3.6-.8-.7-2.1-1-3.1-1-2 0-4.2.7-4.7 3.1-.1.3.1.4.3.5l2 .2c.2 0 .4-.2.4-.4.2-.9 1-1.3 1.8-1.3.5 0 1 .2 1.3.6.3.5.3 1.1.3 1.6v.3c-1.3.1-3 .2-4.2.8-1.4.6-2.4 1.8-2.4 3.6 0 2.3 1.4 3.4 3.3 3.4 1.6 0 2.4-.4 3.6-1.6.4.6.5.9 1.2 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.2-.4 0-.5zm-3.6-1.9c0 .9 0 1.7-.5 2.4-.4.6-1 1-1.7 1-.9 0-1.5-.7-1.5-1.8 0-2.1 1.9-2.5 3.7-2.5v.9z"/><path fill="#FF9900" d="M19.8 17.7c-2.3 1.7-5.6 2.6-8.4 2.6-4 0-7.6-1.5-10.3-3.9-.2-.2 0-.5.2-.3 3 1.7 6.6 2.8 10.4 2.8 2.6 0 5.4-.5 8-1.6.4-.2.7.2.1.4z"/></svg>
@@ -1855,7 +1673,6 @@
           <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
         </div>
 
-        <!-- Flipkart ₹10, ₹25, ₹50 -->
         <div class="redeem-card">
           <div class="brand-svg-wrap" style="background: #EFF6FF;">
             <span style="font-weight: 900; font-size: 16px; color: #2563EB; font-style: italic;">f</span>
@@ -1883,7 +1700,6 @@
           <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹50 Gift Voucher', 5000)">Redeem</button>
         </div>
 
-        <!-- Instant UPI ₹10, ₹25, ₹50, ₹150 -->
         <div class="redeem-card">
           <div class="brand-svg-wrap" style="background: var(--emerald-light);">
             <span style="font-weight: 900; font-size: 13px; color: var(--emerald);">UPI</span>
@@ -1973,28 +1789,25 @@
       </div>
     </main>
 
-    <!-- VIEW 6: PROFILE (CLICKABLE FULL PROFILE PORTFOLIO + LEVEL 1-6 + COIN | TRANSACTION) -->
+    <!-- VIEW 6: PROFILE (CLICKABLE PORTFOLIO + LEVEL 1-6 + COIN | TRANSACTION) -->
     <main id="view-profile" class="view">
-      <!-- Clickable Profile Card (Tapping Name / Card opens Full Creator Profile Modal!) -->
       <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; cursor: pointer; border-color: var(--border-strong);" onclick="openFullProfileModal()">
         <div style="display: flex; align-items: center; gap: 12px;">
           <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--emerald-light); display: flex; align-items: center; justify-content: center; font-size: 28px; border: 2px solid var(--emerald);" id="profAvatarDisplay">🚀</div>
           <div>
             <h3 id="profNameDisplay" style="font-size: 16.5px; font-weight: 800; color: var(--text-main);">Itz Harry <span style="font-size:11px;color:var(--emerald);">↗</span></h3>
             <p id="profWorkSkillSummary" style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Student • Thumbnail & Video Editor</p>
-            <span style="font-size: 10.5px; font-weight: 700; color: var(--emerald);" id="profUidBadge">ID: GUEST • Tap to view profile</span>
+            <span style="font-size: 10.5px; font-weight: 700; color: var(--emerald);" id="profUidBadge">ID: GUEST • Tap to open profile</span>
           </div>
         </div>
         <button class="btn btn-outline" style="padding: 7px 13px;" onclick="event.stopPropagation(); openEditProfileModal();">Edit</button>
       </div>
 
-      <!-- Profile Sub-Tabs: Overview & Levels vs Coin | Transaction Ledger -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" onclick="switchProfileSubTab('overview', this)">👤 Overview & Levels</button>
         <button class="sub-tab-btn" onclick="switchProfileSubTab('ledger', this)">📒 Coin | Transaction</button>
       </div>
 
-      <!-- SUB-TAB 1: LEVEL 1 TO 6 ROADMAP & SETTINGS -->
       <div id="prof-sub-overview">
         <div class="settings-list-card" style="border-color: var(--border-strong); background: var(--emerald-light);" onclick="openModal('modal-levels')">
           <div class="settings-left">
@@ -2061,7 +1874,6 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 2: COIN | TRANSACTION LEDGER -->
       <div id="prof-sub-ledger" style="display: none;">
         <div class="sub-tabs" style="background: #E2E8F0;">
           <button class="sub-tab-btn active" onclick="switchLedgerSide('coin', this)">🪙 Coin History</button>
@@ -2120,7 +1932,7 @@
     </button>
   </nav>
 
-  <!-- MODAL: FULL CLICKABLE CREATOR PROFILE VIEW (DESCRIPTION, BIO, LINK, SKILL, WORK + EDIT) -->
+  <!-- MODAL: FULL CLICKABLE CREATOR PROFILE VIEW -->
   <div id="modal-full-profile" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -2160,7 +1972,7 @@
     </div>
   </div>
 
-  <!-- MODAL: EDIT FULL PROFILE (NAME, WORK, SKILLS, BIO/DESCRIPTION, LINK, UPI) -->
+  <!-- MODAL: EDIT FULL PROFILE -->
   <div id="modal-edit-profile" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="margin-bottom: 10px;">✏️ Edit Creator Profile</h3>
@@ -2208,7 +2020,7 @@
         <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;" id="watchModalSubText">
           30 second poora hone par upar <strong>×</strong> button dabakar +15 Coins claim karein!
         </p>
-        <button class="btn btn-blue" style="margin-top: 12px;" onclick="window.open(SMARTLINK_URL, '_blank')">Open Partner Page ↗</button>
+        <button class="btn btn-blue" style="margin-top: 12px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">Open Partner Page ↗</button>
       </div>
       <div style="width:100%;height:8px;background:var(--bg-soft);border-radius:99px;overflow:hidden;">
         <div id="watchModalProgressBar" style="width:0%;height:100%;background:var(--emerald);transition:width 0.3s linear;"></div>
@@ -2216,7 +2028,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH) -->
+  <!-- MODAL: LONG SCRATCH CARD -->
   <div id="modal-scratch" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
@@ -2239,7 +2051,7 @@
     </div>
   </div>
 
-  <!-- MODAL: REAL SVG CASINO SPIN WHEEL WITH NUMBERS -->
+  <!-- MODAL: REAL SVG CASINO SPIN WHEEL -->
   <div id="modal-spin" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
@@ -2250,14 +2062,12 @@
       <div class="spin-stage">
         <div class="spin-pointer"></div>
         <svg id="spinWheelEl" class="spin-svg-wheel" viewBox="0 0 200 200">
-          <!-- 6 Equal 60-degree Slices -->
           <path d="M100,100 L100,0 A100,100 0 0,1 186.6,50 Z" fill="#135E3D"/>
           <path d="M100,100 L186.6,50 A100,100 0 0,1 186.6,150 Z" fill="#F59E0B"/>
           <path d="M100,100 L186.6,150 A100,100 0 0,1 100,200 Z" fill="#2563EB"/>
           <path d="M100,100 L100,200 A100,100 0 0,1 13.4,150 Z" fill="#7C3AED"/>
           <path d="M100,100 L13.4,150 A100,100 0 0,1 13.4,50 Z" fill="#059669"/>
           <path d="M100,100 L13.4,50 A100,100 0 0,1 100,0 Z" fill="#DC2626"/>
-          <!-- Slice Labels -->
           <text x="132" y="38" fill="#fff" font-size="12" font-weight="800" transform="rotate(30 132 38)">2 🪙</text>
           <text x="165" y="103" fill="#fff" font-size="12" font-weight="800" transform="rotate(90 165 103)">5 🪙</text>
           <text x="130" y="166" fill="#fff" font-size="12" font-weight="800" transform="rotate(150 130 166)">10 🪙</text>
@@ -2358,7 +2168,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS (0 TO 35,000 XP) -->
+  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS -->
   <div id="modal-levels" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 6+ Progress</h3>
@@ -2569,7 +2379,7 @@
         <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-appeal')">Cancel</button>
         <button class="btn btn-gold" style="flex: 2;" onclick="submitAppealTicket()">Submit Appeal</button>
       </div>
-      <a href="https://t.me/skill_drop07" target="_blank" class="btn btn-primary btn-full" style="text-decoration: none;">
+      <a href="https://t.me/skill_drop07" target="_blank" rel="noopener" class="btn btn-primary btn-full" style="text-decoration: none;">
         ✈️ Fast Reply: Message on Telegram
       </a>
     </div>
@@ -2673,7 +2483,7 @@
     </div>
   </div>
 
-  <!-- MODAL: FOUNDER ADMIN PANEL (5-Tap Logo • PIN: 786090) -->
+  <!-- MODAL: FOUNDER ADMIN PANEL -->
   <div id="modal-admin" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="color: var(--emerald); margin-bottom: 10px;">🛡️ Founder Admin & Profit Vault</h3>
@@ -2770,7 +2580,7 @@
     </div>
   </div>
 
-  <!-- Firebase & Complete SkillDrop v3.0 Master Logic -->
+  <!-- Firebase & Complete SkillDrop Master Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -2872,7 +2682,6 @@
       banned: false
     };
 
-    // EXACT XP SCALE MATCHING YOUR EXISTING APP (LEVEL 6 = 35,000 XP!)
     const LEVELS = [
       { lvl: 1, name: "Starter", minXp: 0, perk: "Arena Games (Easy), 50-Coin Hourly Box & Daily Streak" },
       { lvl: 2, name: "Explorer", minXp: 1500, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
@@ -2906,7 +2715,6 @@
       en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Ad Spotlight (30s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
     };
 
-    // STRICT IST (UTC+5:30) 12:00 AM MIDNIGHT AUTO-RESET ENGINE
     function getISTDateObj() {
       const now = new Date();
       const istOffset = 5.5 * 60 * 60 * 1000;
@@ -2936,7 +2744,6 @@
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
 
-    // LIVE APPROVED PAYOUTS TICKER (ONLY SHOWS REAL APPROVED WITHDRAWALS!)
     async function loadLiveApprovedTicker() {
       const tickerEl = document.getElementById("liveTickerText");
       try {
@@ -2945,8 +2752,7 @@
           const items = [];
           snap.forEach(d => items.push(d.data()));
           items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          const textStr = items.map(p => `🎉 ${p.name} redeemed ${p.item} ✅`).join("   •   ");
-          tickerEl.textContent = textStr;
+          tickerEl.textContent = items.map(p => `🎉 ${p.name} redeemed ${p.item} ✅`).join("   •   ");
         }
       } catch (e) {}
     }
@@ -2997,12 +2803,10 @@
       }
     });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const incomingRef = urlParams.get("ref");
-    if (incomingRef) {
-      localStorage.setItem("skilldrop_ref", incomingRef.trim().toUpperCase());
+    const savedRefFromStorage = localStorage.getItem("skilldrop_ref");
+    if (savedRefFromStorage) {
       const refInputEl = document.getElementById("authRefInput");
-      if (refInputEl) refInputEl.value = incomingRef.trim().toUpperCase();
+      if (refInputEl) refInputEl.value = savedRefFromStorage;
     }
 
     window.showToast = (msg) => {
@@ -3018,7 +2822,6 @@
     };
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
 
-    // FULL CLICKABLE PROFILE PORTFOLIO MODAL
     window.openFullProfileModal = () => {
       const lvlObj = computeLevel(userData.xp || 0);
       document.getElementById("fpAvatar").textContent = userData.avatar || "🚀";
@@ -3029,7 +2832,7 @@
       document.getElementById("fpBio").textContent = userData.bio || "Creating high-CTR thumbnails and gaming edits on SkillDrop.";
       const linkBox = document.getElementById("fpLinkBox");
       if (userData.portfolioLink && userData.portfolioLink.trim()) {
-        linkBox.innerHTML = `<a href="${userData.portfolioLink}" target="_blank" style="color:var(--emerald);font-weight:700;word-break:break-all;">${userData.portfolioLink} ↗</a>`;
+        linkBox.innerHTML = `<a href="${userData.portfolioLink}" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:700;word-break:break-all;">${userData.portfolioLink} ↗</a>`;
       } else {
         linkBox.innerHTML = `<span style="color:var(--text-muted);">No link added yet — click Edit Full Profile to add!</span>`;
       }
@@ -3105,7 +2908,6 @@
       else openModal("modal-auth");
     };
 
-    // Live Presence
     const sessionVisitorId = localStorage.getItem("sd_session_id") || ("v_" + Math.random().toString(36).slice(2, 10));
     localStorage.setItem("sd_session_id", sessionVisitorId);
 
@@ -3210,7 +3012,6 @@
       document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl} (${nextLvlObj.name})` : "Max Level";
       document.getElementById("xpFillBar").style.width = `${pct}%`;
 
-      // Update Level-Scaled Game Labels
       document.getElementById("homeSkillLvlBadge").textContent = `Difficulty: ${specs.tier}`;
       document.getElementById("tileMathDiff").textContent = specs.mathLabel;
       document.getElementById("tileMemDiff").textContent = `Lvl ${lvlObj.lvl} • ${specs.memTiles} Tiles`;
@@ -3220,7 +3021,6 @@
       document.getElementById("arenaOddDesc").textContent = `${specs.oddLabel} • Spot odd icon fast!`;
       document.getElementById("arenaColorDesc").textContent = `${specs.colorLabel} • Tap ink color!`;
 
-      // Freelance Access Banner (Level 1 Locked -> Level 2 / 1,500 XP Unlocked)
       const flBanner = document.getElementById("freelanceAccessBanner");
       if (lvlObj.lvl < 2 && !isOwner) {
         flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (1,500 XP)</strong> to accept Thumbnail, Video & Script orders.`;
@@ -3228,7 +3028,6 @@
         flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
 
-      // Daily 5-Task Combo
       const comboCount = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
       const comboClaimed = userData.comboDate === today && userData.comboClaimedToday;
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
@@ -3237,7 +3036,6 @@
       else if (comboCount >= 5) { btnCombo.disabled = false; btnCombo.className = "btn btn-gold"; btnCombo.textContent = "Claim +30 🪙"; }
       else { btnCombo.disabled = true; btnCombo.className = "btn btn-locked"; btnCombo.textContent = `${comboCount}/5`; }
 
-      // 7-Day Streak
       const claimedToday = String(userData.lastDailyDate || "").slice(0, 10) === today;
       const curDayIdx = Number(userData.streakDay) || 0;
       const nextDayNum = claimedToday ? curDayIdx : (curDayIdx % 7) + 1;
@@ -3252,12 +3050,10 @@
         return `<div class="streak-day ${isDone ? 'claimed' : ''} ${isToday ? 'today' : ''}">D${dNum}<strong>+${rew}</strong></div>`;
       }).join("");
 
-      // Watch Ad 15/15 Daily Limit
       const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
       document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 15 • +15 Coins & +15 XP`;
       if (watchedToday >= 15) markBtnDone("btnWatchAd", "15/15 ✓");
 
-      // Scratch 5/5, Spin 5/5, Rush 3/3, Quiz 5 Free
       const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0));
       document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 5 Left Today`;
       if (scratchLeft === 0) markBtnDone("btnOpenScratch", "Done ✓");
@@ -3274,7 +3070,6 @@
       document.getElementById("quizLimitLabel").textContent = `${totalQuizLeft} Free • +15 Buy`;
       document.getElementById("quizAvailableRoundsBadge").textContent = `${totalQuizLeft} Rounds Left`;
 
-      // Arena & Performance
       document.getElementById("arenaRatingStat").textContent = userData.arenaRating || 1000;
       document.getElementById("arenaWinsStat").textContent = userData.arenaWins || 0;
       document.getElementById("perfLevelVal").textContent = `Level ${userData.level}`;
@@ -3282,13 +3077,11 @@
       document.getElementById("perfWinsVal").textContent = userData.arenaWins || 0;
       document.getElementById("perfGigsVal").textContent = userData.gigsCompleted || 0;
 
-      // Social Buttons
       const done = userData.completedActions || {};
       if (done.tg) markBtnDone("btnSocialTg", "Joined ✓");
       if (done.ig) markBtnDone("btnSocialIg", "Followed ✓");
       if (done.yt) markBtnDone("btnSocialYt", "Subscribed ✓");
 
-      // Referral & Profile Card
       const code = userData.refCode || "LOGIN-FIRST";
       document.getElementById("myRefLinkInput").value = `https://harrybk90.github.io/SkillDrop-/?ref=${code}`;
       document.getElementById("refCountStat").textContent = userData.refCount || 0;
@@ -3371,7 +3164,6 @@
       return true;
     }
 
-    // Daily 5-Task Combo
     window.claimDailyCombo = async () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
@@ -3381,7 +3173,6 @@
       await awardReward(30, 25, "Daily 5-Task Claim Bonus", null, { comboClaimedToday: true }, false);
     };
 
-    // 7-Day Daily Check-In
     window.claimDailyBonus = async () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
@@ -3391,7 +3182,6 @@
       await awardReward(rewardCoins, 25, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // 30-SECOND WATCH AD (15 / 15 DAILY + × CLOSE + 30S COOLDOWN)
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -3407,7 +3197,7 @@
       closeXBtn.style.opacity = "0.45";
       document.getElementById("watchModalProgressBar").style.width = "0%";
       openModal("modal-watch-ad");
-      window.open(SMARTLINK_URL, "_blank");
+      window.open(SMARTLINK_URL, "_blank", "noopener");
 
       let secLeft = 30;
       document.getElementById("watchModalTimerText").textContent = `${secLeft}s`;
@@ -3458,7 +3248,6 @@
       }, 1000);
     };
 
-    // LONG SCRATCH CARD (5-SECOND MINIMUM + 75% SCRATCH REQUIREMENT!)
     let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -3534,7 +3323,6 @@
       });
     }
 
-    // REAL SVG SPIN WHEEL WITH NUMBERS (2, 5, 10, 15, 25, 50 COINS)
     let isSpinning = false, currentWheelAngle = 0;
     const WHEEL_SLICES = [2, 5, 10, 15, 25, 50];
 
@@ -3554,12 +3342,10 @@
       if (used >= 5) return showToast("Aaj ke 5 spins khatam ho gaye!");
       isSpinning = true;
 
-      // Weighted index so 2, 5, 10, 15 appear naturally
       const weightedPool = [0, 1, 1, 2, 2, 3, 4];
       const targetIdx = weightedPool[Math.floor(Math.random() * weightedPool.length)];
       const wonCoins = WHEEL_SLICES[targetIdx];
 
-      // Slice center angle: slice 0 is 30deg, slice 1 is 90deg, etc. To land at top (0deg), rotate (360 - centerAngle)
       const sliceCenter = targetIdx * 60 + 30;
       const stopAngle = (360 - sliceCenter) % 360;
       const extraSpins = 360 * 6;
@@ -3577,7 +3363,6 @@
       }, 3300);
     };
 
-    // GAME 1: LARGE 1v1 SPEED MATH DUAL
     let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
     let mCurrentAns = 0, mUserInput = "";
 
@@ -3658,7 +3443,6 @@
       }
     }
 
-    // GAME 2: LARGE MEMORY PATTERN GRID
     let memPattern = [], memUserTaps = [], memCanTap = false, memRound = 1;
 
     window.openMemoryGridModal = () => {
@@ -3735,7 +3519,6 @@
       }
     }
 
-    // GAME 3: LARGE ODD ONE OUT
     let oddScore = 0, oddTimerIv = null;
     const ODD_PAIRS = [
       ["😀", "😃"], ["🍎", "🍅"], ["⚽", "🏀"], ["🦊", "🐱"], ["🌞", "🌝"], ["💎", "🔷"], ["🍀", "☘️"], ["🚗", "🚕"]
@@ -3793,7 +3576,6 @@
 
     window.closeOddOneOut = () => { clearInterval(oddTimerIv); closeModal("modal-odd-one"); };
 
-    // GAME 4: LARGE COLOR REFLEX STROOP
     let colorScore = 0, colorTimerIv = null, targetInkName = "";
     const COLOR_POOL = [
       { name: "RED", hex: "#DC2626" },
@@ -3857,7 +3639,6 @@
 
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // 15s Speed Math Rush (Large Modal)
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -3901,7 +3682,6 @@
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // Mix Mood Quiz (5 Free Rounds + 15 Buy Pack)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
     const MODE_REWARDS = { easy: 5, medium: 10, hard: 15, ultra: 25 };
 
@@ -3971,7 +3751,6 @@
       }
     };
 
-    // FREELANCE SKILL MARKETPLACE
     window.publishFreelanceGig = async () => {
       if (!currentUser) return openModal("modal-auth");
       const cat = document.getElementById("gigCategoryInput").value;
@@ -4061,7 +3840,6 @@
       loadFreelanceGigs();
     };
 
-    // Hourly Mystery Box = 50 Coins!
     window.claimHourlyBox = async () => {
       if (!currentUser) return openModal("modal-auth");
       const now = Date.now();
@@ -4089,11 +3867,10 @@
     window.completeSocialTask = async (key, url, coins, xp) => {
       if (!currentUser) return openModal("modal-auth");
       if (userData.completedActions && userData.completedActions[key]) return;
-      window.open(url, "_blank");
+      window.open(url, "_blank", "noopener");
       setTimeout(async () => { await awardReward(coins, xp, `Community Task (${key.toUpperCase()})`, key); }, 2500);
     };
 
-    // AFFILIATE / EARNKARO OFFERWALL (NO FAKE AD LINK — ONLY REAL ADMIN-ADDED OFFERS!)
     async function loadAffiliateOffers() {
       const box = document.getElementById("affiliateOffersList");
       try {
@@ -4127,7 +3904,7 @@
 
     window.claimAffiliateOffer = async (offerId, title, url, coins) => {
       if (!currentUser) return openModal("modal-auth");
-      window.open(url, "_blank");
+      window.open(url, "_blank", "noopener");
       const proof = prompt(`After completing "${title}", enter your registered Mobile/Name for verification:`);
       if (!proof || !proof.trim()) return;
       await addDoc(collection(db, "appeals"), {
@@ -4137,7 +3914,6 @@
       showToast("Offer proof submitted! Coins will credit after check.");
     };
 
-    // IMAGE COMPRESSION HELPER
     function compressImageFile(file, maxWidth = 420) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -4158,7 +3934,6 @@
       });
     }
 
-    // COMMUNITY FEED & FRIENDS LIST & DM
     window.publishCommunityPost = async () => {
       if (!currentUser) return openModal("modal-auth");
       const txt = document.getElementById("newPostText").value.trim();
@@ -4371,7 +4146,6 @@
       }
     };
 
-    // REDEEM STORE & PROFILE COIN | TRANSACTION LEDGER
     window.openRedeemModal = (title, coinsCost) => {
       if (!currentUser) return openModal("modal-auth");
       selectedRedeemItem = { title, coins: coinsCost };
@@ -4474,7 +4248,6 @@
       } catch (e) {}
     }
 
-    // AUTH & INIT
     window.loginWithGoogle = async () => {
       try { await signInWithPopup(auth, new GoogleAuthProvider()); closeModal("modal-auth"); }
       catch (err) {
@@ -4579,7 +4352,7 @@
       const link = document.getElementById("myRefLinkInput").value;
       const text = `Join SkillDrop — Play Brain Games & Do Freelance Work (Thumbnail, Video Editing)! 1,000 Coins = ₹10: ${link}`;
       if (navigator.share) navigator.share({ title: "SkillDrop", text, url: link });
-      else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     };
 
     let selectedAvatar = "🚀";
@@ -4614,7 +4387,6 @@
       showToast("Full Profile Updated!");
     };
 
-    // SECRET 5-TAP FOUNDER ADMIN PANEL + COMMISSION VAULT (PIN: 786090)
     let logoTapCount = 0, logoTapTimer = null;
     document.getElementById("secretLogoTrigger").addEventListener("click", () => {
       logoTapCount++;
@@ -4659,7 +4431,7 @@
             const payout = g.budgetCoins - comm;
             gHtml += `<div style="padding:7px 4px;border-bottom:1px solid var(--border-subtle);">
               <strong>${g.title}</strong> (₹${g.budgetRs} = ${g.budgetCoins} 🪙)<br/>
-              Worker: <strong>${g.workerName}</strong> • <a href="${g.deliveryLink}" target="_blank">View Work ↗</a><br/>
+              Worker: <strong>${g.workerName}</strong> • <a href="${g.deliveryLink}" target="_blank" rel="noopener">View Work ↗</a><br/>
               <button class="btn btn-primary" style="padding:4px 9px;font-size:10px;margin-top:4px;" onclick="adminApproveFreelanceGig('${d.id}', '${g.workerUid}', ${payout}, ${comm}, '${g.title.replace(/'/g, "\\'")}')">
                 Approve (+${payout} to Worker, +${comm} to Vault)
               </button>
