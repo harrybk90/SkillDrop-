@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    // 1. SAFE REFERRAL CAPTURE & BACK-BUTTON GUARD (Prevents exiting site when cutting/backing from ads)
+    // 1. SAFE REFERRAL CAPTURE & BACK-BUTTON GUARD
     (function () {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -17,7 +17,6 @@
         if (refParam) {
           localStorage.setItem("skilldrop_ref", refParam.trim().toUpperCase());
         }
-        // Push safe base state so phone Back button keeps user inside SkillDrop instead of closing tab
         if (!window.history.state || !window.history.state.sdGuard) {
           window.history.replaceState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
           window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
@@ -26,7 +25,9 @@
           window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname);
           const openModals = document.querySelectorAll(".modal-backdrop.open");
           if (openModals.length > 0) {
-            openModals.forEach(m => m.classList.remove("open"));
+            openModals.forEach(m => {
+              if (m.id !== "modal-watch-ad") m.classList.remove("open");
+            });
           } else if (typeof window.switchTab === "function") {
             const homeBtn = document.querySelector('.nav-btn[data-target="view-home"]');
             window.switchTab("view-home", homeBtn);
@@ -236,7 +237,6 @@
       color: #78350F;
     }
 
-    /* Sandboxed Ad Wrapper (Prevents Top-Page Hijack Redirects) */
     .ad-wrapper {
       background: var(--bg-card);
       border: 1px dashed var(--border-strong);
@@ -371,6 +371,71 @@
       font-size: 10.5px;
       color: #A7F3D0;
       font-weight: 600;
+    }
+
+    /* Monthly Season Trophy Card */
+    .season-card {
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: 0 8px 22px rgba(49, 46, 129, 0.22);
+    }
+
+    .season-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .season-tag {
+      background: rgba(251, 191, 36, 0.22);
+      color: #FDE68A;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+
+    .season-bar {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 7px 0 10px;
+    }
+
+    .season-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #FDE047);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .season-missions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .s-mission-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .s-mission-pill.done {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #34D399;
+      color: #A7F3D0;
     }
 
     .streak-grid {
@@ -1164,15 +1229,15 @@
     <!-- Important Notice Board -->
     <section class="notice-card">
       <div class="notice-head">
-        <span class="notice-badge">📢 SkillDrop Official Notice</span>
+        <span class="notice-badge">📢 SkillDrop Season Update</span>
         <button style="background:none;border:none;color:#B45309;font-size:11px;font-weight:700;cursor:pointer;" onclick="openModal('modal-rules')">Rules →</button>
       </div>
       <div class="notice-body" id="importantNoticeText">
-        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (1,500 XP)</strong> to unlock <strong>Freelance Gigs</strong> (Thumbnail, Video Editing, Script Writing) & earn ₹150+ per order!
+        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!
       </div>
     </section>
 
-    <!-- SANDBOXED ADSTERRA BANNER SLOT 1 (No Top-Page Redirect Bug!) -->
+    <!-- SANDBOXED ADSTERRA BANNER SLOT 1 -->
     <div class="ad-wrapper">
       <span class="ad-tag">Sponsored Partner</span>
       <div class="ad-slot-box">
@@ -1191,7 +1256,7 @@
       <section class="hero-card">
         <div class="hero-top">
           <div>
-            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Starter</div>
+            <div class="level-badge" id="userLevelBadge">⭐ Level 1 • Rookie</div>
             <div style="font-size: 13.5px; font-weight: 700; margin-top: 7px;" id="welcomeUserText">
               Welcome, Guest Creator!
             </div>
@@ -1207,8 +1272,8 @@
         </div>
 
         <div class="xp-labels">
-          <span id="xpLabel">XP: 0 / 1500</span>
-          <span id="nextLvlLabel">Next: Level 2 (Freelance Unlock)</span>
+          <span id="xpLabel">XP: 0 / 3,000</span>
+          <span id="nextLvlLabel">Next: Level 2 (Rising Star)</span>
         </div>
         <div class="xp-bar">
           <div class="xp-fill" id="xpFillBar"></div>
@@ -1217,6 +1282,36 @@
         <div class="ist-reset-strip">
           <span>🕛 Auto-Reset at 12:00 AM IST</span>
           <span id="istCountdownLabel">Resets in --h --m</span>
+        </div>
+      </section>
+
+      <!-- MONTHLY SEASON TROPHY & 3 DAILY MISSIONS (Original SkillDrop Progression) -->
+      <section class="season-card">
+        <div class="season-top">
+          <div>
+            <span class="season-tag" id="seasonMonthTag">🏆 MONTHLY SEASON TROPHY</span>
+            <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">Collect 45 Quest Stars for Champion Badge</h4>
+          </div>
+          <button id="btnClaimSeasonTrophy" class="btn btn-gold" style="padding: 7px 11px; font-size: 11px;" onclick="claimSeasonTrophy()">0 / 45 ★</button>
+        </div>
+
+        <div class="season-bar">
+          <div class="season-fill" id="seasonProgressFill"></div>
+        </div>
+
+        <div class="season-missions-grid">
+          <div class="s-mission-pill" id="smQuizPill">
+            <div style="font-weight:800;">🧠 Quiz</div>
+            <span id="smQuizStat">0/1 (+1★)</span>
+          </div>
+          <div class="s-mission-pill" id="smMathPill">
+            <div style="font-weight:800;">⚔️ 2 Arena</div>
+            <span id="smMathStat">0/2 (+1★)</span>
+          </div>
+          <div class="s-mission-pill" id="smMemPill">
+            <div style="font-weight:800;">🧩 2 Grid</div>
+            <span id="smMemStat">0/2 (+1★)</span>
+          </div>
         </div>
       </section>
 
@@ -1232,7 +1327,7 @@
               <p id="comboProgressText">Aaj ke koi 5 tasks/games complete karein (0 / 5)</p>
             </div>
           </div>
-          <button id="btnClaimCombo" class="btn btn-locked" onclick="claimDailyCombo()">Claim +30 🪙</button>
+          <button id="btnClaimCombo" class="btn btn-locked" onclick="claimDailyCombo()">0 / 5</button>
         </div>
       </div>
 
@@ -1265,7 +1360,7 @@
         <span class="sec-sub" id="homeSkillLvlBadge">Difficulty: Level 1</span>
       </div>
 
-      <!-- 30s Watch Ad (15 / 15 Daily Limit + × Close Button + 30s Cooldown) -->
+      <!-- Watch Ad Spotlight (25/25 Daily + 30s Timer + 12s Close Option + 5 Coins & 5 XP) -->
       <div class="card">
         <div class="task-row">
           <div class="task-left">
@@ -1273,9 +1368,9 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 15 10 10 12 10 8" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
             <div class="task-info">
-              <h4 id="t-watch-title">Watch Ad Spotlight (30s)</h4>
-              <p id="watchLimitLabel">Today: 0 / 15 • +15 Coins & +15 XP</p>
-              <span class="reward-pill" id="watchCooldownBadge">Ready to Watch</span>
+              <h4 id="t-watch-title">Watch Sponsor Ad (25 Rounds)</h4>
+              <p id="watchLimitLabel">Today: 0 / 25 • +5 Coins & +5 XP</p>
+              <span class="reward-pill" id="watchCooldownBadge">Ready to Watch (12s Cut)</span>
             </div>
           </div>
           <button id="btnWatchAd" class="btn btn-primary" onclick="openWatchAdModal()">Watch Ad</button>
@@ -1288,9 +1383,9 @@
           <div class="g-ico" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <span class="lvl-chip" id="tileMathDiff">Lvl 1 • + / -</span>
+          <span class="lvl-chip" id="tileMathDiff">5 Math Modes</span>
           <h5>1v1 Math Dual</h5>
-          <p>Unlimited • Speed Race</p>
+          <p>+5 Coins & +5 XP / Win</p>
           <button class="btn btn-blue btn-full" onclick="openMatiksMathModal()">Play Dual</button>
         </div>
 
@@ -1298,9 +1393,9 @@
           <div class="g-ico" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
-          <span class="lvl-chip" id="tileMemDiff">Lvl 1 • 6 Tiles</span>
+          <span class="lvl-chip" id="tileMemDiff">Brain Grid</span>
           <h5>Memory Pattern</h5>
-          <p>Unlimited • Brain Grid</p>
+          <p>+5 Coins & +5 XP / Win</p>
           <button class="btn btn-blue btn-full" onclick="openMemoryGridModal()">Play Grid</button>
         </div>
 
@@ -1309,7 +1404,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l4-4 3 3 3-3"/></svg>
           </div>
           <h5>Scratch Card</h5>
-          <p id="scratchLimitLabel">5 / 5 Left Today</p>
+          <p id="scratchLimitLabel">5 / 5 Left • +3 XP</p>
           <button id="btnOpenScratch" class="btn btn-gold btn-full" onclick="openScratchModal()">Scratch</button>
         </div>
 
@@ -1318,7 +1413,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
           </div>
           <h5>Lucky Spin</h5>
-          <p id="spinLimitLabel">5 / 5 Left Today</p>
+          <p id="spinLimitLabel">5 / 5 Left • +3 XP</p>
           <button id="btnOpenSpin" class="btn btn-primary btn-full" onclick="openSpinModal()">Spin</button>
         </div>
 
@@ -1327,7 +1422,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
           </div>
           <h5>15s Speed Rush</h5>
-          <p id="rushLimitLabel">3 / 3 Left Today</p>
+          <p id="rushLimitLabel">3 / 3 Left • +3 XP</p>
           <button id="btnOpenRush" class="btn btn-primary btn-full" onclick="openRushModal()">Play Rush</button>
         </div>
 
@@ -1336,12 +1431,12 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
           </div>
           <h5>Mix Mood Quiz</h5>
-          <p id="quizLimitLabel">5 Free • +15 Buy</p>
+          <p id="quizLimitLabel">5 Free • +3 XP</p>
           <button id="btnOpenQuiz" class="btn btn-gold btn-full" onclick="openQuizModal()">Play Quiz</button>
         </div>
       </div>
 
-      <!-- Hourly Mystery Box (50 Coins!) -->
+      <!-- Hourly Mystery Box -->
       <div class="card" style="border-color: #C7D2FE;">
         <div class="task-row">
           <div class="task-left">
@@ -1351,7 +1446,7 @@
             <div class="task-info">
               <h4>Hourly Mystery Box</h4>
               <p>Har 1 ghante baad Mega Box open karein</p>
-              <span class="reward-pill">+50 Coins • +25 XP</span>
+              <span class="reward-pill">+25 Coins • +10 XP</span>
             </div>
           </div>
           <button id="btnHourlyClaim" class="btn btn-purple" onclick="claimHourlyBox()">Open Box</button>
@@ -1439,7 +1534,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div>
             <h3 style="font-size: 16px; font-weight: 800;">⚔️ Unlimited Arena & Freelance</h3>
-            <p style="font-size: 11px; color: #DBEAFE;">Level-Scaled Skill Games & Paid Creator Gigs</p>
+            <p style="font-size: 11px; color: #DBEAFE;">+5 Coins & +5 XP per Win • Unlimited XP Grind</p>
           </div>
           <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;" id="arenaStreakPill">🔥 Lvl 1</span>
         </div>
@@ -1453,8 +1548,8 @@
             <span>Games Won</span>
           </div>
           <div class="arena-stat-pill">
-            <strong>UNLIMITED</strong>
-            <span>Arena Plays</span>
+            <strong id="arenaDailyCoinCapStat">0 / 15</strong>
+            <span>Paid Wins Today</span>
           </div>
         </div>
       </div>
@@ -1467,7 +1562,7 @@
       <div id="arena-sub-games">
         <div class="card" style="background: #EFF6FF; border-color: #BFDBFE; padding: 10px 12px;">
           <div style="font-size: 11.5px; color: #1E40AF; font-weight: 700;" id="arenaDiffExplainText">
-            ⚡ Level 1–3 Mode Active: Memory (6 Tiles), Math (+ / -), Odd Emoji (3×3), Color Reflex (3 Colors). Level up for harder grids & higher rewards!
+            ⚡ Win Reward: +5 Coins & +5 XP (First 15 wins/day pay Coins + XP; after 15 wins, earn +5 XP unlimited!).
           </div>
         </div>
 
@@ -1479,7 +1574,7 @@
               </div>
               <div class="task-info">
                 <h4>Memory Pattern Grid</h4>
-                <p id="arenaMemDesc">Lvl 1–3: 6 Glowing Tiles • Unlimited Plays</p>
+                <p id="arenaMemDesc">+5 Coins & +5 XP • Counts towards Monthly Trophy</p>
               </div>
             </div>
             <button class="btn btn-blue" onclick="openMemoryGridModal()">Play</button>
@@ -1493,8 +1588,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
               <div class="task-info">
-                <h4>1v1 Speed Math Dual</h4>
-                <p id="arenaMathDesc">Lvl 1–3: Fast + / - Numpad Race • Unlimited</p>
+                <h4>1v1 Speed Math Dual (5 Modes)</h4>
+                <p id="arenaMathDesc">+, -, ×, ÷, %, √ & Number Series • +5 Coins & +5 XP</p>
               </div>
             </div>
             <button class="btn btn-blue" onclick="openMatiksMathModal()">Play</button>
@@ -1509,7 +1604,7 @@
               </div>
               <div class="task-info">
                 <h4>Odd One Out (Visual Reflex)</h4>
-                <p id="arenaOddDesc">Lvl 1–3: 3×3 Grid • Spot the different icon fast!</p>
+                <p id="arenaOddDesc">Spot the different icon fast! • +5 Coins & +5 XP</p>
               </div>
             </div>
             <button class="btn btn-gold" onclick="openOddOneOutModal()">Play</button>
@@ -1524,7 +1619,7 @@
               </div>
               <div class="task-info">
                 <h4>Color Reflex (Stroop Brain)</h4>
-                <p id="arenaColorDesc">Lvl 1–3: Tap the ink color, not the word!</p>
+                <p id="arenaColorDesc">Tap the ink color, not the word! • +5 Coins & +5 XP</p>
               </div>
             </div>
             <button class="btn btn-purple" onclick="openColorReflexModal()">Play</button>
@@ -1538,7 +1633,7 @@
             <div>
               <h4 style="font-size:13.5px;color:var(--emerald);">💼 SkillDrop Freelance Marketplace</h4>
               <p style="font-size:11px;color:var(--text-main);" id="freelanceAccessBanner">
-                Level 2 (1,500 XP) required to accept orders. Dual Price: ₹150 = 15,000 Coins.
+                Level 2 (3,000 XP) required to accept orders. Dual Price: ₹150 = 15,000 Coins.
               </p>
             </div>
             <button class="btn btn-primary" style="padding:8px 11px;font-size:11px;" onclick="openModal('modal-post-gig')">+ Post Work</button>
@@ -1789,7 +1884,7 @@
       </div>
     </main>
 
-    <!-- VIEW 6: PROFILE (CLICKABLE PORTFOLIO + LEVEL 1-6 + COIN | TRANSACTION) -->
+    <!-- VIEW 6: PROFILE -->
     <main id="view-profile" class="view">
       <div class="card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; cursor: pointer; border-color: var(--border-strong);" onclick="openFullProfileModal()">
         <div style="display: flex; align-items: center; gap: 12px;">
@@ -1803,6 +1898,14 @@
         <button class="btn btn-outline" style="padding: 7px 13px;" onclick="event.stopPropagation(); openEditProfileModal();">Edit</button>
       </div>
 
+      <!-- Unlocked Monthly Trophy Badges Display -->
+      <div class="card" style="padding: 11px;">
+        <div style="font-size: 11.5px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">🏅 Unlocked Season Badges</div>
+        <div id="profileBadgesContainer" style="display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--text-muted);">
+          Collect 45 Quest Stars on Home to unlock your first Monthly Champion Badge!
+        </div>
+      </div>
+
       <div class="sub-tabs">
         <button class="sub-tab-btn active" onclick="switchProfileSubTab('overview', this)">👤 Overview & Levels</button>
         <button class="sub-tab-btn" onclick="switchProfileSubTab('ledger', this)">📒 Coin | Transaction</button>
@@ -1813,8 +1916,8 @@
           <div class="settings-left">
             <div class="set-ico" style="background: var(--emerald); color: #fff;">🏅</div>
             <div class="settings-text">
-              <h5>Level 1 to Level 6+ Details & XP</h5>
-              <p>0 XP to 35,000 XP roadmap & Freelance unlock</p>
+              <h5>Level 1 to Level 8 (2,00,000+ XP)</h5>
+              <p>0 XP to 2,00,000 XP Legend Roadmap & Perks</p>
             </div>
           </div>
           <span class="bonus-tag">VIEW</span>
@@ -1825,7 +1928,7 @@
             <div class="set-ico" style="background: #E0F2FE; color: #0284C7;">📊</div>
             <div class="settings-text">
               <h5>My Performance</h5>
-              <p>Level, ELO Rating, Freelance & Arena Wins</p>
+              <p>Level, ELO Rating, Season Stars & Arena Wins</p>
             </div>
           </div>
           <span style="color: var(--text-muted); font-weight: 800;">›</span>
@@ -2008,17 +2111,17 @@
     </div>
   </div>
 
-  <!-- MODAL: 30-SECOND WATCH AD WITH × CUT OPTION -->
+  <!-- MODAL: 30-SECOND WATCH AD WITH 12s × CUT OPTION -->
   <div id="modal-watch-ad" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="reward-pill" style="margin:0;">🎬 Partner Ad Spotlight</span>
+        <span class="reward-pill" style="margin:0;">🎬 Partner Ad (30s • 12s Cut)</span>
         <button id="btnCloseWatchAdX" class="btn btn-locked" style="width:36px;height:36px;padding:0;border-radius:50%;font-size:18px;" onclick="closeAndClaimWatchAd()">×</button>
       </div>
       <div style="background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: 16px; padding: 20px; margin-bottom: 12px;">
         <div style="font-size: 32px; font-weight: 800; color: var(--emerald);" id="watchModalTimerText">30s</div>
         <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;" id="watchModalSubText">
-          30 second poora hone par upar <strong>×</strong> button dabakar +15 Coins claim karein!
+          12 second baad upar <strong>×</strong> button unlock hoga — cut karke <strong>+5 Coins & +5 XP</strong> claim karein!
         </p>
         <button class="btn btn-blue" style="margin-top: 12px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">Open Partner Page ↗</button>
       </div>
@@ -2040,7 +2143,7 @@
 
       <div class="scratch-wrap">
         <div style="font-size: 32px; font-weight: 800; color: #FDE68A;" id="scratchPrizeText">+15 Coins</div>
-        <div style="font-size: 12px; color: #D1FAE5; margin-top: 4px;">Reward Unlocked!</div>
+        <div style="font-size: 12px; color: #D1FAE5; margin-top: 4px;">Reward Unlocked (+3 XP)!</div>
         <canvas id="scratchCanvas" width="360" height="195"></canvas>
       </div>
 
@@ -2056,7 +2159,7 @@
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
         <h3 style="font-size:18px;margin-bottom:4px;">🎡 Daily Lucky Spin Wheel</h3>
-        <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted);">5 Free Spins Daily</p>
+        <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted);">5 Free Spins Daily (+3 XP / Spin)</p>
       </div>
 
       <div class="spin-stage">
@@ -2100,7 +2203,7 @@
       </div>
 
       <div style="background:var(--bg-soft);border-radius:20px;padding:28px 14px;margin:10px 0;border:1px solid var(--border-subtle);">
-        <div style="font-size:11px;color:var(--text-muted);font-weight:700;margin-bottom:6px;">SOLVE FAST FOR +15 COINS</div>
+        <div style="font-size:11px;color:var(--text-muted);font-weight:700;margin-bottom:6px;">SOLVE FAST FOR +10 COINS & +3 XP</div>
         <div id="rushQuestionBox" style="font-size: 36px; font-weight: 800; color: var(--text-main);">12 + 9 = ?</div>
       </div>
 
@@ -2121,7 +2224,7 @@
             <span class="reward-pill" id="quizAvailableRoundsBadge" style="margin: 0;">5 Rounds Left</span>
           </div>
           <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-            5 Free Rounds daily — Funny, Shayari & Brain Riddles!
+            5 Free Rounds daily (+3 XP + 1★ Season Quest Star)!
           </p>
           <div class="diff-grid">
             <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
@@ -2168,12 +2271,12 @@
     </div>
   </div>
 
-  <!-- MODAL: LEVEL 1 TO LEVEL 6 DETAILS -->
+  <!-- MODAL: LEVEL 1 TO LEVEL 8 (2,00,000+ XP) DETAILS -->
   <div id="modal-levels" class="modal-backdrop">
     <div class="modal-box">
-      <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 6+ Progress</h3>
+      <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 8 (2,00,000+ XP)</h3>
       <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">
-        XP earn karke Level 2 (1,500 XP) par Freelance Gigs unlock karein!
+        Arena matches aur daily tasks khel kar 2,00,000 XP Legend Rank unlock karein!
       </p>
       <div id="levelsRoadmapContainer"></div>
       <button class="btn btn-primary btn-full" style="margin-top: 8px;" onclick="closeModal('modal-levels')">Close</button>
@@ -2212,7 +2315,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL -->
+  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL (5 ZORO-STYLE MATH MODES) -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2222,17 +2325,17 @@
         </div>
         <div style="background: #DBEAFE; color: #1D4ED8; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: 14px;" id="mTimerPill">⏱ 00:40</div>
         <div>
-          <div style="font-size: 11px; color: #B45309; font-weight: 800;" id="mBotName">Sero</div>
+          <div style="font-size: 11px; color: #B45309; font-weight: 800;" id="mBotName">Zoro_Math</div>
           <div id="mBotScore" style="font-size: 22px; font-weight: 800;">0</div>
         </div>
       </div>
 
       <div>
         <div id="mHintBadge" style="display: inline-block; background: var(--gold-soft); color: #B45309; padding: 4px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; margin-bottom: 6px;">
-          Solve fast!
+          Mode: Arithmetic
         </div>
-        <div id="mEqDisplay" style="font-size: 40px; font-weight: 800; line-height: 1.15; margin: 6px 0; color: var(--text-main);">
-          21<br>+ 7
+        <div id="mEqDisplay" style="font-size: 36px; font-weight: 800; line-height: 1.2; margin: 6px 0; color: var(--text-main);">
+          21 + 7 = ?
         </div>
         <div class="matiks-ans-box" id="mAnsBox"><span style="color: #2563EB;">|</span></div>
       </div>
@@ -2331,11 +2434,11 @@
         </div>
         <div class="stat-mini">
           <strong id="perfWinsVal">0</strong>
-          <span>Skill Games Won</span>
+          <span>Arena Wins</span>
         </div>
         <div class="stat-mini">
-          <strong id="perfGigsVal">0</strong>
-          <span>Freelance Gigs Done</span>
+          <strong id="perfGigsVal">0 / 45 ★</strong>
+          <span>Monthly Quest Stars</span>
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-performance')">Close</button>
@@ -2431,12 +2534,12 @@
       <h3 style="margin-bottom: 10px;">🔔 Latest Announcements</h3>
       <div style="font-size: 12px; line-height: 1.5;">
         <div class="card" style="padding: 10px;">
-          <strong>💼 Freelance Marketplace Live (Level 2+):</strong><br/>
-          1,500 XP (Level 2) poora karke Thumbnail Design, Video Editing & Script orders accept karein!
+          <strong>🏆 Monthly Season Trophy Live:</strong><br/>
+          Roz ke 3 daily missions complete karke 45 Quest Stars jama karein aur Monthly Champion Badge + 150 Bonus Coins jeetein!
         </div>
         <div class="card" style="padding: 10px;">
-          <strong>💸 All Payouts Active:</strong><br/>
-          Google Play, Amazon Pay, Flipkart (₹10, ₹25, ₹50) aur Instant UPI (₹10, ₹25, ₹50, ₹150) ab live hain!
+          <strong>⚔️ 2,00,000+ XP & 5 Math Dual Modes:</strong><br/>
+          Ab Arena matches mein +5 Coins & +5 XP milenge aur 2,00,000 XP Legend Rank unlock karein!
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-notif')">Got It</button>
@@ -2449,8 +2552,8 @@
       <h3 style="margin-bottom: 10px;">📘 How SkillDrop Works & Rules</h3>
       <div style="font-size: 12px; line-height: 1.55; color: var(--text-main);">
         <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI.</p>
-        <p style="margin-bottom: 8px;"><strong>2. Freelance Marketplace:</strong><br/>Level 1 par freelance locked rehta hai. Level 2 (1,500 XP) unlock hone par aap Thumbnail, Video Editing aur Script orders kar sakte hain.</p>
-        <p style="margin-bottom: 8px;"><strong>3. 12:00 AM IST Reset:</strong><br/>Har raat 12:00 AM IST par daily tasks, 5/5 spin & scratch, 15/15 watch ads, aur 5 free quiz rounds automatic refresh hote hain.</p>
+        <p style="margin-bottom: 8px;"><strong>2. Arena & Watch Ad Rewards:</strong><br/>Arena wins par +5 Coins & +5 XP (first 15 wins/day pay coins + XP; uske baad unlimited +5 XP!). Watch Ad (25/25) par 12s baad × cut karke +5 Coins & +5 XP paayein.</p>
+        <p style="margin-bottom: 8px;"><strong>3. Monthly Season Trophy:</strong><br/>Roz Quiz (1/1), 2 Arena Wins (2/2), aur 2 Memory Grid Wins (2/2) karke 3 Stars/day kamaein. 45 Stars par Monthly Badge + 150 Coins!</p>
       </div>
       <button class="btn btn-primary btn-full" style="margin-top: 10px;" onclick="closeModal('modal-rules')">Close</button>
     </div>
@@ -2620,7 +2723,7 @@
     };
 
     const OWNER_EMAILS = ["itzharry556@gmail.com"];
-    const SMARTLINK_URL = "https://araplhn.org/4/5f76e3e768c3eed72e7e12846f21c18d";
+    const SMARTLINK_URL = "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -2670,6 +2773,18 @@
       seenQuizIds: [],
       arenaRating: 1000,
       arenaWins: 0,
+      arenaPaidWinsDate: "",
+      arenaPaidWinsToday: 0,
+      seasonMonth: "",
+      seasonStars: 0,
+      seasonClaimed: false,
+      seasonBadges: [],
+      seasonMissionDate: "",
+      seasonQuizDone: false,
+      seasonMathWins: 0,
+      seasonMathDone: false,
+      seasonMemWins: 0,
+      seasonMemDone: false,
       lastHourlyTs: 0,
       usedPromos: [],
       completedActions: {},
@@ -2682,13 +2797,16 @@
       banned: false
     };
 
+    // 8-LEVEL 2,00,000+ XP PROGRESSION
     const LEVELS = [
-      { lvl: 1, name: "Starter", minXp: 0, perk: "Arena Games (Easy), 50-Coin Hourly Box & Daily Streak" },
-      { lvl: 2, name: "Explorer", minXp: 1500, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
-      { lvl: 3, name: "Junior Creator", minXp: 4500, perk: "+1 Extra Coin on Arena wins + Medium Difficulty Grids" },
-      { lvl: 4, name: "Pro Creator", minXp: 10000, perk: "Pro Freelance Orders (₹150–₹500) + Hard Grid Mode" },
-      { lvl: 5, name: "Elite Studio", minXp: 20000, perk: "+2 Extra Coins on Arena wins + Top-10 Leaderboard Highlight" },
-      { lvl: 6, name: "Verified Partner", minXp: 35000, perk: "👑 VIP Partner Badge + Priority Instant Payouts + Master Games" }
+      { lvl: 1, name: "Rookie", minXp: 0, perk: "Arena Games (+5 Coins & +5 XP), Monthly Trophy & Daily Streak" },
+      { lvl: 2, name: "Rising Star", minXp: 3000, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
+      { lvl: 3, name: "Challenger", minXp: 10000, perk: "Medium Grid Difficulty + Advanced Math Dual Modes" },
+      { lvl: 4, name: "Skill Pro", minXp: 25000, perk: "Pro Freelance Orders (₹150–₹500) + Hard Grid Mode" },
+      { lvl: 5, name: "Arena Master", minXp: 50000, perk: "Top-10 Leaderboard Highlight + Priority Support" },
+      { lvl: 6, name: "Elite Creator", minXp: 90000, perk: "Elite Creator Tag + Master Grid Speed Mode" },
+      { lvl: 7, name: "Grandmaster", minXp: 140000, perk: "Grandmaster Profile Frame + VIP Referral Priority" },
+      { lvl: 8, name: "SkillDrop Legend", minXp: 200000, perk: "👑 2,00,000+ XP Legend Crown + Priority Instant UPI Payouts" }
     ];
 
     const STREAK_REWARDS = [10, 20, 25, 30, 40, 50, 100];
@@ -2709,10 +2827,10 @@
     ];
 
     const I18N = {
-      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Ad Spotlight (30s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
-      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", watchTitle: "ਐਡ ਦੇਖੋ ਤੇ ਕਮਾਓ (30s)", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
-      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", watchTitle: "विज्ञापन देखें (30s)", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
-      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Ad Spotlight (30s)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
+      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Sponsor Ad (25 Rounds)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
+      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", watchTitle: "ਐਡ ਦੇਖੋ ਤੇ ਕਮਾਓ (25 Rounds)", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
+      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", watchTitle: "विज्ञापन देखें (25 Rounds)", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
+      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Sponsor Ad (25 Rounds)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
     };
 
     function getISTDateObj() {
@@ -2725,13 +2843,23 @@
       return getISTDateObj().toISOString().slice(0, 10);
     }
 
+    function getISTMonthStr() {
+      return getISTDateObj().toISOString().slice(0, 7);
+    }
+
+    function getISTMonthLabel() {
+      const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+      const d = getISTDateObj();
+      return `${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
     function updateISTMidnightTicker() {
       const istNow = getISTDateObj();
       const todayStr = istNow.toISOString().slice(0, 10);
       if (currentISTDateCache && currentISTDateCache !== todayStr) {
         currentISTDateCache = todayStr;
         renderUI();
-        showToast("🕛 12:00 AM IST! All daily limits refreshed!");
+        showToast("🕛 12:00 AM IST! All daily limits & missions refreshed!");
       }
       currentISTDateCache = todayStr;
 
@@ -2930,29 +3058,23 @@
 
     function getLevelDifficultySpecs() {
       const lvl = userData.level || 1;
-      if (lvl <= 3) {
+      if (lvl <= 2) {
         return {
-          tier: "Lvl 1–3",
+          tier: `Lvl ${lvl}`,
           memTiles: 6, memCols: 3, memTotalCells: 9, memPreviewMs: 2200,
-          mathOps: ["+", "-"], mathLabel: "Lvl 1–3 • + / -",
-          oddCols: 3, oddTotal: 9, oddLabel: "Lvl 1–3 • 3×3 Grid",
-          colorCount: 3, colorLabel: "Lvl 1–3 • 3 Colors"
+          oddCols: 3, oddTotal: 9, colorCount: 3
         };
-      } else if (lvl <= 7) {
+      } else if (lvl <= 5) {
         return {
-          tier: "Lvl 4–7",
+          tier: `Lvl ${lvl}`,
           memTiles: 7, memCols: 4, memTotalCells: 16, memPreviewMs: 2000,
-          mathOps: ["+", "-", "×"], mathLabel: "Lvl 4–7 • + / - / ×",
-          oddCols: 4, oddTotal: 16, oddLabel: "Lvl 4–7 • 4×4 Grid",
-          colorCount: 5, colorLabel: "Lvl 4–7 • 5 Colors"
+          oddCols: 4, oddTotal: 16, colorCount: 5
         };
       } else {
         return {
-          tier: `Lvl ${lvl}+`,
+          tier: `Lvl ${lvl}`,
           memTiles: 9, memCols: 4, memTotalCells: 16, memPreviewMs: 1700,
-          mathOps: ["+", "-", "×"], mathLabel: `Lvl ${lvl} • Pro Speed`,
-          oddCols: 5, oddTotal: 25, oddLabel: `Lvl ${lvl} • 5×5 Grid`,
-          colorCount: 6, colorLabel: `Lvl ${lvl} • 6 Colors`
+          oddCols: 5, oddTotal: 25, colorCount: 6
         };
       }
     }
@@ -2981,6 +3103,7 @@
 
     function renderUI() {
       const today = getISTDateStr();
+      const curMonth = getISTMonthStr();
       const lvlObj = computeLevel(userData.xp || 0);
       userData.level = lvlObj.lvl;
       const nextLvlObj = LEVELS.find(l => l.lvl === lvlObj.lvl + 1);
@@ -3008,33 +3131,82 @@
 
       const nextXp = nextLvlObj ? nextLvlObj.minXp : lvlObj.minXp;
       const pct = nextLvlObj ? Math.min(100, Math.round(((userData.xp - lvlObj.minXp) / (nextXp - lvlObj.minXp)) * 100)) : 100;
-      document.getElementById("xpLabel").textContent = `XP: ${userData.xp} / ${nextXp}`;
-      document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl} (${nextLvlObj.name})` : "Max Level";
+      document.getElementById("xpLabel").textContent = `XP: ${(userData.xp || 0).toLocaleString()} / ${nextXp.toLocaleString()}`;
+      document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl} (${nextLvlObj.name})` : "Max Legend Rank";
       document.getElementById("xpFillBar").style.width = `${pct}%`;
 
+      // Monthly Season Trophy UI
+      document.getElementById("seasonMonthTag").textContent = `🏆 ${getISTMonthLabel()} SEASON TROPHY`;
+      const sStars = userData.seasonMonth === curMonth ? (Number(userData.seasonStars) || 0) : 0;
+      const sClaimed = userData.seasonMonth === curMonth && !!userData.seasonClaimed;
+      const sPct = Math.min(100, Math.round((sStars / 45) * 100));
+      document.getElementById("seasonProgressFill").style.width = `${sPct}%`;
+
+      const btnSeason = document.getElementById("btnClaimSeasonTrophy");
+      if (sClaimed) {
+        btnSeason.textContent = "Badge Claimed ✅";
+        btnSeason.className = "btn btn-done";
+        btnSeason.disabled = true;
+      } else if (sStars >= 45) {
+        btnSeason.textContent = "Claim Badge +150 🪙";
+        btnSeason.className = "btn btn-gold";
+        btnSeason.disabled = false;
+      } else {
+        btnSeason.textContent = `${sStars} / 45 ★`;
+        btnSeason.className = "btn btn-gold";
+      }
+
+      const mSameDay = userData.seasonMissionDate === today;
+      const qDone = mSameDay && !!userData.seasonQuizDone;
+      const mathDone = mSameDay && !!userData.seasonMathDone;
+      const mathWins = mSameDay ? Math.min(2, Number(userData.seasonMathWins) || 0) : 0;
+      const memDone = mSameDay && !!userData.seasonMemDone;
+      const memWins = mSameDay ? Math.min(2, Number(userData.seasonMemWins) || 0) : 0;
+
+      document.getElementById("smQuizPill").className = `s-mission-pill ${qDone ? 'done' : ''}`;
+      document.getElementById("smQuizStat").textContent = qDone ? "1/1 ✅" : "0/1 (+1★)";
+      document.getElementById("smMathPill").className = `s-mission-pill ${mathDone ? 'done' : ''}`;
+      document.getElementById("smMathStat").textContent = mathDone ? "2/2 ✅" : `${mathWins}/2 (+1★)`;
+      document.getElementById("smMemPill").className = `s-mission-pill ${memDone ? 'done' : ''}`;
+      document.getElementById("smMemStat").textContent = memDone ? "2/2 ✅" : `${memWins}/2 (+1★)`;
+
+      // Profile Season Badges
+      const badges = Array.isArray(userData.seasonBadges) ? userData.seasonBadges : [];
+      const badgeContainer = document.getElementById("profileBadgesContainer");
+      if (badges.length > 0) {
+        badgeContainer.innerHTML = badges.map(b =>
+          `<span style="background:var(--gold-soft);color:#B45309;border:1px solid #FDE68A;padding:4px 10px;border-radius:99px;font-weight:800;">🏆 ${b}</span>`
+        ).join("");
+      }
+
       document.getElementById("homeSkillLvlBadge").textContent = `Difficulty: ${specs.tier}`;
-      document.getElementById("tileMathDiff").textContent = specs.mathLabel;
-      document.getElementById("tileMemDiff").textContent = `Lvl ${lvlObj.lvl} • ${specs.memTiles} Tiles`;
       document.getElementById("arenaStreakPill").textContent = `🔥 Level ${lvlObj.lvl}`;
-      document.getElementById("arenaMemDesc").textContent = `${specs.tier}: ${specs.memTiles} Glowing Tiles • Unlimited Plays`;
-      document.getElementById("arenaMathDesc").textContent = `${specs.mathLabel} • Unlimited Speed Race`;
-      document.getElementById("arenaOddDesc").textContent = `${specs.oddLabel} • Spot odd icon fast!`;
-      document.getElementById("arenaColorDesc").textContent = `${specs.colorLabel} • Tap ink color!`;
+      const paidWinsToday = userData.arenaPaidWinsDate === today ? (Number(userData.arenaPaidWinsToday) || 0) : 0;
+      document.getElementById("arenaDailyCoinCapStat").textContent = `${Math.min(15, paidWinsToday)} / 15`;
 
       const flBanner = document.getElementById("freelanceAccessBanner");
       if (lvlObj.lvl < 2 && !isOwner) {
-        flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (1,500 XP)</strong> to accept Thumbnail, Video & Script orders.`;
+        flBanner.innerHTML = `🔒 <strong>Freelance Locked at Level 1!</strong> Reach <strong>Level 2 (3,000 XP)</strong> to accept Thumbnail, Video & Script orders.`;
       } else {
         flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
 
-      const comboCount = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
-      const comboClaimed = userData.comboDate === today && userData.comboClaimedToday;
+      // Daily 5-Task Combo Claim Button (Fixed Sync)
+      const comboCount = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
+      const comboClaimed = userData.comboDate === today && !!userData.comboClaimedToday;
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
       const btnCombo = document.getElementById("btnClaimCombo");
-      if (comboClaimed) markBtnDone("btnClaimCombo", "Claimed ✓");
-      else if (comboCount >= 5) { btnCombo.disabled = false; btnCombo.className = "btn btn-gold"; btnCombo.textContent = "Claim +30 🪙"; }
-      else { btnCombo.disabled = true; btnCombo.className = "btn btn-locked"; btnCombo.textContent = `${comboCount}/5`; }
+      if (comboClaimed) {
+        markBtnDone("btnClaimCombo", "Claimed ✓");
+      } else if (comboCount >= 5) {
+        btnCombo.disabled = false;
+        btnCombo.className = "btn btn-gold";
+        btnCombo.textContent = "Claim +30 🪙";
+      } else {
+        btnCombo.disabled = true;
+        btnCombo.className = "btn btn-locked";
+        btnCombo.textContent = `${comboCount} / 5`;
+      }
 
       const claimedToday = String(userData.lastDailyDate || "").slice(0, 10) === today;
       const curDayIdx = Number(userData.streakDay) || 0;
@@ -3050,24 +3222,24 @@
         return `<div class="streak-day ${isDone ? 'claimed' : ''} ${isToday ? 'today' : ''}">D${dNum}<strong>+${rew}</strong></div>`;
       }).join("");
 
-      const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 15 • +15 Coins & +15 XP`;
-      if (watchedToday >= 15) markBtnDone("btnWatchAd", "15/15 ✓");
+      const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
+      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 25 • +5 Coins & +5 XP`;
+      if (watchedToday >= 25) markBtnDone("btnWatchAd", "25/25 ✓");
 
-      const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0));
-      document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 5 Left Today`;
+      const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (Number(userData.scratchCountToday) || 0) : 0));
+      document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 5 Left • +3 XP`;
       if (scratchLeft === 0) markBtnDone("btnOpenScratch", "Done ✓");
 
-      const spinLeft = Math.max(0, 5 - (userData.spinDate === today ? (userData.spinCountToday || 0) : 0));
-      document.getElementById("spinLimitLabel").textContent = `${spinLeft} / 5 Left Today`;
+      const spinLeft = Math.max(0, 5 - (userData.spinDate === today ? (Number(userData.spinCountToday) || 0) : 0));
+      document.getElementById("spinLimitLabel").textContent = `${spinLeft} / 5 Left • +3 XP`;
       if (spinLeft === 0) markBtnDone("btnOpenSpin", "Done ✓");
 
-      const rushLeft = Math.max(0, 3 - (userData.rushDate === today ? (userData.rushCountToday || 0) : 0));
-      document.getElementById("rushLimitLabel").textContent = `${rushLeft} / 3 Left Today`;
+      const rushLeft = Math.max(0, 3 - (userData.rushDate === today ? (Number(userData.rushCountToday) || 0) : 0));
+      document.getElementById("rushLimitLabel").textContent = `${rushLeft} / 3 Left • +3 XP`;
       if (rushLeft === 0) markBtnDone("btnOpenRush", "Done ✓");
 
       const totalQuizLeft = getTotalQuizRoundsLeft();
-      document.getElementById("quizLimitLabel").textContent = `${totalQuizLeft} Free • +15 Buy`;
+      document.getElementById("quizLimitLabel").textContent = `${totalQuizLeft} Free • +3 XP`;
       document.getElementById("quizAvailableRoundsBadge").textContent = `${totalQuizLeft} Rounds Left`;
 
       document.getElementById("arenaRatingStat").textContent = userData.arenaRating || 1000;
@@ -3075,7 +3247,7 @@
       document.getElementById("perfLevelVal").textContent = `Level ${userData.level}`;
       document.getElementById("perfEloVal").textContent = userData.arenaRating || 1000;
       document.getElementById("perfWinsVal").textContent = userData.arenaWins || 0;
-      document.getElementById("perfGigsVal").textContent = userData.gigsCompleted || 0;
+      document.getElementById("perfGigsVal").textContent = `${sStars} / 45 ★`;
 
       const done = userData.completedActions || {};
       if (done.tg) markBtnDone("btnSocialTg", "Joined ✓");
@@ -3101,14 +3273,73 @@
       b.disabled = true;
     }
 
-    async function logPassbook(title, deltaCoins) {
+    async function logPassbook(title, deltaLabel) {
       if (!currentUser) return;
       try {
         await addDoc(collection(db, "users", currentUser.uid, "history"), {
-          title, coins: deltaCoins, ts: Date.now()
+          title, coins: deltaLabel, ts: Date.now()
         });
       } catch (e) {}
     }
+
+    // Track Daily 3 Season Missions (Quiz 1/1, Math 2/2, Memory Grid 2/2)
+    function applySeasonMissionProgress(missionType) {
+      const today = getISTDateStr();
+      const curMonth = getISTMonthStr();
+      if (userData.seasonMonth !== curMonth) {
+        userData.seasonMonth = curMonth;
+        userData.seasonStars = 0;
+        userData.seasonClaimed = false;
+      }
+      if (userData.seasonMissionDate !== today) {
+        userData.seasonMissionDate = today;
+        userData.seasonQuizDone = false;
+        userData.seasonMathWins = 0;
+        userData.seasonMathDone = false;
+        userData.seasonMemWins = 0;
+        userData.seasonMemDone = false;
+      }
+
+      let earnedStar = false;
+      if (missionType === "quiz" && !userData.seasonQuizDone) {
+        userData.seasonQuizDone = true;
+        userData.seasonStars = (Number(userData.seasonStars) || 0) + 1;
+        earnedStar = true;
+      } else if (missionType === "math" && !userData.seasonMathDone) {
+        userData.seasonMathWins = (Number(userData.seasonMathWins) || 0) + 1;
+        if (userData.seasonMathWins >= 2) {
+          userData.seasonMathDone = true;
+          userData.seasonStars = (Number(userData.seasonStars) || 0) + 1;
+          earnedStar = true;
+        }
+      } else if (missionType === "mem" && !userData.seasonMemDone) {
+        userData.seasonMemWins = (Number(userData.seasonMemWins) || 0) + 1;
+        if (userData.seasonMemWins >= 2) {
+          userData.seasonMemDone = true;
+          userData.seasonStars = (Number(userData.seasonStars) || 0) + 1;
+          earnedStar = true;
+        }
+      }
+      return earnedStar;
+    }
+
+    window.claimSeasonTrophy = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      const curMonth = getISTMonthStr();
+      const sStars = userData.seasonMonth === curMonth ? (Number(userData.seasonStars) || 0) : 0;
+      if (userData.seasonMonth === curMonth && userData.seasonClaimed) {
+        return showToast("Is mahine ka Champion Badge already claimed hai!");
+      }
+      if (sStars < 45) {
+        return showToast(`Collect ${45 - sStars} more Quest Stars this month!`);
+      }
+      const badgeTitle = `${getISTMonthLabel()} Champion`;
+      userData.seasonBadges = Array.isArray(userData.seasonBadges) ? userData.seasonBadges : [];
+      if (!userData.seasonBadges.includes(badgeTitle)) userData.seasonBadges.push(badgeTitle);
+      await awardReward(150, 100, `🏆 ${badgeTitle} Trophy`, null, {
+        seasonMonth: curMonth, seasonClaimed: true, seasonBadges: userData.seasonBadges
+      }, false);
+    };
 
     async function awardReward(coinsToAdd, xpToAdd, reasonLabel, actionKey = null, extraFields = {}, countTowardsCombo = true) {
       if (!currentUser) { openModal("modal-auth"); showToast("Login first to earn Coins!"); return false; }
@@ -3131,11 +3362,11 @@
       }
       Object.assign(userData, extraFields);
       renderUI();
-      playCoinSound();
+      if (coinsToAdd > 0) playCoinSound();
 
       try {
         await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
-        await logPassbook(reasonLabel, `+${coinsToAdd} 🪙`);
+        await logPassbook(reasonLabel, coinsToAdd > 0 ? `+${coinsToAdd} 🪙 (+${xpToAdd} XP)` : `+${xpToAdd} XP`);
 
         if (userData.referredBy && !userData.refRewarded && userData.gamesPlayedTotal >= 2) {
           userData.refRewarded = true;
@@ -3160,17 +3391,33 @@
         }
       } catch (e) {}
 
-      showToast(`+${coinsToAdd} Coins & +${xpToAdd} XP!`);
+      if (coinsToAdd > 0) showToast(`+${coinsToAdd} Coins & +${xpToAdd} XP!`);
+      else showToast(`+${xpToAdd} XP Added!`);
       return true;
+    }
+
+    // Arena Win Helper: +5 Coins & +5 XP for first 15 wins/day; after 15 wins, +5 XP unlimited!
+    async function awardArenaWin(gameLabel, missionType = null) {
+      const today = getISTDateStr();
+      const prevPaid = userData.arenaPaidWinsDate === today ? (Number(userData.arenaPaidWinsToday) || 0) : 0;
+      const getsCoins = prevPaid < 15;
+      const coinsEarned = getsCoins ? 5 : 0;
+      if (missionType) applySeasonMissionProgress(missionType);
+
+      await awardReward(coinsEarned, 5, gameLabel, null, {
+        arenaWins: (Number(userData.arenaWins) || 0) + 1,
+        arenaPaidWinsDate: today,
+        arenaPaidWinsToday: getsCoins ? (prevPaid + 1) : prevPaid
+      });
     }
 
     window.claimDailyCombo = async () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      const count = userData.comboDate === today ? (userData.comboTasksToday || 0) : 0;
+      const count = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
       if (count < 5) return showToast("Complete 5 tasks/games first!");
       if (userData.comboDate === today && userData.comboClaimedToday) return showToast("Already claimed today!");
-      await awardReward(30, 25, "Daily 5-Task Claim Bonus", null, { comboClaimedToday: true }, false);
+      await awardReward(30, 15, "Daily 5-Task Claim Bonus", null, { comboDate: today, comboClaimedToday: true }, false);
     };
 
     window.claimDailyBonus = async () => {
@@ -3179,23 +3426,26 @@
       if (String(userData.lastDailyDate || "").slice(0, 10) === today) return showToast("Aaj ka Daily Check-In already claimed!");
       const nextDay = ((Number(userData.streakDay) || 0) % 7) + 1;
       const rewardCoins = STREAK_REWARDS[nextDay - 1] || 10;
-      await awardReward(rewardCoins, 25, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
+      await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
+    // WATCH AD: 25/25 Daily + 30s Timer + 12s Cut (×) Button + 5 Coins & 5 XP
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      if (watchedToday >= 15) return showToast("Daily limit (15/15) reached!");
+      const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
+      if (watchedToday >= 25) return showToast("Daily limit (25/25) reached!");
       const now = Date.now();
       if (now < watchCooldownUntil) return showToast(`Next ad in ${Math.ceil((watchCooldownUntil - now) / 1000)}s!`);
 
       watchReadyToClose = false;
       const closeXBtn = document.getElementById("btnCloseWatchAdX");
       closeXBtn.className = "btn btn-locked";
-      closeXBtn.style.opacity = "0.45";
+      closeXBtn.style.opacity = "0.4";
+      closeXBtn.disabled = true;
       document.getElementById("watchModalProgressBar").style.width = "0%";
+      document.getElementById("watchModalSubText").innerHTML = `12 second baad upar <strong>×</strong> button unlock hoga — cut karke <strong>+5 Coins & +5 XP</strong> claim karein!`;
       openModal("modal-watch-ad");
       window.open(SMARTLINK_URL, "_blank", "noopener");
 
@@ -3204,33 +3454,41 @@
       clearInterval(watchModalIv);
       watchModalIv = setInterval(() => {
         secLeft--;
-        const pct = Math.round(((30 - secLeft) / 30) * 100);
+        const elapsed = 30 - secLeft;
+        const pct = Math.round((elapsed / 30) * 100);
         document.getElementById("watchModalProgressBar").style.width = `${pct}%`;
+
+        // Unlock × Close button after 12 seconds!
+        if (elapsed >= 12 && !watchReadyToClose) {
+          watchReadyToClose = true;
+          closeXBtn.className = "btn btn-danger";
+          closeXBtn.style.opacity = "1";
+          closeXBtn.disabled = false;
+          document.getElementById("watchModalSubText").innerHTML = `✅ <strong>Cut Option Unlocked!</strong> Upar <strong>×</strong> dabakar +5 Coins & +5 XP claim karein!`;
+        }
+
         if (secLeft > 0) {
           document.getElementById("watchModalTimerText").textContent = `${secLeft}s`;
         } else {
           clearInterval(watchModalIv);
-          watchReadyToClose = true;
           document.getElementById("watchModalTimerText").textContent = "DONE ✅";
-          document.getElementById("watchModalSubText").innerHTML = `Upar <strong>×</strong> button dabakar <strong>+15 Coins</strong> claim karein!`;
-          closeXBtn.className = "btn btn-danger";
-          closeXBtn.style.opacity = "1";
         }
       }, 1000);
     };
 
     window.closeAndClaimWatchAd = async () => {
-      if (!watchReadyToClose) return showToast("30 second poora hone ke baad × dabbaein!");
+      if (!watchReadyToClose) return showToast("12 second poora hone par × dabbaein!");
       watchReadyToClose = false;
+      clearInterval(watchModalIv);
       closeModal("modal-watch-ad");
 
       const today = getISTDateStr();
-      const watchedToday = userData.watchDate === today ? (userData.watchCountToday || 0) : 0;
-      await awardReward(15, 15, "Watch Ad (30s Spotlight)", null, {
+      const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
+      await awardReward(5, 5, "Watch Sponsor Ad (SmartLink)", null, {
         watchDate: today, watchCountToday: watchedToday + 1
       });
 
-      watchCooldownUntil = Date.now() + 30000;
+      watchCooldownUntil = Date.now() + 12000;
       const btn = document.getElementById("btnWatchAd");
       const badge = document.getElementById("watchCooldownBadge");
       btn.disabled = true;
@@ -3241,22 +3499,25 @@
           badge.textContent = `Next Ad in ${rem}s`;
         } else {
           clearInterval(cdIv);
-          btn.disabled = false;
-          btn.textContent = "Watch Ad";
-          badge.textContent = "Ready to Watch";
+          if ((userData.watchCountToday || 0) < 25) {
+            btn.disabled = false;
+            btn.textContent = "Watch Ad";
+            badge.textContent = "Ready to Watch (12s Cut)";
+          }
         }
       }, 1000);
     };
 
+    // SCRATCH CARD (+3 XP)
     let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      const used = userData.scratchDate === today ? (userData.scratchCountToday || 0) : 0;
+      const used = userData.scratchDate === today ? (Number(userData.scratchCountToday) || 0) : 0;
       if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
 
       scratchStrokes = 0; scratchAwarded = false; scratchStartTime = 0;
-      const prizes = [5, 10, 12, 15, 20];
+      const prizes = [5, 8, 10, 12, 15];
       currentScratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
       document.getElementById("scratchPrizeText").textContent = `+${currentScratchPrize} Coins`;
       document.getElementById("scratchProgressLabel").textContent = "Scratched: 0% • Time: 0s / 5s";
@@ -3318,19 +3579,20 @@
       clearInterval(scratchTimerIv);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       document.getElementById("scratchProgressLabel").textContent = "✅ 100% Unlocked!";
-      await awardReward(currentScratchPrize, 10, "Mega Scratch Card", null, {
+      await awardReward(currentScratchPrize, 3, "Mega Scratch Card", null, {
         scratchDate: today, scratchCountToday: used + 1
       });
     }
 
+    // SPIN WHEEL (+3 XP)
     let isSpinning = false, currentWheelAngle = 0;
     const WHEEL_SLICES = [2, 5, 10, 15, 25, 50];
 
     window.openSpinModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
-      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5`;
+      const used = userData.spinDate === today ? (Number(userData.spinCountToday) || 0) : 0;
+      document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5 (+3 XP)`;
       document.getElementById("spinResultText").textContent = "";
       openModal("modal-spin");
     };
@@ -3338,7 +3600,7 @@
     window.spinNow = async () => {
       if (isSpinning || !currentUser) return;
       const today = getISTDateStr();
-      const used = userData.spinDate === today ? (userData.spinCountToday || 0) : 0;
+      const used = userData.spinDate === today ? (Number(userData.spinCountToday) || 0) : 0;
       if (used >= 5) return showToast("Aaj ke 5 spins khatam ho gaye!");
       isSpinning = true;
 
@@ -3358,11 +3620,12 @@
         isSpinning = false;
         document.getElementById("spinResultText").textContent = `🎉 Pointer Stopped on ${wonCoins} Coins!`;
         const nextUsed = used + 1;
-        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - nextUsed)} / 5`;
-        await awardReward(wonCoins, 10, `Lucky Spin (${wonCoins} Coins)`, null, { spinDate: today, spinCountToday: nextUsed });
+        document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - nextUsed)} / 5 (+3 XP)`;
+        await awardReward(wonCoins, 3, `Lucky Spin (${wonCoins} Coins)`, null, { spinDate: today, spinCountToday: nextUsed });
       }, 3300);
     };
 
+    // 1v1 SPEED MATH DUAL — 5 ZORO-STYLE MATH MODES (+5 Coins & +5 XP)
     let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
     let mCurrentAns = 0, mUserInput = "";
 
@@ -3370,22 +3633,21 @@
       if (!currentUser) return openModal("modal-auth");
       clearInterval(mMathInt); clearInterval(mBotInt);
       mYouPts = 0; mBotPts = 0; mTimeLeft = 40;
-      const rivals = ["Sero", "Rohan_07", "SimranK", "Kabir_X", "Ananya_Pro"];
+      const rivals = ["Zoro_Math", "Sero", "Rohan_07", "SimranK", "Kabir_X"];
       const rName = rivals[Math.floor(Math.random() * rivals.length)];
       document.getElementById("mBotName").textContent = rName;
       document.getElementById("mYouScore").textContent = "0";
       document.getElementById("mBotScore").textContent = "0";
-      document.getElementById("mHintBadge").textContent = `Level ${userData.level} Mode • Beat ${rName}!`;
       openModal("modal-matiks-math");
       mNextQuestion();
 
       mMathInt = setInterval(() => {
         mTimeLeft--;
         document.getElementById("mTimerPill").textContent = `⏱ 00:${mTimeLeft < 10 ? "0" + mTimeLeft : mTimeLeft}`;
-        if (mTimeLeft <= 0) finishMatiksMath(rName);
+        if (mTimeLeft <= 0) finishMatiksMath();
       }, 1000);
 
-      const botSpeed = userData.level >= 4 ? 3000 : 3800;
+      const botSpeed = userData.level >= 4 ? 3400 : 4200;
       mBotInt = setInterval(() => {
         if (Math.random() > 0.35) {
           mBotPts++;
@@ -3397,14 +3659,60 @@
     function mNextQuestion() {
       mUserInput = "";
       mUpdateAnsBox();
-      const specs = getLevelDifficultySpecs();
-      const op = specs.mathOps[Math.floor(Math.random() * specs.mathOps.length)];
-      const mult = userData.level >= 8 ? 2 : 1;
-      let a, b;
-      if (op === "+") { a = (Math.floor(Math.random() * 35) + 10) * mult; b = (Math.floor(Math.random() * 25) + 5) * mult; mCurrentAns = a + b; }
-      else if (op === "-") { a = (Math.floor(Math.random() * 40) + 25) * mult; b = (Math.floor(Math.random() * 18) + 3) * mult; mCurrentAns = a - b; }
-      else { a = Math.floor(Math.random() * 12) + 3; b = Math.floor(Math.random() * 9) + 2; mCurrentAns = a * b; }
-      document.getElementById("mEqDisplay").innerHTML = `${a}<br>${op} ${b}`;
+      const modeRoll = Math.floor(Math.random() * 5);
+      const hintEl = document.getElementById("mHintBadge");
+      const eqEl = document.getElementById("mEqDisplay");
+
+      if (modeRoll === 0) {
+        // Mode 1: Fast Multiplication & Division
+        hintEl.textContent = "Mode: Multiply & Divide";
+        if (Math.random() > 0.45) {
+          const a = Math.floor(Math.random() * 14) + 6;
+          const b = Math.floor(Math.random() * 9) + 3;
+          mCurrentAns = a * b;
+          eqEl.innerHTML = `${a} × ${b} = ?`;
+        } else {
+          const b = Math.floor(Math.random() * 11) + 3;
+          const ans = Math.floor(Math.random() * 14) + 4;
+          mCurrentAns = ans;
+          eqEl.innerHTML = `${b * ans} ÷ ${b} = ?`;
+        }
+      } else if (modeRoll === 1) {
+        // Mode 2: Percentage Challenges
+        hintEl.textContent = "Mode: Percentage (%)";
+        const pcts = [10, 20, 25, 50];
+        const p = pcts[Math.floor(Math.random() * pcts.length)];
+        const base = (Math.floor(Math.random() * 9) + 2) * 20;
+        mCurrentAns = (p * base) / 100;
+        eqEl.innerHTML = `${p}% of ${base} = ?`;
+      } else if (modeRoll === 2) {
+        // Mode 3: Missing Number Series
+        hintEl.textContent = "Mode: Number Series";
+        const start = Math.floor(Math.random() * 12) + 2;
+        const step = Math.floor(Math.random() * 7) + 3;
+        mCurrentAns = start + step * 3;
+        eqEl.innerHTML = `${start}, ${start + step}, ${start + step * 2}, ?`;
+      } else if (modeRoll === 3) {
+        // Mode 4: BODMAS Quick Equations
+        hintEl.textContent = "Mode: BODMAS Equation";
+        const a = Math.floor(Math.random() * 15) + 5;
+        const b = Math.floor(Math.random() * 7) + 2;
+        const c = Math.floor(Math.random() * 6) + 2;
+        mCurrentAns = a + b * c;
+        eqEl.innerHTML = `${a} + ${b} × ${c} = ?`;
+      } else {
+        // Mode 5: Square & Root Speed
+        hintEl.textContent = "Mode: Squares & Roots";
+        const n = Math.floor(Math.random() * 12) + 4;
+        if (Math.random() > 0.5) {
+          mCurrentAns = n * n;
+          eqEl.innerHTML = `${n}² = ?`;
+        } else {
+          const add = Math.floor(Math.random() * 10) + 2;
+          mCurrentAns = n + add;
+          eqEl.innerHTML = `√${n * n} + ${add} = ?`;
+        }
+      }
     }
 
     window.mPressNum = (n) => {
@@ -3430,19 +3738,17 @@
 
     window.closeMatiksMath = () => { clearInterval(mMathInt); clearInterval(mBotInt); closeModal("modal-matiks-math"); };
 
-    async function finishMatiksMath(rName) {
+    async function finishMatiksMath() {
       closeMatiksMath();
-      const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
       if (mYouPts >= mBotPts && mYouPts > 0) {
-        await awardReward(6 + bonus, 20, `1v1 Math Dual Win (Lvl ${userData.level})`, null, {
-          arenaRating: (Number(userData.arenaRating) || 1000) + 12,
-          arenaWins: (Number(userData.arenaWins) || 0) + 1
-        });
+        userData.arenaRating = (Number(userData.arenaRating) || 1000) + 12;
+        await awardArenaWin(`1v1 Math Dual Win`, "math");
       } else {
-        showToast(`Match finished (${mYouPts} vs ${mBotPts}). Try again!`);
+        await awardReward(0, 1, `1v1 Math Dual Participation`, null, {}, false);
       }
     }
 
+    // MEMORY PATTERN GRID (+5 Coins & +5 XP)
     let memPattern = [], memUserTaps = [], memCanTap = false, memRound = 1;
 
     window.openMemoryGridModal = () => {
@@ -3502,10 +3808,7 @@
           if (memRound >= 2) {
             setTimeout(async () => {
               closeModal("modal-memory-grid");
-              const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-              await awardReward(6 + bonus, 20, `Memory Pattern Win (Lvl ${userData.level})`, null, {
-                arenaWins: (Number(userData.arenaWins) || 0) + 1
-              });
+              await awardArenaWin(`Memory Pattern Win`, "mem");
             }, 600);
           } else {
             memRound++;
@@ -3515,10 +3818,14 @@
       } else {
         memCanTap = false;
         el.classList.add("wrong-tile");
-        setTimeout(() => { closeModal("modal-memory-grid"); showToast("Wrong tile! Try again."); }, 550);
+        setTimeout(async () => {
+          closeModal("modal-memory-grid");
+          await awardReward(0, 1, "Memory Pattern Attempt", null, {}, false);
+        }, 550);
       }
     }
 
+    // ODD ONE OUT (+5 Coins & +5 XP)
     let oddScore = 0, oddTimerIv = null;
     const ODD_PAIRS = [
       ["😀", "😃"], ["🍎", "🍅"], ["⚽", "🏀"], ["🦊", "🐱"], ["🌞", "🌝"], ["💎", "🔷"], ["🍀", "☘️"], ["🚗", "🚕"]
@@ -3539,11 +3846,10 @@
         if (sec <= 0) {
           closeOddOneOut();
           if (oddScore >= 4) {
-            const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-            await awardReward(5 + bonus, 18, `Odd One Out Win (${oddScore} pts)`, null, {
-              arenaWins: (Number(userData.arenaWins) || 0) + 1
-            });
-          } else showToast(`Score: ${oddScore}. Score 4+ to win coins!`);
+            await awardArenaWin(`Odd One Out Win (${oddScore} pts)`);
+          } else {
+            await awardReward(0, 1, `Odd One Out Attempt (${oddScore} pts)`, null, {}, false);
+          }
         }
       }, 1000);
     };
@@ -3576,6 +3882,7 @@
 
     window.closeOddOneOut = () => { clearInterval(oddTimerIv); closeModal("modal-odd-one"); };
 
+    // COLOR REFLEX STROOP (+5 Coins & +5 XP)
     let colorScore = 0, colorTimerIv = null, targetInkName = "";
     const COLOR_POOL = [
       { name: "RED", hex: "#DC2626" },
@@ -3601,11 +3908,10 @@
         if (sec <= 0) {
           closeColorReflex();
           if (colorScore >= 5) {
-            const bonus = userData.level >= 5 ? 2 : (userData.level >= 3 ? 1 : 0);
-            await awardReward(5 + bonus, 18, `Color Reflex Win (${colorScore} pts)`, null, {
-              arenaWins: (Number(userData.arenaWins) || 0) + 1
-            });
-          } else showToast(`Score: ${colorScore}. Score 5+ to win coins!`);
+            await awardArenaWin(`Color Reflex Win (${colorScore} pts)`);
+          } else {
+            await awardReward(0, 1, `Color Reflex Attempt (${colorScore} pts)`, null, {}, false);
+          }
         }
       }, 1000);
     };
@@ -3639,11 +3945,12 @@
 
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
+    // 15s SPEED RUSH (+3 XP)
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
-      const used = userData.rushDate === today ? (userData.rushCountToday || 0) : 0;
+      const used = userData.rushDate === today ? (Number(userData.rushCountToday) || 0) : 0;
       if (used >= 3) return showToast("Aaj ke 3 Speed Rush khatam ho gaye!");
       rushScore = 0;
       let timeLeft = 15;
@@ -3676,12 +3983,13 @@
         if (rushScore >= 3) {
           clearInterval(rushTimerIv); closeModal("modal-rush");
           const today = getISTDateStr();
-          const used = userData.rushDate === today ? (userData.rushCountToday || 0) : 0;
-          await awardReward(15, 15, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
+          const used = userData.rushDate === today ? (Number(userData.rushCountToday) || 0) : 0;
+          await awardReward(10, 3, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
         } else nextRushQuestion();
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
+    // MIX MOOD QUIZ (+3 XP + 1★ Monthly Season Mission)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
     const MODE_REWARDS = { easy: 5, medium: 10, hard: 15, ultra: 25 };
 
@@ -3741,13 +4049,13 @@
       if (currentQIdx < activeQuestions.length) renderQuizStep();
       else {
         closeModal("modal-quiz");
+        applySeasonMissionProgress("quiz");
         const today = getISTDateStr();
         const prevPlays = userData.quizDate === today ? (Number(userData.quizPlaysToday) || 0) : 0;
         let extraFields = { seenQuizIds: userData.seenQuizIds };
         if (prevPlays < 5) { extraFields.quizDate = today; extraFields.quizPlaysToday = prevPlays + 1; }
         else if ((Number(userData.extraQuizCredits) || 0) > 0) extraFields.extraQuizCredits = Number(userData.extraQuizCredits) - 1;
-        if (quizEarnedCoins > 0) await awardReward(quizEarnedCoins, 15, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
-        else { Object.assign(userData, extraFields); renderUI(); await setDoc(doc(db, "users", currentUser.uid), extraFields, { merge: true }); }
+        await awardReward(quizEarnedCoins, 3, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
       }
     };
 
@@ -3805,7 +4113,7 @@
             if (currentUser && g.clientUid === currentUser.uid) {
               actionHtml = `<span class="reward-pill">Your Posted Order (Waiting)</span>`;
             } else if (!canAccept) {
-              actionHtml = `<button class="btn btn-locked" style="width:100%;" onclick="showToast('Level 2 (1,500 XP) unlock karein!')">🔒 Unlock at Level 2 (1,500 XP)</button>`;
+              actionHtml = `<button class="btn btn-locked" style="width:100%;" onclick="showToast('Level 2 (3,000 XP) unlock karein!')">🔒 Unlock at Level 2 (3,000 XP)</button>`;
             } else {
               actionHtml = `<button class="btn btn-primary btn-full" onclick="acceptAndDeliverGig('${g.id}', '${g.title.replace(/'/g, "\\'")}')">Accept & Submit Work (Earn ₹${workerGetsRs} / ${workerGetsCoins.toLocaleString()} 🪙)</button>`;
             }
@@ -3844,8 +4152,8 @@
       if (!currentUser) return openModal("modal-auth");
       const now = Date.now();
       const diffMins = Math.floor((now - (userData.lastHourlyTs || 0)) / 60000);
-      if (diffMins < 60) return showToast(`Agla 50-Coin box ${60 - diffMins} minute baad khulega!`);
-      await awardReward(50, 25, "Hourly Mystery Box (Mega)", null, { lastHourlyTs: now });
+      if (diffMins < 60) return showToast(`Agla box ${60 - diffMins} minute baad khulega!`);
+      await awardReward(25, 10, "Hourly Mystery Box", null, { lastHourlyTs: now });
     };
 
     window.redeemPromoCode = async () => {
@@ -3860,7 +4168,7 @@
         used.push(code);
         document.getElementById("promoCodeInput").value = "";
         await setDoc(doc(db, "config", "appSettings"), { promoUsedCount: increment(1) }, { merge: true });
-        await awardReward(activePromo.coins, 20, `Telegram Promo (${code})`, null, { usedPromos: used });
+        await awardReward(activePromo.coins, 10, `Telegram Promo (${code})`, null, { usedPromos: used });
       } else showToast("Invalid or expired Promo Code");
     };
 
@@ -4235,14 +4543,23 @@
       const box = document.getElementById("leaderboardList");
       try {
         const snap = await getDocs(query(collection(db, "users"), limit(30)));
+        const seenUids = new Set();
         const list = [];
-        snap.forEach(d => list.push(d.data()));
+        snap.forEach(d => {
+          const data = d.data();
+          const key = data.uniqueId || d.id;
+          if (!seenUids.has(key)) {
+            seenUids.add(key);
+            list.push(data);
+          }
+        });
         list.sort((a, b) => (b.xp || 0) - (a.xp || 0));
         box.innerHTML = list.slice(0, 10).map((u, idx) => {
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          const lvlInfo = computeLevel(u.xp || 0);
           return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 2px;border-bottom:1px solid var(--border-subtle);font-size:12px;">
-            <span><strong>${medal}</strong> ${u.avatar || "🚀"} ${u.name || "Creator"} <small style="color:var(--text-muted);">(Lvl ${u.level || 1})</small></span>
-            <strong style="color:var(--emerald);">${u.xp || 0} XP</strong>
+            <span><strong>${medal}</strong> ${u.avatar || "🚀"} ${u.name || "Creator"} <small style="color:var(--text-muted);">(Lvl ${lvlInfo.lvl})</small></span>
+            <strong style="color:var(--emerald);">${(u.xp || 0).toLocaleString()} XP</strong>
           </div>`;
         }).join("");
       } catch (e) {}
@@ -4290,7 +4607,9 @@
           watchDate: "", watchCountToday: 0, scratchDate: "", scratchCountToday: 0,
           spinDate: "", spinCountToday: 0, rushDate: "", rushCountToday: 0,
           quizDate: "", quizPlaysToday: 0, extraQuizCredits: 0, seenQuizIds: [],
-          arenaRating: 1000, arenaWins: 0,
+          arenaRating: 1000, arenaWins: 0, arenaPaidWinsDate: "", arenaPaidWinsToday: 0,
+          seasonMonth: getISTMonthStr(), seasonStars: 0, seasonClaimed: false, seasonBadges: [],
+          seasonMissionDate: "", seasonQuizDone: false, seasonMathWins: 0, seasonMathDone: false, seasonMemWins: 0, seasonMemDone: false,
           lastHourlyTs: 0, usedPromos: [], completedActions: {}, friends: [],
           refCode: genRefCode, referredBy: appliedRef, refRewarded: false, refCount: 0, refCoins: 0, banned: false
         };
@@ -4350,7 +4669,7 @@
 
     window.shareRefLink = () => {
       const link = document.getElementById("myRefLinkInput").value;
-      const text = `Join SkillDrop — Play Brain Games & Do Freelance Work (Thumbnail, Video Editing)! 1,000 Coins = ₹10: ${link}`;
+      const text = `Join SkillDrop — Play 1v1 Speed Math & Brain Games! 1,000 Coins = ₹10 Instant UPI: ${link}`;
       if (navigator.share) navigator.share({ title: "SkillDrop", text, url: link });
       else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     };
@@ -4577,5 +4896,8 @@
     loadLiveApprovedTicker();
     renderUI();
   </script>
+
+  <!-- Adsterra Social Bar Script -->
+  <script data-cfasync="false" src="https://bauval.org/14/dd1aca7dc070e3db183ad6db7aa082f7"></script>
 </body>
 </html>
