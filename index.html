@@ -291,6 +291,7 @@
       padding: 6px;
       margin: 9px 0;
       text-align: center;
+      overflow: hidden;
     }
 
     .ad-tag {
@@ -304,11 +305,21 @@
     }
 
     .ad-slot-box {
-      min-height: 54px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+
+    .game-ad-strip {
+      margin-top: 10px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 6px;
+      text-align: center;
+      cursor: pointer;
     }
 
     .hero-card {
@@ -1333,16 +1344,20 @@
       </div>
     </section>
 
-    <!-- SANDBOXED ADSTERRA BANNER SLOT 1 -->
+    <!-- DIRECT ADSTERRA BANNER 320x50 (NO SANDBOX BLOCK) -->
     <div class="ad-wrapper" id="adSlotTopBanner">
       <span class="ad-tag">Sponsored Partner</span>
       <div class="ad-slot-box">
-        <iframe
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-          style="width:320px;height:50px;border:0;overflow:hidden;"
-          scrolling="no"
-          srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"7e13d37fdd39ee6defaf2a91a2dba0ce","format":"iframe","height":50,"width":320,"params":{}};<\/script><script src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"><\/script></body></html>'>
-        </iframe>
+        <script>
+          atOptions = {
+            'key' : '7e13d37fdd39ee6defaf2a91a2dba0ce',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"></script>
       </div>
     </div>
 
@@ -1563,16 +1578,12 @@
         </div>
       </div>
 
-      <!-- SANDBOXED ADSTERRA NATIVE BANNER SLOT -->
+      <!-- DIRECT ADSTERRA NATIVE BANNER (NO SANDBOX BLOCK) -->
       <div class="ad-wrapper" id="adSlotHomeNative">
         <span class="ad-tag">Featured Partner Offer</span>
-        <div class="ad-slot-box" style="min-height:90px;">
-          <iframe
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-            style="width:100%;height:95px;border:0;overflow:hidden;"
-            scrolling="no"
-            srcdoc='<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script async data-cfasync="false" src="https://bauval.org/21/5c5b671840c7dcecd700700a9d9a9adb"><\/script><div id="container-5c5b671840c7dcecd700700a9d9a9adb"></div></body></html>'>
-          </iframe>
+        <div class="ad-slot-box" style="min-height:90px;display:block;">
+          <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5c5b671840c7dcecd700700a9d9a9adb"></script>
+          <div id="container-5c5b671840c7dcecd700700a9d9a9adb"></div>
         </div>
       </div>
 
@@ -1734,6 +1745,12 @@
             </div>
             <button class="btn btn-purple" onclick="openColorReflexModal()">Play</button>
           </div>
+        </div>
+
+        <!-- ARENA SPONSORED PARTNER CARD -->
+        <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:2px;">Sponsored Arena Partner</span>
+          <div style="font-size:12px;font-weight:800;color:var(--emerald);">🔥 Claim Bonus Partner Rewards & Offers ↗</div>
         </div>
       </div>
 
@@ -1948,6 +1965,12 @@
 
       <div class="card" style="text-align:center;font-size:12px;">
         Apni <strong>Coin Earning & Transaction History</strong> dekhne ke liye <strong>Profile → Coin | Transaction</strong> tab kholein!
+      </div>
+
+      <!-- WALLET SPONSORED PARTNER CARD -->
+      <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+        <span class="ad-tag" style="margin-bottom:2px;">Sponsored Wallet Offer</span>
+        <div style="font-size:12px;font-weight:800;color:var(--emerald);">🎁 Earn Extra Bonus Coins on Partner Page ↗</div>
       </div>
     </main>
 
@@ -2244,10 +2267,14 @@
     </div>
   </div>
 
-  <!-- MODAL: LONG SCRATCH CARD -->
+  <!-- MODAL: LONG SCRATCH CARD + SPONSORED PARTNER STRIP -->
   <div id="modal-scratch" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
+        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11.5px;font-weight:800;color:var(--emerald);">🔥 Tap for Instant Bonus Offer ↗</div>
+        </div>
         <h3 style="font-size:18px;margin-bottom:4px;">🎫 Mega Scratch & Win</h3>
         <p style="font-size: 12px; color: var(--text-muted);" id="scratchStatusText">
           Kam-az-kam <strong>5 second</strong> tak card ko achhi tarah ghas kar reward unlock karein!
@@ -2267,10 +2294,14 @@
     </div>
   </div>
 
-  <!-- MODAL: REAL SVG CASINO SPIN WHEEL -->
+  <!-- MODAL: REAL SVG CASINO SPIN WHEEL + SPONSORED STRIP -->
   <div id="modal-spin" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
+        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11.5px;font-weight:800;color:var(--emerald);">🎁 Double Your Luck on Partner Page ↗</div>
+        </div>
         <h3 style="font-size:18px;margin-bottom:4px;">🎡 Daily Lucky Spin Wheel</h3>
         <p id="modalSpinSub" style="font-size: 12px; color: var(--text-muted);">5 Free Spins Daily (+3 XP / Spin)</p>
       </div>
@@ -2304,7 +2335,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LARGE 15-SECOND SPEED MATH RUSH -->
+  <!-- MODAL: LARGE 15-SECOND SPEED MATH RUSH + SPONSORED STRIP -->
   <div id="modal-rush" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2323,11 +2354,15 @@
       <div>
         <div id="rushOptsRow" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;"></div>
         <button class="btn btn-outline btn-full" onclick="closeModal('modal-rush')">Exit Rush</button>
+        <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11px;font-weight:700;color:var(--emerald);">⚡ Explore Partner Rewards ↗</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: LARGE MIX MOOD QUIZ -->
+  <!-- MODAL: LARGE MIX MOOD QUIZ + SPONSORED STRIP -->
   <div id="modal-quiz" class="modal-backdrop">
     <div class="modal-box game-modal-large">
       <div id="quizModeStep" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
@@ -2366,6 +2401,11 @@
               </div>
               <button class="btn btn-gold" style="padding: 8px 13px; font-size: 12px;" onclick="buyQuiz15Pack()">150 🪙</button>
             </div>
+          </div>
+
+          <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+            <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+            <div style="font-size:11.5px;font-weight:800;color:var(--emerald);">🎯 Unlock Partner Quiz Rewards ↗</div>
           </div>
         </div>
 
@@ -2428,7 +2468,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL -->
+  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL + SPONSORED STRIP -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2469,14 +2509,22 @@
           <button class="m-key" onclick="mBackspace()">⌫</button>
         </div>
         <button class="btn btn-outline btn-full" onclick="closeMatiksMath()">Exit Match</button>
+        <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Arena Partner</span>
+          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🔥 View Partner Offers ↗</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: LARGE MEMORY PATTERN GRID -->
+  <!-- MODAL 2: LARGE MEMORY PATTERN GRID + SPONSORED STRIP -->
   <div id="modal-memory-grid" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
+        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🧠 Claim Brain Arena Partner Bonus ↗</div>
+        </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
           <span class="reward-pill" style="margin: 0;">Level <span id="memLvlDisplay">1</span></span>
           <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Rounds: <span id="memPtsDisplay">0</span></span>
@@ -2493,10 +2541,14 @@
     </div>
   </div>
 
-  <!-- MODAL 3: LARGE ODD ONE OUT -->
+  <!-- MODAL 3: LARGE ODD ONE OUT + SPONSORED STRIP -->
   <div id="modal-odd-one" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
+        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🔍 Tap for Partner Bonus Deals ↗</div>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="oddScoreVal">0</span></span>
           <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="oddTimerVal">⏱ 15s</span>
@@ -2510,10 +2562,14 @@
     </div>
   </div>
 
-  <!-- MODAL 4: LARGE COLOR REFLEX STROOP -->
+  <!-- MODAL 4: LARGE COLOR REFLEX STROOP + SPONSORED STRIP -->
   <div id="modal-color-reflex" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
+        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
+          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
+          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🎨 Claim Partner Rewards ↗</div>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="colorScoreVal">0</span></span>
           <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="colorTimerVal">⏱ 15s</span>
@@ -2965,7 +3021,8 @@
     };
 
     const OWNER_EMAILS = ["itzharry556@gmail.com"];
-    let SMARTLINK_URL = "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3";
+    let SMARTLINK_URL = "https://araplhn.org/4/5f76e3e768c3eed72e7e12846f21c18d";
+    window.SMARTLINK_URL = SMARTLINK_URL;
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -2981,14 +3038,13 @@
     let soundEnabled = localStorage.getItem("sd_sound") !== "off";
     let currentISTDateCache = "";
 
-    // MASTER CONTROL HUB LIVE CONFIG OBJECT
     let hubConfig = {
       maintenance: false,
       maintMsg: "Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!",
       adminTapsRequired: 30,
       invitesForTasks: 5,
       freeTrialPlays: 3,
-      smartlinkUrl: "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3",
+      smartlinkUrl: "https://araplhn.org/4/5f76e3e768c3eed72e7e12846f21c18d",
       adCoins: 5,
       adDailyLimit: 25,
       adCutSec: 12,
@@ -3159,7 +3215,6 @@
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
 
-    // ANTI-SPAM REAL ACTIVITY & VERIFIED PAYOUTS TICKER
     let tickerItemsPool = [
       "✅ Lovepreet Singh redeemed ₹10 UPI",
       "🔥 1,000 Coins = ₹10 Instant UPI",
@@ -3219,7 +3274,6 @@
       showToast(isOn ? "Coin sound ON" : "Coin sound OFF");
     };
 
-    // CHECK 5-FRIENDS INVITE TASK UNLOCK GATE
     function canAccessTasksNow() {
       const userEmail = (currentUser?.email || "").toLowerCase();
       if (OWNER_EMAILS.map(e => e.toLowerCase()).includes(userEmail)) return true;
@@ -3239,7 +3293,6 @@
       return false;
     }
 
-    // REAL-TIME LISTENER ON MASTER SETTINGS
     onSnapshot(doc(db, "config", "appSettings"), (snap) => {
       if (snap.exists()) {
         const cfg = snap.data();
@@ -3252,7 +3305,8 @@
     });
 
     function applyLiveMasterHubConfig() {
-      SMARTLINK_URL = hubConfig.smartlinkUrl || SMARTLINK_URL;
+      SMARTLINK_URL = hubConfig.smartlinkUrl || "https://araplhn.org/4/5f76e3e768c3eed72e7e12846f21c18d";
+      window.SMARTLINK_URL = SMARTLINK_URL;
 
       const userEmail = (currentUser?.email || "").toLowerCase();
       const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
@@ -3599,7 +3653,6 @@
         ? `Welcome, ${userData.name}`
         : "Guest Mode • Login to Save Coins";
 
-      // 5-Friends Invite Task Lock Banner Display
       const reqInv = Number(hubConfig.invitesForTasks) || 0;
       const curInv = Number(userData.refCount) || 0;
       const lockBanner = document.getElementById("inviteTaskLockBanner");
@@ -3769,7 +3822,6 @@
       b.disabled = true;
     }
 
-    // LOG PASSBOOK WITH FULL DATE & TIME
     async function logPassbook(title, deltaLabel) {
       if (!currentUser) return;
       const nowTs = Date.now();
@@ -3866,7 +3918,6 @@
       renderUI();
       if (coinsToAdd > 0) playCoinSound();
 
-      // Update Anti-Spam Real Activity Ticker
       if (coinsToAdd > 0) {
         pushRealTickerEvent(`⚡ ${userData.name} earned +${coinsToAdd} 🪙 (${reasonLabel})`);
       }
@@ -3945,7 +3996,7 @@
       await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // WATCH AD WITH 5-FRIENDS TASK LOCK CHECK
+    // WATCH AD WITH NEW SMART LINK
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5051,7 +5102,6 @@
       } catch (e) {}
     }
 
-    // LOAD USER PASSBOOK WITH FULL DATE & TIME
     async function loadPassbook() {
       if (!currentUser) return;
       const box = document.getElementById("passbookList");
@@ -5499,7 +5549,6 @@
       loadLiveApprovedTicker();
     };
 
-    // FULL USER PROFILE + COMPLETE DATE-TIME COIN HISTORY VIEWER
     window.adminSearchUserById = async () => {
       const rawQuery = document.getElementById("admSearchUidInput").value.trim();
       const resBox = document.getElementById("admSearchResultBox");
@@ -5644,7 +5693,7 @@
     renderUI();
   </script>
 
-  <!-- Adsterra Social Bar Script -->
+  <!-- Direct Adsterra Social Bar Script -->
   <script data-cfasync="false" src="https://bauval.org/14/dd1aca7dc070e3db183ad6db7aa082f7"></script>
 </body>
 </html>
