@@ -55,6 +55,48 @@
       --danger: #DC2626;
       --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.045);
       --shadow-md: 0 10px 26px rgba(19, 94, 61, 0.14);
+      --card-radius: 16px;
+    }
+
+    /* LIVE ADMIN THEME OVERRIDES */
+    body.theme-blue {
+      --bg-main: #EFF6FF;
+      --bg-soft: #DBEAFE;
+      --border-subtle: #BFDBFE;
+      --border-strong: #93C5FD;
+      --emerald: #1D4ED8;
+      --emerald-mid: #2563EB;
+      --emerald-light: #EFF6FF;
+      --shadow-md: 0 10px 26px rgba(29, 78, 216, 0.16);
+    }
+
+    body.theme-gold {
+      --bg-main: #FFFBEB;
+      --bg-soft: #FEF3C7;
+      --border-subtle: #FDE68A;
+      --border-strong: #FCD34D;
+      --emerald: #B45309;
+      --emerald-mid: #D97706;
+      --emerald-light: #FEF3C7;
+      --shadow-md: 0 10px 26px rgba(180, 83, 9, 0.16);
+    }
+
+    body.theme-dark {
+      --bg-main: #0B1120;
+      --bg-card: #131C31;
+      --bg-soft: #1E293B;
+      --border-subtle: #283548;
+      --border-strong: #334155;
+      --emerald: #10B981;
+      --emerald-mid: #059669;
+      --emerald-light: #064E3B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    body.sharp-ui { --card-radius: 7px; }
+    body.sharp-ui .card, body.sharp-ui .game-tile, body.sharp-ui .redeem-card, body.sharp-ui .settings-list-card {
+      border-radius: 7px !important;
     }
 
     * {
@@ -71,6 +113,7 @@
       min-height: 100vh;
       padding-bottom: 92px;
       overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .app-container {
@@ -80,7 +123,7 @@
     }
 
     .ticker-bar {
-      background: linear-gradient(90deg, #E6F4ED, #ECFDF5);
+      background: linear-gradient(90deg, var(--emerald-light), #ECFDF5);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 6px 10px;
@@ -94,6 +137,8 @@
       align-items: center;
       gap: 7px;
     }
+
+    body.theme-dark .ticker-bar { background: #131C31; }
 
     .ticker-text {
       display: inline-block;
@@ -216,6 +261,9 @@
       margin-bottom: 10px;
     }
 
+    body.theme-dark .notice-card { background: #1E1B18; border-color: #78350F; }
+    body.theme-dark .notice-body { color: #FDE68A; }
+
     .notice-head {
       display: flex;
       align-items: center;
@@ -265,7 +313,7 @@
     }
 
     .hero-card {
-      background: linear-gradient(135deg, #135E3D 0%, #0B3B26 100%);
+      background: linear-gradient(135deg, var(--emerald) 0%, #0B3B26 100%);
       color: #FFFFFF;
       border-radius: 22px;
       padding: 17px;
@@ -498,7 +546,7 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: var(--card-radius);
       padding: 13px;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
@@ -676,7 +724,7 @@
       justify-content: center;
       font-size: 30px;
       font-weight: 800;
-      color: var(--text-main);
+      color: #0F172A;
     }
 
     .matiks-ans-box.correct { border-color: #16A34A; background: #DCFCE7; }
@@ -1077,7 +1125,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #FFFFFF;
+      background: var(--bg-card);
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-around;
@@ -1128,7 +1176,8 @@
     .modal-box {
       width: 100%;
       max-width: 440px;
-      background: #FFFFFF;
+      background: var(--bg-card);
+      color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
       padding: 18px;
@@ -1171,42 +1220,82 @@
       text-align: center;
       padding: 24px;
     }
+
+    .hub-tab-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .hub-tab-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .hub-tab-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
   </style>
 </head>
 <body>
 
   <div id="toast" class="toast"></div>
 
-  <!-- Maintenance Mode Screen -->
+  <!-- REAL-TIME MAINTENANCE MODE SCREEN -->
   <div id="maintenanceScreen">
     <div id="maintSecretUnlock" style="font-size: 46px; margin-bottom: 12px; cursor: pointer;" title="Owner Unlock">🛠️</div>
     <h2 style="margin-bottom: 8px;">SkillDrop System Upgrade</h2>
-    <p style="font-size: 13px; color: var(--text-muted); max-width: 320px; margin-bottom: 18px;">
+    <p id="maintCustomMessage" style="font-size: 13px; color: var(--text-muted); max-width: 320px; margin-bottom: 18px;">
       Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!
     </p>
+    <a href="https://t.me/skill_drop07" target="_blank" rel="noopener" class="btn btn-gold" style="margin-bottom:10px;text-decoration:none;">✈️ Join Official Telegram @skill_drop07</a>
     <button class="btn btn-primary" onclick="openModal('modal-auth')">🔐 Owner Login</button>
+  </div>
+
+  <!-- WELCOME / OFFER POPUP MODAL (ADMIN CONTROLLED) -->
+  <div id="modal-welcome-popup" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <span class="reward-pill" id="wpBadgeText" style="margin-bottom:8px;">🔥 SKILLDROP UPDATE</span>
+      <h3 id="wpTitleText" style="font-size:18px;margin-bottom:6px;">Welcome to SkillDrop!</h3>
+      <p id="wpBodyText" style="font-size:12.5px;color:var(--text-muted);line-height:1.5;margin-bottom:14px;">
+        Join our official community & complete daily challenges for instant UPI & Gift Cards!
+      </p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('modal-welcome-popup')">Close</button>
+        <a id="wpActionLink" href="https://t.me/skill_drop07" target="_blank" rel="noopener" class="btn btn-primary" style="flex:2;text-decoration:none;" onclick="closeModal('modal-welcome-popup')">Open Offer ↗</a>
+      </div>
+    </div>
   </div>
 
   <div class="app-container">
     <!-- Live Approved Payouts Ticker -->
-    <div class="ticker-bar">
+    <div class="ticker-bar" id="topTickerWrap">
       <span>💸</span>
       <div class="ticker-text" id="liveTickerText">
         SkillDrop Verified Payouts: 1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI!
       </div>
     </div>
 
-    <!-- Clean Top Header -->
+    <!-- Clean Top Header (30-Click Secret Unlock) -->
     <header class="top-bar">
       <div class="brand-box" id="secretLogoTrigger" title="SkillDrop">
-        <div class="brand-logo">
+        <div class="brand-logo" id="headerBrandLogoBox">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             <polygon points="10 10 15 13 10 16 10 10" fill="#FFFFFF"/>
           </svg>
         </div>
         <div>
-          <div class="brand-title">Skill<span>Drop</span></div>
+          <div class="brand-title" id="headerBrandTitle">Skill<span>Drop</span></div>
           <div class="live-pill">
             <span class="live-dot"></span>
             <span id="onlineCountText">1 Online</span>
@@ -1238,7 +1327,7 @@
     </section>
 
     <!-- SANDBOXED ADSTERRA BANNER SLOT 1 -->
-    <div class="ad-wrapper">
+    <div class="ad-wrapper" id="adSlotTopBanner">
       <span class="ad-tag">Sponsored Partner</span>
       <div class="ad-slot-box">
         <iframe
@@ -1285,12 +1374,15 @@
         </div>
       </section>
 
-      <!-- MONTHLY SEASON TROPHY & 3 DAILY MISSIONS (Original SkillDrop Progression) -->
+      <!-- DYNAMIC CUSTOM LINKS & OFFERS HUB (ADDED LIVE FROM MASTER CONTROL HUB) -->
+      <div id="customHubCardsContainer"></div>
+
+      <!-- MONTHLY SEASON TROPHY & 3 DAILY MISSIONS -->
       <section class="season-card">
         <div class="season-top">
           <div>
             <span class="season-tag" id="seasonMonthTag">🏆 MONTHLY SEASON TROPHY</span>
-            <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">Collect 45 Quest Stars for Champion Badge</h4>
+            <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">Collect <span id="seasonTargetStarText">45</span> Quest Stars for Champion Badge</h4>
           </div>
           <button id="btnClaimSeasonTrophy" class="btn btn-gold" style="padding: 7px 11px; font-size: 11px;" onclick="claimSeasonTrophy()">0 / 45 ★</button>
         </div>
@@ -1360,7 +1452,7 @@
         <span class="sec-sub" id="homeSkillLvlBadge">Difficulty: Level 1</span>
       </div>
 
-      <!-- Watch Ad Spotlight (25/25 Daily + 30s Timer + 12s Close Option + 5 Coins & 5 XP) -->
+      <!-- Watch Ad Spotlight -->
       <div class="card">
         <div class="task-row">
           <div class="task-left">
@@ -1380,27 +1472,27 @@
       <!-- Skill Games Grid -->
       <div class="games-grid">
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
+          <div class="g-ico" id="tileIcoMath" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <span class="lvl-chip" id="tileMathDiff">5 Math Modes</span>
           <h5>1v1 Math Dual</h5>
-          <p>+5 Coins & +5 XP / Win</p>
+          <p id="homeTileMathRew">+5 Coins & +5 XP / Win</p>
           <button class="btn btn-blue btn-full" onclick="openMatiksMathModal()">Play Dual</button>
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
+          <div class="g-ico" id="tileIcoMem" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
           <span class="lvl-chip" id="tileMemDiff">Brain Grid</span>
           <h5>Memory Pattern</h5>
-          <p>+5 Coins & +5 XP / Win</p>
+          <p id="homeTileMemRew">+5 Coins & +5 XP / Win</p>
           <button class="btn btn-blue btn-full" onclick="openMemoryGridModal()">Play Grid</button>
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #FEF3C7, #FFFBEB); color: #D97706;">
+          <div class="g-ico" id="tileIcoScratch" style="background: linear-gradient(135deg, #FEF3C7, #FFFBEB); color: #D97706;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l4-4 3 3 3-3"/></svg>
           </div>
           <h5>Scratch Card</h5>
@@ -1409,7 +1501,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #DCFCE7, #F0FDF4); color: #15803D;">
+          <div class="g-ico" id="tileIcoSpin" style="background: linear-gradient(135deg, #DCFCE7, #F0FDF4); color: #15803D;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
           </div>
           <h5>Lucky Spin</h5>
@@ -1418,7 +1510,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #FCE7F3, #FDF2F8); color: #DB2777;">
+          <div class="g-ico" id="tileIcoRush" style="background: linear-gradient(135deg, #FCE7F3, #FDF2F8); color: #DB2777;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
           </div>
           <h5>15s Speed Rush</h5>
@@ -1427,7 +1519,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" style="background: linear-gradient(135deg, #F3E8FF, #FAF5FF); color: #7C3AED;">
+          <div class="g-ico" id="tileIcoQuiz" style="background: linear-gradient(135deg, #F3E8FF, #FAF5FF); color: #7C3AED;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
           </div>
           <h5>Mix Mood Quiz</h5>
@@ -1454,7 +1546,7 @@
       </div>
 
       <!-- SANDBOXED ADSTERRA NATIVE BANNER SLOT -->
-      <div class="ad-wrapper">
+      <div class="ad-wrapper" id="adSlotHomeNative">
         <span class="ad-tag">Featured Partner Offer</span>
         <div class="ad-slot-box" style="min-height:90px;">
           <iframe
@@ -1534,7 +1626,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div>
             <h3 style="font-size: 16px; font-weight: 800;">⚔️ Unlimited Arena & Freelance</h3>
-            <p style="font-size: 11px; color: #DBEAFE;">+5 Coins & +5 XP per Win • Unlimited XP Grind</p>
+            <p style="font-size: 11px; color: #DBEAFE;" id="arenaSubHeaderText">+5 Coins & +5 XP per Win • Unlimited XP Grind</p>
           </div>
           <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;" id="arenaStreakPill">🔥 Lvl 1</span>
         </div>
@@ -1713,6 +1805,10 @@
         <span class="sec-sub" id="walletCoinBadge">0 🪙 (₹0.00)</span>
       </div>
 
+      <div class="card" style="padding:9px 12px;font-size:11px;color:var(--emerald);font-weight:700;background:var(--emerald-light);border-color:var(--border-strong);">
+        🛡️ Security Rule: 1 payout every <span id="walletCooldownInfoText">7</span> days per user.
+      </div>
+
       <div class="redeem-grid">
         <div class="redeem-card">
           <div class="brand-svg-wrap">
@@ -1720,7 +1816,7 @@
           </div>
           <h5>Google Play ₹10</h5>
           <p>1,000 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹10 Redeem Code', 1000)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-play" onclick="openRedeemModal('Google Play ₹10 Redeem Code', 1000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1729,7 +1825,7 @@
           </div>
           <h5>Google Play ₹25</h5>
           <p>2,500 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹25 Redeem Code', 2500)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-play" onclick="openRedeemModal('Google Play ₹25 Redeem Code', 2500)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1738,7 +1834,7 @@
           </div>
           <h5>Google Play ₹50</h5>
           <p>5,000 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Google Play ₹50 Redeem Code', 5000)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-play" onclick="openRedeemModal('Google Play ₹50 Redeem Code', 5000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1747,7 +1843,7 @@
           </div>
           <h5>Amazon Pay ₹10</h5>
           <p>1,000 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹10 Gift Card', 1000)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-cards" onclick="openRedeemModal('Amazon Pay ₹10 Gift Card', 1000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1756,7 +1852,7 @@
           </div>
           <h5>Amazon Pay ₹25</h5>
           <p>2,500 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹25 Gift Card', 2500)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-cards" onclick="openRedeemModal('Amazon Pay ₹25 Gift Card', 2500)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1765,7 +1861,7 @@
           </div>
           <h5>Amazon Pay ₹50</h5>
           <p>5,000 Coins</p>
-          <button class="btn btn-primary btn-full" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
+          <button class="btn btn-primary btn-full redeem-btn-cards" onclick="openRedeemModal('Amazon Pay ₹50 Gift Card', 5000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1774,7 +1870,7 @@
           </div>
           <h5>Flipkart ₹10</h5>
           <p>1,000 Coins</p>
-          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹10 Gift Voucher', 1000)">Redeem</button>
+          <button class="btn btn-blue btn-full redeem-btn-cards" onclick="openRedeemModal('Flipkart ₹10 Gift Voucher', 1000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1783,7 +1879,7 @@
           </div>
           <h5>Flipkart ₹25</h5>
           <p>2,500 Coins</p>
-          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
+          <button class="btn btn-blue btn-full redeem-btn-cards" onclick="openRedeemModal('Flipkart ₹25 Gift Voucher', 2500)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1792,7 +1888,7 @@
           </div>
           <h5>Flipkart ₹50</h5>
           <p>5,000 Coins</p>
-          <button class="btn btn-blue btn-full" onclick="openRedeemModal('Flipkart ₹50 Gift Voucher', 5000)">Redeem</button>
+          <button class="btn btn-blue btn-full redeem-btn-cards" onclick="openRedeemModal('Flipkart ₹50 Gift Voucher', 5000)">Redeem</button>
         </div>
 
         <div class="redeem-card">
@@ -1801,7 +1897,7 @@
           </div>
           <h5>Instant UPI ₹10</h5>
           <p>1,000 Coins</p>
-          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹10 Cash', 1000)">Withdraw</button>
+          <button class="btn btn-gold btn-full redeem-btn-upi" onclick="openRedeemModal('Instant UPI ₹10 Cash', 1000)">Withdraw</button>
         </div>
 
         <div class="redeem-card">
@@ -1810,7 +1906,7 @@
           </div>
           <h5>Instant UPI ₹25</h5>
           <p>2,500 Coins</p>
-          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹25 Cash', 2500)">Withdraw</button>
+          <button class="btn btn-gold btn-full redeem-btn-upi" onclick="openRedeemModal('Instant UPI ₹25 Cash', 2500)">Withdraw</button>
         </div>
 
         <div class="redeem-card">
@@ -1819,7 +1915,7 @@
           </div>
           <h5>Instant UPI ₹50</h5>
           <p>5,000 Coins</p>
-          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Instant UPI ₹50 Cash', 5000)">Withdraw</button>
+          <button class="btn btn-gold btn-full redeem-btn-upi" onclick="openRedeemModal('Instant UPI ₹50 Cash', 5000)">Withdraw</button>
         </div>
 
         <div class="redeem-card" style="grid-column: span 2; border-color: var(--gold); background: #FFFDF7;">
@@ -1828,7 +1924,7 @@
           </div>
           <h5>Mega UPI ₹150 Cash</h5>
           <p>15,000 Coins</p>
-          <button class="btn btn-gold btn-full" onclick="openRedeemModal('Mega UPI ₹150 Cash', 15000)">Withdraw ₹150 UPI</button>
+          <button class="btn btn-gold btn-full redeem-btn-upi" onclick="openRedeemModal('Mega UPI ₹150 Cash', 15000)">Withdraw ₹150 UPI</button>
         </div>
       </div>
 
@@ -2007,30 +2103,30 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (Live Icon & Visibility Controlled by Master Control Hub) -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="view-home" onclick="switchTab('view-home', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <button class="nav-btn active" id="navBtnHome" data-target="view-home" onclick="switchTab('view-home', this)">
+      <span id="navIconHome" style="font-size:16px;line-height:1;">🏠</span>
       <span id="nav-home">Home</span>
     </button>
-    <button class="nav-btn" data-target="view-arena" onclick="switchTab('view-arena', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span>Arena</span>
+    <button class="nav-btn" id="navBtnArena" data-target="view-arena" onclick="switchTab('view-arena', this)">
+      <span id="navIconArena" style="font-size:16px;line-height:1;">⚔️</span>
+      <span id="nav-arena">Arena</span>
     </button>
-    <button class="nav-btn" data-target="view-community" onclick="switchTab('view-community', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <button class="nav-btn" id="navBtnComm" data-target="view-community" onclick="switchTab('view-community', this)">
+      <span id="navIconComm" style="font-size:16px;line-height:1;">💬</span>
       <span id="nav-comm">Feed</span>
     </button>
-    <button class="nav-btn" data-target="view-wallet" onclick="switchTab('view-wallet', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    <button class="nav-btn" id="navBtnWallet" data-target="view-wallet" onclick="switchTab('view-wallet', this)">
+      <span id="navIconWallet" style="font-size:16px;line-height:1;">💳</span>
       <span id="nav-wallet">Wallet</span>
     </button>
-    <button class="nav-btn" data-target="view-refer" onclick="switchTab('view-refer', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <button class="nav-btn" id="navBtnRefer" data-target="view-refer" onclick="switchTab('view-refer', this)">
+      <span id="navIconRefer" style="font-size:16px;line-height:1;">🤝</span>
       <span id="nav-refer">Refer</span>
     </button>
-    <button class="nav-btn" data-target="view-profile" onclick="switchTab('view-profile', this)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <button class="nav-btn" id="navBtnProfile" data-target="view-profile" onclick="switchTab('view-profile', this)">
+      <span id="navIconProfile" style="font-size:16px;line-height:1;">👤</span>
       <span id="nav-profile">Profile</span>
     </button>
   </nav>
@@ -2115,7 +2211,7 @@
   <div id="modal-watch-ad" class="modal-backdrop">
     <div class="modal-box" style="text-align: center;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="reward-pill" style="margin:0;">🎬 Partner Ad (30s • 12s Cut)</span>
+        <span class="reward-pill" id="watchModalHeaderPill" style="margin:0;">🎬 Partner Ad (30s • 12s Cut)</span>
         <button id="btnCloseWatchAdX" class="btn btn-locked" style="width:36px;height:36px;padding:0;border-radius:50%;font-size:18px;" onclick="closeAndClaimWatchAd()">×</button>
       </div>
       <div style="background: var(--bg-soft); border: 1px dashed var(--border-strong); border-radius: 16px; padding: 20px; margin-bottom: 12px;">
@@ -2315,7 +2411,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL (5 ZORO-STYLE MATH MODES) -->
+  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2586,98 +2682,229 @@
     </div>
   </div>
 
-  <!-- MODAL: FOUNDER ADMIN PANEL -->
+  <!-- ========================================================================= -->
+  <!-- FOUNDER MASTER CONTROL HUB (ADMIN PANEL - UNLOCKS AT 30 SECRET CLICKS)    -->
+  <!-- ========================================================================= -->
   <div id="modal-admin" class="modal-backdrop">
     <div class="modal-box">
-      <h3 style="color: var(--emerald); margin-bottom: 10px;">🛡️ Founder Admin & Profit Vault</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color: var(--emerald);">⚙️ Master Control Hub</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('modal-admin')">✕</button>
+      </div>
+
       <div id="adminPinGate">
         <div class="field">
-          <label>Enter 6-Digit Secret PIN</label>
+          <label>Enter 6-Digit Founder Secret PIN</label>
           <input type="password" id="adminPinInput" placeholder="••••••" maxlength="6" />
         </div>
         <div style="display: flex; gap: 8px;">
           <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-admin')">Close</button>
-          <button class="btn btn-gold" style="flex: 2;" onclick="verifyAdminPin()">Unlock Admin</button>
+          <button class="btn btn-gold" style="flex: 2;" onclick="verifyAdminPin()">Unlock Master Hub</button>
         </div>
       </div>
 
       <div id="adminDashboardContent" style="display: none;">
-        <div class="card" style="background: linear-gradient(135deg, #135E3D, #0D442B); color: #fff;">
-          <div style="font-size: 11px; color: #A7F3D0; font-weight: 700;">💰 FOUNDER COMMISSION VAULT (FREELANCE + AFFILIATE)</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-            <div>
-              <div style="font-size: 22px; font-weight: 800;" id="admVaultCoins">0 🪙</div>
-              <div style="font-size: 12px; color: #FDE68A;" id="admVaultInr">Available Profit: ₹0.00</div>
+        <!-- Master Hub Navigation Tabs -->
+        <div class="hub-tab-strip">
+          <button class="hub-tab-btn active" onclick="switchMasterTab('payouts', this)">💸 Payouts & Vault</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('links', this)">🔗 Links & Offers</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('economy', this)">🪙 Coins & Ads</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('ui', this)">🎨 UI & Icons</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">🛡️ Users & Lock</button>
+        </div>
+
+        <!-- TAB 1: PAYOUTS, VAULT & FREELANCE -->
+        <div id="mhub-tab-payouts">
+          <div class="card" style="background: linear-gradient(135deg, #135E3D, #0D442B); color: #fff;">
+            <div style="font-size: 11px; color: #A7F3D0; font-weight: 700;">💰 FOUNDER COMMISSION VAULT</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <div>
+                <div style="font-size: 22px; font-weight: 800;" id="admVaultCoins">0 🪙</div>
+                <div style="font-size: 12px; color: #FDE68A;" id="admVaultInr">Available Profit: ₹0.00</div>
+              </div>
+              <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="adminSettleCommissionVault()">Withdraw / Settle</button>
             </div>
-            <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="adminSettleCommissionVault()">Withdraw / Settle</button>
+          </div>
+
+          <div class="ref-stats" style="margin-bottom: 10px;">
+            <div class="stat-mini">
+              <strong id="admTotalUsers">—</strong>
+              <span>Total Users</span>
+            </div>
+            <div class="stat-mini">
+              <strong id="admPendingRedeems">—</strong>
+              <span>Pending Redeems</span>
+            </div>
+          </div>
+
+          <div class="card" style="font-size: 12px;">
+            <div class="sub-tabs">
+              <button class="sub-tab-btn active" onclick="switchAdminPayoutTab('pending', this)">⏳ Pending Payouts</button>
+              <button class="sub-tab-btn" onclick="switchAdminPayoutTab('approved', this)">✅ Approved</button>
+            </div>
+            <div id="admPendingBox" style="max-height: 180px; overflow-y: auto;">Loading...</div>
+            <div id="admApprovedBox" style="display: none; max-height: 180px; overflow-y: auto;">Loading...</div>
+          </div>
+
+          <div class="card" style="font-size: 12px;">
+            <strong>💼 Submitted Freelance Orders:</strong>
+            <div id="admGigsBox" style="margin-top: 6px; max-height: 140px; overflow-y: auto;">Loading...</div>
           </div>
         </div>
 
-        <div class="ref-stats" style="margin-bottom: 10px;">
-          <div class="stat-mini">
-            <strong id="admTotalUsers">—</strong>
-            <span>Total Users</span>
+        <!-- TAB 2: ADD ANY NEW LINK, COMMUNITY OR OFFER LIVE -->
+        <div id="mhub-tab-links" style="display:none;">
+          <div class="card" style="font-size: 12px;">
+            <strong style="color:var(--emerald);">➕ Add Custom Link / Community / Offer Card:</strong>
+            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 8px;">Jo vi link ya offer ethe add karoge, oh seedha users de Home screen te live dikhega!</p>
+            <div class="field"><label>Icon Emoji (e.g. 💬, 🎁, 🚀, 📢)</label><input type="text" id="hubLinkIcon" value="📢" /></div>
+            <div class="field"><label>Title (e.g. SkillDrop Official Community)</label><input type="text" id="hubLinkTitle" placeholder="SkillDrop Community / Offer Name" /></div>
+            <div class="field"><label>Subtitle / Offer Details</label><input type="text" id="hubLinkDesc" placeholder="Join for daily promo codes & live proofs" /></div>
+            <div class="field"><label>Destination URL (Telegram / EarnKaro / YouTube)</label><input type="url" id="hubLinkUrl" placeholder="https://t.me/skill_drop07" /></div>
+            <div class="field"><label>Button Badge Text</label><input type="text" id="hubLinkBadge" value="JOIN NOW" /></div>
+            <button class="btn btn-primary btn-full" onclick="adminAddCustomHubCard()">+ Publish Live to Home Page</button>
           </div>
-          <div class="stat-mini">
-            <strong id="admPendingRedeems">—</strong>
-            <span>Pending Redeems</span>
+
+          <div class="card" style="font-size: 12px;">
+            <strong>📋 Active Home Links & Offers:</strong>
+            <div id="admCustomLinksList" style="margin-top:7px;"></div>
           </div>
-        </div>
 
-        <div class="card" style="font-size: 12px;">
-          <strong>🔗 Add Affiliate / EarnKaro Offer:</strong>
-          <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; margin-top: 6px;">
-            <input type="text" id="admOfferTitle" class="ref-input" placeholder="Offer Title (e.g. Angel One)" />
-            <input type="number" id="admOfferCoins" class="ref-input" value="150" placeholder="User Coins" />
-          </div>
-          <input type="text" id="admOfferUrl" class="ref-input" style="width:100%;margin-top:5px;" placeholder="https://earnkaro.com/..." />
-          <button class="btn btn-primary btn-full" style="margin-top: 6px;" onclick="adminAddAffiliateOffer()">Publish Affiliate Offer</button>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <strong>💼 Submitted Freelance Orders:</strong>
-          <div id="admGigsBox" style="margin-top: 6px; max-height: 150px; overflow-y: auto;">Loading...</div>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <strong>🔍 Search User by ID (SD-XXXXX):</strong>
-          <div style="display: flex; gap: 6px; margin-top: 6px;">
-            <input type="text" id="admSearchUidInput" class="ref-input" placeholder="e.g. SD-48291" style="text-transform: uppercase;" />
-            <button class="btn btn-primary" onclick="adminSearchUserById()">Search</button>
-          </div>
-          <div id="admSearchResultBox" style="margin-top: 8px; font-size: 11.5px;"></div>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <strong>🎟️ Set Telegram Promo Code:</strong>
-          <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 5px; margin-top: 7px;">
-            <input type="text" id="admNewPromo" class="ref-input" placeholder="CODE" style="text-transform:uppercase;" />
-            <input type="number" id="admPromoCoins" class="ref-input" value="25" placeholder="Coins" />
-            <input type="number" id="admPromoLimit" class="ref-input" value="50" placeholder="Limit" />
-          </div>
-          <button class="btn btn-gold btn-full" style="margin-top: 7px;" onclick="adminSavePromo()">Save Promo Code</button>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <div class="sub-tabs">
-            <button class="sub-tab-btn active" onclick="switchAdminPayoutTab('pending', this)">⏳ Pending Payouts</button>
-            <button class="sub-tab-btn" onclick="switchAdminPayoutTab('approved', this)">✅ Approved</button>
-          </div>
-          <div id="admPendingBox" style="max-height: 170px; overflow-y: auto;">Loading...</div>
-          <div id="admApprovedBox" style="display: none; max-height: 170px; overflow-y: auto;">Loading...</div>
-        </div>
-
-        <div class="card" style="font-size: 12px;">
-          <strong>📢 Update Important Notice Banner:</strong>
-          <div style="display: flex; gap: 6px; margin-top: 6px;">
-            <input type="text" id="admNoticeInput" class="ref-input" placeholder="New notice text..." />
-            <button class="btn btn-primary" onclick="adminUpdateNotice()">Save</button>
+          <div class="card" style="font-size: 12px;">
+            <strong>🔥 Add Verified Affiliate / EarnKaro Offer (With Proof Verification):</strong>
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; margin-top: 6px;">
+              <input type="text" id="admOfferTitle" class="ref-input" placeholder="Offer Title (e.g. Angel One)" />
+              <input type="number" id="admOfferCoins" class="ref-input" value="150" placeholder="User Coins" />
+            </div>
+            <input type="text" id="admOfferUrl" class="ref-input" style="width:100%;margin-top:5px;" placeholder="https://earnkaro.com/..." />
+            <button class="btn btn-gold btn-full" style="margin-top: 6px;" onclick="adminAddAffiliateOffer()">Publish Affiliate Deal</button>
           </div>
         </div>
 
-        <div style="display: flex; gap: 8px; margin-top: 8px;">
-          <button id="btnToggleMaint" class="btn btn-outline" style="flex: 1;" onclick="toggleMaintenance()">🛠️ Maintenance: OFF</button>
-          <button class="btn btn-outline" style="flex: 1;" onclick="closeModal('modal-admin')">Exit Admin</button>
+        <!-- TAB 3: ECONOMY, COINS, ADSTERRA & POPUPS -->
+        <div id="mhub-tab-economy" style="display:none;">
+          <div class="card" style="font-size: 12px;">
+            <strong style="color:var(--emerald);">🪙 Live Coins, Adsterra & Payout Rules:</strong>
+            <div class="field" style="margin-top:8px;">
+              <label>Adsterra Smart Link URL (Watch Ad)</label>
+              <input type="text" id="hubSmartlinkInput" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>Watch Ad Coins</label><input type="number" id="hubAdCoinsInput" /></div>
+              <div class="field"><label>Daily Watch Ad Limit</label><input type="number" id="hubAdLimitInput" /></div>
+              <div class="field"><label>Ad Cut Unlock (sec)</label><input type="number" id="hubAdCutInput" /></div>
+              <div class="field"><label>Arena Win Coins</label><input type="number" id="hubArenaCoinsInput" /></div>
+              <div class="field"><label>Season Trophy Stars</label><input type="number" id="hubSeasonStarsInput" /></div>
+              <div class="field"><label>Payout Cooldown (Days)</label><input type="number" id="hubCooldownDaysInput" /></div>
+            </div>
+            <div class="field">
+              <label>Live Top Ticker Text</label>
+              <input type="text" id="hubTickerInput" />
+            </div>
+            <div class="field">
+              <label>Important Notice Banner</label>
+              <input type="text" id="admNoticeInput" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
+              <strong>⚡ 2X Happy Hour Mode:</strong>
+              <input type="checkbox" id="hubHappyHourChk" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
+              <strong>📣 Front-Screen Offer Popup:</strong>
+              <input type="checkbox" id="hubPopupEnabledChk" />
+            </div>
+            <div class="field"><label>Popup Title</label><input type="text" id="hubPopupTitleInput" /></div>
+            <div class="field"><label>Popup Message</label><input type="text" id="hubPopupBodyInput" /></div>
+            <div class="field"><label>Popup Button Link</label><input type="text" id="hubPopupUrlInput" /></div>
+            <button class="btn btn-primary btn-full" onclick="adminSaveMasterHubConfig()">💾 Save Economy & Ad Settings</button>
+          </div>
+
+          <div class="card" style="font-size: 12px;">
+            <strong>🎟️ Set Telegram Promo Code:</strong>
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 5px; margin-top: 7px;">
+              <input type="text" id="admNewPromo" class="ref-input" placeholder="CODE" style="text-transform:uppercase;" />
+              <input type="number" id="admPromoCoins" class="ref-input" value="25" placeholder="Coins" />
+              <input type="number" id="admPromoLimit" class="ref-input" value="50" placeholder="Limit" />
+            </div>
+            <button class="btn btn-gold btn-full" style="margin-top: 7px;" onclick="adminSavePromo()">Save Promo Code</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: A-TO-Z UI LOOK, THEME, ICONS & STORE STOCK -->
+        <div id="mhub-tab-ui" style="display:none;">
+          <div class="card" style="font-size: 12px;">
+            <strong style="color:var(--emerald);">🎨 A-to-Z Website Theme, Icons & Store Controls:</strong>
+            <div class="field" style="margin-top:8px;">
+              <label>Website Color Theme</label>
+              <select id="hubThemeSelect">
+                <option value="emerald">Emerald Green (Default)</option>
+                <option value="blue">Royal Electric Blue</option>
+                <option value="gold">VIP Gold Edition</option>
+                <option value="dark">Pro Dark Mode</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Brand Title Text</label>
+              <input type="text" id="hubBrandNameInput" value="SkillDrop" />
+            </div>
+            <label style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">Bottom Bar Icons (Any Emoji / Symbol):</label>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;margin-bottom:10px;">
+              <div class="field"><label>Home</label><input type="text" id="hubIcoHome" value="🏠" style="text-align:center;" /></div>
+              <div class="field"><label>Arena</label><input type="text" id="hubIcoArena" value="⚔️" style="text-align:center;" /></div>
+              <div class="field"><label>Feed</label><input type="text" id="hubIcoComm" value="💬" style="text-align:center;" /></div>
+              <div class="field"><label>Wallet</label><input type="text" id="hubIcoWallet" value="💳" style="text-align:center;" /></div>
+              <div class="field"><label>Refer</label><input type="text" id="hubIcoRefer" value="🤝" style="text-align:center;" /></div>
+              <div class="field"><label>Profile</label><input type="text" id="hubIcoProfile" value="👤" style="text-align:center;" /></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0;">
+              <span>Sharp Card Corners Mode:</span>
+              <input type="checkbox" id="hubSharpUiChk" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0;">
+              <span>Show Community Feed Tab:</span>
+              <input type="checkbox" id="hubShowFeedChk" checked />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0;">
+              <span>UPI Withdrawals In Stock:</span>
+              <input type="checkbox" id="hubStockUpiChk" checked />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0;">
+              <span>Google Play Cards In Stock:</span>
+              <input type="checkbox" id="hubStockPlayChk" checked />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0;">
+              <span>Amazon / Flipkart Cards In Stock:</span>
+              <input type="checkbox" id="hubStockCardsChk" checked />
+            </div>
+            <button class="btn btn-primary btn-full" onclick="adminSaveMasterHubConfig()">🎨 Apply UI, Icons & Stock Live</button>
+          </div>
+        </div>
+
+        <!-- TAB 5: USERS, SECURITY LOCK & REAL-TIME MAINTENANCE -->
+        <div id="mhub-tab-security" style="display:none;">
+          <div class="card" style="font-size: 12px; border-color:#FECACA;">
+            <strong style="color:var(--danger);">🛡️ Real-Time Maintenance & Secret Access:</strong>
+            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 8px;">Maintenance ON karde hi har active user di screen 1 second ch lock ho jayegi!</p>
+            <div class="field">
+              <label>Maintenance Screen Message</label>
+              <input type="text" id="hubMaintMsgInput" value="Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!" />
+            </div>
+            <div class="field">
+              <label>Secret Logo Clicks Required for Admin (Default: 30)</label>
+              <input type="number" id="hubAdminTapsInput" value="30" min="5" max="100" />
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-bottom:8px;" onclick="adminSaveMasterHubConfig()">Save Security Settings</button>
+            <button id="btnToggleMaint" class="btn btn-danger btn-full" onclick="toggleMaintenance()">🛠️ Maintenance: OFF</button>
+          </div>
+
+          <div class="card" style="font-size: 12px;">
+            <strong>🔍 Search & Control Any User (SD-XXXXX):</strong>
+            <div style="display: flex; gap: 6px; margin-top: 6px;">
+              <input type="text" id="admSearchUidInput" class="ref-input" placeholder="e.g. SD-48291" style="text-transform: uppercase;" />
+              <button class="btn btn-primary" onclick="adminSearchUserById()">Search</button>
+            </div>
+            <div id="admSearchResultBox" style="margin-top: 8px; font-size: 11.5px;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2710,7 +2937,8 @@
       limit,
       increment,
       arrayUnion,
-      arrayRemove
+      arrayRemove,
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -2723,7 +2951,7 @@
     };
 
     const OWNER_EMAILS = ["itzharry556@gmail.com"];
-    const SMARTLINK_URL = "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3";
+    let SMARTLINK_URL = "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -2738,6 +2966,38 @@
     let activeDmTargetId = "";
     let soundEnabled = localStorage.getItem("sd_sound") !== "off";
     let currentISTDateCache = "";
+
+    // MASTER CONTROL HUB LIVE CONFIG OBJECT
+    let hubConfig = {
+      maintenance: false,
+      maintMsg: "Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!",
+      adminTapsRequired: 30,
+      smartlinkUrl: "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3",
+      adCoins: 5,
+      adDailyLimit: 25,
+      adCutSec: 12,
+      arenaWinCoins: 5,
+      seasonTargetStars: 45,
+      payoutCooldownDays: 7,
+      happyHour: false,
+      tickerText: "SkillDrop Verified Payouts: 1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI!",
+      noticeHtml: "<strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!",
+      popupEnabled: false,
+      popupTitle: "🔥 SkillDrop Community & Offers!",
+      popupBody: "Join our official Telegram @skill_drop07 for daily promo codes & live payment proofs!",
+      popupUrl: "https://t.me/skill_drop07",
+      theme: "emerald",
+      brandTitle: "SkillDrop",
+      sharpUi: false,
+      showFeedTab: true,
+      stockUpi: true,
+      stockPlay: true,
+      stockCards: true,
+      navIcons: { home: "🏠", arena: "⚔️", comm: "💬", wallet: "💳", refer: "🤝", profile: "👤" },
+      customHubCards: [
+        { icon: "📢", title: "SkillDrop Official Community", desc: "Daily promo codes, live payment proofs & updates", url: "https://t.me/skill_drop07", badge: "JOIN FREE" }
+      ]
+    };
 
     let userData = {
       uniqueId: "",
@@ -2786,6 +3046,7 @@
       seasonMemWins: 0,
       seasonMemDone: false,
       lastHourlyTs: 0,
+      lastPayoutTs: 0,
       usedPromos: [],
       completedActions: {},
       friends: [],
@@ -2827,10 +3088,10 @@
     ];
 
     const I18N = {
-      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Sponsor Ad (25 Rounds)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
-      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", watchTitle: "ਐਡ ਦੇਖੋ ਤੇ ਕਮਾਓ (25 Rounds)", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
-      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", watchTitle: "विज्ञापन देखें (25 Rounds)", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
-      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", watchTitle: "Watch Sponsor Ad (25 Rounds)", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
+      hinglish: { label: "Hinglish (Default)", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" },
+      pa: { label: "ਪੰਜਾਬੀ (Punjabi)", lvl1Title: "⚡ ਸਕਿੱਲ ਗੇਮਜ਼ ਤੇ ਰੋਜ਼ਾਨਾ ਟਾਸਕ", dailyTitle: "🔥 7-ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ ਬੋਨਸ", navHome: "ਹੋਮ", navComm: "ਫੀਡ", navWallet: "ਵਾਲਿਟ", navRefer: "ਰੈਫਰ", navProfile: "ਪ੍ਰੋਫਾਈਲ" },
+      hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
+      en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
     };
 
     function getISTDateObj() {
@@ -2910,13 +3171,172 @@
       showToast(isOn ? "Coin sound ON" : "Coin sound OFF");
     };
 
-    function applyMaintenanceCheck() {
+    // REAL-TIME LISTENER ON MASTER SETTINGS (INSTANT LOCK FOR ALL ACTIVE USERS!)
+    onSnapshot(doc(db, "config", "appSettings"), (snap) => {
+      if (snap.exists()) {
+        const cfg = snap.data();
+        hubConfig = { ...hubConfig, ...cfg };
+        if (cfg.promoCode) activePromo = { code: cfg.promoCode, coins: cfg.promoCoins || 25, maxUses: cfg.promoMaxUses || 50, usedCount: cfg.promoUsedCount || 0 };
+        if (typeof cfg.founderVaultCoins === "number") founderVaultCoins = cfg.founderVaultCoins;
+        isMaintenanceActive = !!cfg.maintenance;
+      }
+      applyLiveMasterHubConfig();
+    });
+
+    function applyLiveMasterHubConfig() {
+      SMARTLINK_URL = hubConfig.smartlinkUrl || SMARTLINK_URL;
+
+      // 1. Real-time Maintenance Lock
       const userEmail = (currentUser?.email || "").toLowerCase();
       const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
       const maintEl = document.getElementById("maintenanceScreen");
       const btnMaint = document.getElementById("btnToggleMaint");
       if (btnMaint) btnMaint.textContent = isMaintenanceActive ? "🛠️ Maintenance: ON" : "🛠️ Maintenance: OFF";
+      const maintMsgEl = document.getElementById("maintCustomMessage");
+      if (maintMsgEl && hubConfig.maintMsg) maintMsgEl.textContent = hubConfig.maintMsg;
       maintEl.style.display = (isMaintenanceActive && !isOwner) ? "flex" : "none";
+
+      // 2. Theme, Card Style & Icons
+      document.body.classList.remove("theme-blue", "theme-gold", "theme-dark", "sharp-ui");
+      if (hubConfig.theme && hubConfig.theme !== "emerald") {
+        document.body.classList.add("theme-" + hubConfig.theme);
+      }
+      if (hubConfig.sharpUi) document.body.classList.add("sharp-ui");
+
+      const bTitle = hubConfig.brandTitle || "SkillDrop";
+      const bEl = document.getElementById("headerBrandTitle");
+      if (bEl) {
+        if (bTitle === "SkillDrop") bEl.innerHTML = `Skill<span>Drop</span>`;
+        else bEl.textContent = bTitle;
+      }
+
+      if (hubConfig.navIcons) {
+        document.getElementById("navIconHome").textContent = hubConfig.navIcons.home || "🏠";
+        document.getElementById("navIconArena").textContent = hubConfig.navIcons.arena || "⚔️";
+        document.getElementById("navIconComm").textContent = hubConfig.navIcons.comm || "💬";
+        document.getElementById("navIconWallet").textContent = hubConfig.navIcons.wallet || "💳";
+        document.getElementById("navIconRefer").textContent = hubConfig.navIcons.refer || "🤝";
+        document.getElementById("navIconProfile").textContent = hubConfig.navIcons.profile || "👤";
+      }
+
+      const commNav = document.getElementById("navBtnComm");
+      if (commNav) commNav.style.display = hubConfig.showFeedTab === false ? "none" : "flex";
+
+      // 3. Notice & Ticker
+      if (hubConfig.notice) {
+        document.getElementById("importantNoticeText").innerHTML = hubConfig.notice;
+      }
+      if (hubConfig.tickerText) {
+        document.getElementById("liveTickerText").textContent = hubConfig.tickerText;
+      }
+
+      // 4. Economy & Reward Labels
+      const mult = hubConfig.happyHour ? 2 : 1;
+      const adCoins = (Number(hubConfig.adCoins) || 5) * mult;
+      const adLimit = Number(hubConfig.adDailyLimit) || 25;
+      const adCut = Number(hubConfig.adCutSec) || 12;
+      const arenaCoins = (Number(hubConfig.arenaWinCoins) || 5) * mult;
+      const seasonTarget = Number(hubConfig.seasonTargetStars) || 45;
+
+      document.getElementById("t-watch-title").textContent = `Watch Sponsor Ad (${adLimit} Rounds)${hubConfig.happyHour ? ' 🔥 2X' : ''}`;
+      document.getElementById("watchCooldownBadge").textContent = `Ready to Watch (${adCut}s Cut)`;
+      document.getElementById("watchModalHeaderPill").textContent = `🎬 Partner Ad (30s • ${adCut}s Cut)`;
+      document.getElementById("seasonTargetStarText").textContent = seasonTarget;
+      document.getElementById("walletCooldownInfoText").textContent = Number(hubConfig.payoutCooldownDays) || 7;
+
+      document.getElementById("homeTileMathRew").textContent = `+${arenaCoins} Coins & +5 XP / Win`;
+      document.getElementById("homeTileMemRew").textContent = `+${arenaCoins} Coins & +5 XP / Win`;
+      document.getElementById("arenaSubHeaderText").textContent = `+${arenaCoins} Coins & +5 XP per Win • Unlimited XP Grind`;
+      document.getElementById("arenaDiffExplainText").textContent = `⚡ Win Reward: +${arenaCoins} Coins & +5 XP (First 15 wins/day pay Coins + XP; after 15 wins, earn +5 XP unlimited!).`;
+      document.getElementById("arenaMemDesc").textContent = `+${arenaCoins} Coins & +5 XP • Counts towards Monthly Trophy`;
+      document.getElementById("arenaMathDesc").textContent = `+, -, ×, ÷, %, √ & Number Series • +${arenaCoins} Coins & +5 XP`;
+      document.getElementById("arenaOddDesc").textContent = `Spot the different icon fast! • +${arenaCoins} Coins & +5 XP`;
+      document.getElementById("arenaColorDesc").textContent = `Tap the ink color, not the word! • +${arenaCoins} Coins & +5 XP`;
+
+      // 5. Store Stock Controls
+      document.querySelectorAll(".redeem-btn-upi").forEach(btn => {
+        if (hubConfig.stockUpi === false) {
+          btn.textContent = "Out of Stock";
+          btn.className = "btn btn-locked btn-full redeem-btn-upi";
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+          btn.className = "btn btn-gold btn-full redeem-btn-upi";
+          btn.textContent = btn.textContent.includes("150") ? "Withdraw ₹150 UPI" : "Withdraw";
+        }
+      });
+
+      document.querySelectorAll(".redeem-btn-play").forEach(btn => {
+        if (hubConfig.stockPlay === false) {
+          btn.textContent = "Out of Stock";
+          btn.className = "btn btn-locked btn-full redeem-btn-play";
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+          btn.className = "btn btn-primary btn-full redeem-btn-play";
+          btn.textContent = "Redeem";
+        }
+      });
+
+      document.querySelectorAll(".redeem-btn-cards").forEach(btn => {
+        if (hubConfig.stockCards === false) {
+          btn.textContent = "Out of Stock";
+          btn.className = "btn btn-locked btn-full redeem-btn-cards";
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Redeem";
+        }
+      });
+
+      // 6. Render Custom Hub Cards on Home + Admin List
+      renderCustomHubCards();
+
+      // 7. Welcome Popup (Once per session if enabled)
+      if (hubConfig.popupEnabled && !sessionStorage.getItem("sd_hub_popup_shown")) {
+        document.getElementById("wpTitleText").textContent = hubConfig.popupTitle || "SkillDrop Update";
+        document.getElementById("wpBodyText").textContent = hubConfig.popupBody || "";
+        document.getElementById("wpActionLink").href = hubConfig.popupUrl || "https://t.me/skill_drop07";
+        openModal("modal-welcome-popup");
+        sessionStorage.setItem("sd_hub_popup_shown", "1");
+      }
+
+      renderUI();
+    }
+
+    function renderCustomHubCards() {
+      const homeBox = document.getElementById("customHubCardsContainer");
+      const adminBox = document.getElementById("admCustomLinksList");
+      const cards = Array.isArray(hubConfig.customHubCards) ? hubConfig.customHubCards : [];
+
+      if (homeBox) {
+        homeBox.innerHTML = cards.map(c => `
+          <div class="card" style="border-color: var(--border-strong); background: var(--emerald-light);">
+            <div class="task-row">
+              <div class="task-left">
+                <div class="social-icon-box" style="background: #fff; font-size:20px;">${c.icon || "🔗"}</div>
+                <div class="task-info">
+                  <h4>${c.title}</h4>
+                  <p>${c.desc || ""}</p>
+                </div>
+              </div>
+              <a href="${c.url}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">${c.badge || "OPEN"}</a>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (adminBox) {
+        adminBox.innerHTML = cards.map((c, idx) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid var(--border-subtle);">
+            <div style="overflow:hidden;padding-right:6px;">
+              <strong>${c.icon || "🔗"} ${c.title}</strong><br/>
+              <small style="color:var(--text-muted);">${c.url}</small>
+            </div>
+            <button class="btn btn-danger" style="padding:4px 8px;font-size:10px;" onclick="adminDeleteCustomHubCard(${idx})">Delete</button>
+          </div>
+        `).join("") || "<div style='color:var(--text-muted);'>No custom links added yet.</div>";
+      }
     }
 
     let maintTapCount = 0, maintTapTimer = null;
@@ -3022,7 +3442,6 @@
       document.getElementById("currentLangLabel").textContent = lang.label;
       document.getElementById("t-lvl1-title").textContent = lang.lvl1Title;
       document.getElementById("t-daily-title").textContent = lang.dailyTitle;
-      document.getElementById("t-watch-title").textContent = lang.watchTitle;
       document.getElementById("nav-home").textContent = lang.navHome;
       document.getElementById("nav-comm").textContent = lang.navComm;
       document.getElementById("nav-wallet").textContent = lang.navWallet;
@@ -3085,7 +3504,7 @@
       box.innerHTML = LEVELS.map(item => {
         const isCurrent = item.lvl === curLvl;
         const isUnlocked = curLvl >= item.lvl;
-        return `<div class="card" style="padding:11px;border-color:${isCurrent ? 'var(--emerald)' : 'var(--border-subtle)'};background:${isCurrent ? 'var(--emerald-light)' : '#fff'};">
+        return `<div class="card" style="padding:11px;border-color:${isCurrent ? 'var(--emerald)' : 'var(--border-subtle)'};background:${isCurrent ? 'var(--emerald-light)' : 'var(--bg-card)'};">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
             <strong style="font-size:13px;color:var(--text-main);">Level ${item.lvl} • ${item.name}</strong>
             <span class="reward-pill" style="margin:0;">${item.minXp.toLocaleString()} XP ${isUnlocked ? '✅' : '🔒'}</span>
@@ -3108,6 +3527,10 @@
       userData.level = lvlObj.lvl;
       const nextLvlObj = LEVELS.find(l => l.lvl === lvlObj.lvl + 1);
       const specs = getLevelDifficultySpecs();
+      const mult = hubConfig.happyHour ? 2 : 1;
+      const adCoinsVal = (Number(hubConfig.adCoins) || 5) * mult;
+      const adLimitVal = Number(hubConfig.adDailyLimit) || 25;
+      const seasonTargetVal = Number(hubConfig.seasonTargetStars) || 45;
 
       const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes((currentUser?.email || "").toLowerCase());
       document.getElementById("userLevelBadge").textContent = isOwner
@@ -3139,7 +3562,7 @@
       document.getElementById("seasonMonthTag").textContent = `🏆 ${getISTMonthLabel()} SEASON TROPHY`;
       const sStars = userData.seasonMonth === curMonth ? (Number(userData.seasonStars) || 0) : 0;
       const sClaimed = userData.seasonMonth === curMonth && !!userData.seasonClaimed;
-      const sPct = Math.min(100, Math.round((sStars / 45) * 100));
+      const sPct = Math.min(100, Math.round((sStars / seasonTargetVal) * 100));
       document.getElementById("seasonProgressFill").style.width = `${sPct}%`;
 
       const btnSeason = document.getElementById("btnClaimSeasonTrophy");
@@ -3147,12 +3570,12 @@
         btnSeason.textContent = "Badge Claimed ✅";
         btnSeason.className = "btn btn-done";
         btnSeason.disabled = true;
-      } else if (sStars >= 45) {
+      } else if (sStars >= seasonTargetVal) {
         btnSeason.textContent = "Claim Badge +150 🪙";
         btnSeason.className = "btn btn-gold";
         btnSeason.disabled = false;
       } else {
-        btnSeason.textContent = `${sStars} / 45 ★`;
+        btnSeason.textContent = `${sStars} / ${seasonTargetVal} ★`;
         btnSeason.className = "btn btn-gold";
       }
 
@@ -3191,7 +3614,7 @@
         flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
 
-      // Daily 5-Task Combo Claim Button (Fixed Sync)
+      // Daily 5-Task Combo Claim Button
       const comboCount = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
       const comboClaimed = userData.comboDate === today && !!userData.comboClaimedToday;
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
@@ -3223,8 +3646,8 @@
       }).join("");
 
       const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
-      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / 25 • +5 Coins & +5 XP`;
-      if (watchedToday >= 25) markBtnDone("btnWatchAd", "25/25 ✓");
+      document.getElementById("watchLimitLabel").textContent = `Today: ${watchedToday} / ${adLimitVal} • +${adCoinsVal} Coins & +5 XP`;
+      if (watchedToday >= adLimitVal) markBtnDone("btnWatchAd", `${adLimitVal}/${adLimitVal} ✓`);
 
       const scratchLeft = Math.max(0, 5 - (userData.scratchDate === today ? (Number(userData.scratchCountToday) || 0) : 0));
       document.getElementById("scratchLimitLabel").textContent = `${scratchLeft} / 5 Left • +3 XP`;
@@ -3247,7 +3670,7 @@
       document.getElementById("perfLevelVal").textContent = `Level ${userData.level}`;
       document.getElementById("perfEloVal").textContent = userData.arenaRating || 1000;
       document.getElementById("perfWinsVal").textContent = userData.arenaWins || 0;
-      document.getElementById("perfGigsVal").textContent = `${sStars} / 45 ★`;
+      document.getElementById("perfGigsVal").textContent = `${sStars} / ${seasonTargetVal} ★`;
 
       const done = userData.completedActions || {};
       if (done.tg) markBtnDone("btnSocialTg", "Joined ✓");
@@ -3282,7 +3705,6 @@
       } catch (e) {}
     }
 
-    // Track Daily 3 Season Missions (Quiz 1/1, Math 2/2, Memory Grid 2/2)
     function applySeasonMissionProgress(missionType) {
       const today = getISTDateStr();
       const curMonth = getISTMonthStr();
@@ -3326,12 +3748,13 @@
     window.claimSeasonTrophy = async () => {
       if (!currentUser) return openModal("modal-auth");
       const curMonth = getISTMonthStr();
+      const seasonTargetVal = Number(hubConfig.seasonTargetStars) || 45;
       const sStars = userData.seasonMonth === curMonth ? (Number(userData.seasonStars) || 0) : 0;
       if (userData.seasonMonth === curMonth && userData.seasonClaimed) {
         return showToast("Is mahine ka Champion Badge already claimed hai!");
       }
-      if (sStars < 45) {
-        return showToast(`Collect ${45 - sStars} more Quest Stars this month!`);
+      if (sStars < seasonTargetVal) {
+        return showToast(`Collect ${seasonTargetVal - sStars} more Quest Stars this month!`);
       }
       const badgeTitle = `${getISTMonthLabel()} Champion`;
       userData.seasonBadges = Array.isArray(userData.seasonBadges) ? userData.seasonBadges : [];
@@ -3396,12 +3819,13 @@
       return true;
     }
 
-    // Arena Win Helper: +5 Coins & +5 XP for first 15 wins/day; after 15 wins, +5 XP unlimited!
     async function awardArenaWin(gameLabel, missionType = null) {
       const today = getISTDateStr();
       const prevPaid = userData.arenaPaidWinsDate === today ? (Number(userData.arenaPaidWinsToday) || 0) : 0;
       const getsCoins = prevPaid < 15;
-      const coinsEarned = getsCoins ? 5 : 0;
+      const mult = hubConfig.happyHour ? 2 : 1;
+      const winCoinAmt = (Number(hubConfig.arenaWinCoins) || 5) * mult;
+      const coinsEarned = getsCoins ? winCoinAmt : 0;
       if (missionType) applySeasonMissionProgress(missionType);
 
       await awardReward(coinsEarned, 5, gameLabel, null, {
@@ -3429,13 +3853,18 @@
       await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // WATCH AD: 25/25 Daily + 30s Timer + 12s Cut (×) Button + 5 Coins & 5 XP
+    // WATCH AD: LIVE LIMIT & CUT TIMER FROM MASTER CONTROL HUB
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
       const today = getISTDateStr();
+      const adLimitVal = Number(hubConfig.adDailyLimit) || 25;
+      const adCutVal = Number(hubConfig.adCutSec) || 12;
+      const mult = hubConfig.happyHour ? 2 : 1;
+      const adCoinsVal = (Number(hubConfig.adCoins) || 5) * mult;
+
       const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
-      if (watchedToday >= 25) return showToast("Daily limit (25/25) reached!");
+      if (watchedToday >= adLimitVal) return showToast(`Daily limit (${adLimitVal}/${adLimitVal}) reached!`);
       const now = Date.now();
       if (now < watchCooldownUntil) return showToast(`Next ad in ${Math.ceil((watchCooldownUntil - now) / 1000)}s!`);
 
@@ -3445,7 +3874,7 @@
       closeXBtn.style.opacity = "0.4";
       closeXBtn.disabled = true;
       document.getElementById("watchModalProgressBar").style.width = "0%";
-      document.getElementById("watchModalSubText").innerHTML = `12 second baad upar <strong>×</strong> button unlock hoga — cut karke <strong>+5 Coins & +5 XP</strong> claim karein!`;
+      document.getElementById("watchModalSubText").innerHTML = `${adCutVal} second baad upar <strong>×</strong> button unlock hoga — cut karke <strong>+${adCoinsVal} Coins & +5 XP</strong> claim karein!`;
       openModal("modal-watch-ad");
       window.open(SMARTLINK_URL, "_blank", "noopener");
 
@@ -3458,13 +3887,12 @@
         const pct = Math.round((elapsed / 30) * 100);
         document.getElementById("watchModalProgressBar").style.width = `${pct}%`;
 
-        // Unlock × Close button after 12 seconds!
-        if (elapsed >= 12 && !watchReadyToClose) {
+        if (elapsed >= adCutVal && !watchReadyToClose) {
           watchReadyToClose = true;
           closeXBtn.className = "btn btn-danger";
           closeXBtn.style.opacity = "1";
           closeXBtn.disabled = false;
-          document.getElementById("watchModalSubText").innerHTML = `✅ <strong>Cut Option Unlocked!</strong> Upar <strong>×</strong> dabakar +5 Coins & +5 XP claim karein!`;
+          document.getElementById("watchModalSubText").innerHTML = `✅ <strong>Cut Option Unlocked!</strong> Upar <strong>×</strong> dabakar +${adCoinsVal} Coins & +5 XP claim karein!`;
         }
 
         if (secLeft > 0) {
@@ -3477,14 +3905,19 @@
     };
 
     window.closeAndClaimWatchAd = async () => {
-      if (!watchReadyToClose) return showToast("12 second poora hone par × dabbaein!");
+      const adCutVal = Number(hubConfig.adCutSec) || 12;
+      const adLimitVal = Number(hubConfig.adDailyLimit) || 25;
+      const mult = hubConfig.happyHour ? 2 : 1;
+      const adCoinsVal = (Number(hubConfig.adCoins) || 5) * mult;
+
+      if (!watchReadyToClose) return showToast(`${adCutVal} second poora hone par × dabbaein!`);
       watchReadyToClose = false;
       clearInterval(watchModalIv);
       closeModal("modal-watch-ad");
 
       const today = getISTDateStr();
       const watchedToday = userData.watchDate === today ? (Number(userData.watchCountToday) || 0) : 0;
-      await awardReward(5, 5, "Watch Sponsor Ad (SmartLink)", null, {
+      await awardReward(adCoinsVal, 5, "Watch Sponsor Ad (SmartLink)", null, {
         watchDate: today, watchCountToday: watchedToday + 1
       });
 
@@ -3499,10 +3932,10 @@
           badge.textContent = `Next Ad in ${rem}s`;
         } else {
           clearInterval(cdIv);
-          if ((userData.watchCountToday || 0) < 25) {
+          if ((userData.watchCountToday || 0) < adLimitVal) {
             btn.disabled = false;
             btn.textContent = "Watch Ad";
-            badge.textContent = "Ready to Watch (12s Cut)";
+            badge.textContent = `Ready to Watch (${adCutVal}s Cut)`;
           }
         }
       }, 1000);
@@ -3625,7 +4058,7 @@
       }, 3300);
     };
 
-    // 1v1 SPEED MATH DUAL — 5 ZORO-STYLE MATH MODES (+5 Coins & +5 XP)
+    // 1v1 SPEED MATH DUAL — 5 ZORO-STYLE MATH MODES
     let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
     let mCurrentAns = 0, mUserInput = "";
 
@@ -3664,7 +4097,6 @@
       const eqEl = document.getElementById("mEqDisplay");
 
       if (modeRoll === 0) {
-        // Mode 1: Fast Multiplication & Division
         hintEl.textContent = "Mode: Multiply & Divide";
         if (Math.random() > 0.45) {
           const a = Math.floor(Math.random() * 14) + 6;
@@ -3678,7 +4110,6 @@
           eqEl.innerHTML = `${b * ans} ÷ ${b} = ?`;
         }
       } else if (modeRoll === 1) {
-        // Mode 2: Percentage Challenges
         hintEl.textContent = "Mode: Percentage (%)";
         const pcts = [10, 20, 25, 50];
         const p = pcts[Math.floor(Math.random() * pcts.length)];
@@ -3686,14 +4117,12 @@
         mCurrentAns = (p * base) / 100;
         eqEl.innerHTML = `${p}% of ${base} = ?`;
       } else if (modeRoll === 2) {
-        // Mode 3: Missing Number Series
         hintEl.textContent = "Mode: Number Series";
         const start = Math.floor(Math.random() * 12) + 2;
         const step = Math.floor(Math.random() * 7) + 3;
         mCurrentAns = start + step * 3;
         eqEl.innerHTML = `${start}, ${start + step}, ${start + step * 2}, ?`;
       } else if (modeRoll === 3) {
-        // Mode 4: BODMAS Quick Equations
         hintEl.textContent = "Mode: BODMAS Equation";
         const a = Math.floor(Math.random() * 15) + 5;
         const b = Math.floor(Math.random() * 7) + 2;
@@ -3701,7 +4130,6 @@
         mCurrentAns = a + b * c;
         eqEl.innerHTML = `${a} + ${b} × ${c} = ?`;
       } else {
-        // Mode 5: Square & Root Speed
         hintEl.textContent = "Mode: Squares & Roots";
         const n = Math.floor(Math.random() * 12) + 4;
         if (Math.random() > 0.5) {
@@ -3748,7 +4176,7 @@
       }
     }
 
-    // MEMORY PATTERN GRID (+5 Coins & +5 XP)
+    // MEMORY PATTERN GRID
     let memPattern = [], memUserTaps = [], memCanTap = false, memRound = 1;
 
     window.openMemoryGridModal = () => {
@@ -3825,7 +4253,7 @@
       }
     }
 
-    // ODD ONE OUT (+5 Coins & +5 XP)
+    // ODD ONE OUT
     let oddScore = 0, oddTimerIv = null;
     const ODD_PAIRS = [
       ["😀", "😃"], ["🍎", "🍅"], ["⚽", "🏀"], ["🦊", "🐱"], ["🌞", "🌝"], ["💎", "🔷"], ["🍀", "☘️"], ["🚗", "🚕"]
@@ -3882,7 +4310,7 @@
 
     window.closeOddOneOut = () => { clearInterval(oddTimerIv); closeModal("modal-odd-one"); };
 
-    // COLOR REFLEX STROOP (+5 Coins & +5 XP)
+    // COLOR REFLEX STROOP
     let colorScore = 0, colorTimerIv = null, targetInkName = "";
     const COLOR_POOL = [
       { name: "RED", hex: "#DC2626" },
@@ -3945,7 +4373,7 @@
 
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // 15s SPEED RUSH (+3 XP)
+    // 15s SPEED RUSH
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -3989,7 +4417,7 @@
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // MIX MOOD QUIZ (+3 XP + 1★ Monthly Season Mission)
+    // MIX MOOD QUIZ
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
     const MODE_REWARDS = { easy: 5, medium: 10, hard: 15, ultra: 25 };
 
@@ -4162,7 +4590,6 @@
       if (!code) return showToast("Enter Promo Code");
       const used = userData.usedPromos || [];
       if (used.includes(code)) return showToast("Code already used!");
-      await loadAppConfig();
       if (code === activePromo.code) {
         if ((activePromo.usedCount || 0) >= (activePromo.maxUses || 50)) return showToast("Promo code limit full!");
         used.push(code);
@@ -4454,8 +4881,17 @@
       }
     };
 
+    // REDEEM WITH LIVE 7-DAY SECURITY COOLDOWN
     window.openRedeemModal = (title, coinsCost) => {
       if (!currentUser) return openModal("modal-auth");
+      const cooldownDays = Number(hubConfig.payoutCooldownDays) || 7;
+      const cooldownMs = cooldownDays * 24 * 60 * 60 * 1000;
+      const lastTs = Number(userData.lastPayoutTs) || 0;
+      if (lastTs > 0 && (Date.now() - lastTs) < cooldownMs) {
+        const daysLeft = Math.ceil((cooldownMs - (Date.now() - lastTs)) / (24 * 60 * 60 * 1000));
+        return showToast(`⏳ Security Rule: Next withdrawal in ${daysLeft} day(s).`);
+      }
+
       selectedRedeemItem = { title, coins: coinsCost };
       document.getElementById("redeemModalTitle").textContent = `🎁 ${title}`;
       document.getElementById("redeemModalCost").textContent = `Required: ${coinsCost.toLocaleString()} Coins (Balance: ${userData.coins || 0})`;
@@ -4468,10 +4904,19 @@
       const target = document.getElementById("redeemTargetInput").value.trim();
       if (!target) return showToast("Enter valid Gmail or UPI ID");
       if ((userData.coins || 0) < selectedRedeemItem.coins) return showToast(`Need ${selectedRedeemItem.coins.toLocaleString()} Coins!`);
+
+      const cooldownDays = Number(hubConfig.payoutCooldownDays) || 7;
+      const cooldownMs = cooldownDays * 24 * 60 * 60 * 1000;
+      const lastTs = Number(userData.lastPayoutTs) || 0;
+      if (lastTs > 0 && (Date.now() - lastTs) < cooldownMs) {
+        return showToast(`⏳ 1 payout every ${cooldownDays} days allowed.`);
+      }
+
       userData.coins -= selectedRedeemItem.coins;
+      userData.lastPayoutTs = Date.now();
       renderUI();
       closeModal("modal-redeem");
-      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins }, { merge: true });
+      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins, lastPayoutTs: userData.lastPayoutTs }, { merge: true });
       await addDoc(collection(db, "payouts"), {
         uid: currentUser.uid, uniqueId: userData.uniqueId, name: userData.name,
         item: selectedRedeemItem.title, coins: selectedRedeemItem.coins, target,
@@ -4610,7 +5055,7 @@
           arenaRating: 1000, arenaWins: 0, arenaPaidWinsDate: "", arenaPaidWinsToday: 0,
           seasonMonth: getISTMonthStr(), seasonStars: 0, seasonClaimed: false, seasonBadges: [],
           seasonMissionDate: "", seasonQuizDone: false, seasonMathWins: 0, seasonMathDone: false, seasonMemWins: 0, seasonMemDone: false,
-          lastHourlyTs: 0, usedPromos: [], completedActions: {}, friends: [],
+          lastHourlyTs: 0, lastPayoutTs: 0, usedPromos: [], completedActions: {}, friends: [],
           refCode: genRefCode, referredBy: appliedRef, refRewarded: false, refCount: 0, refCoins: 0, banned: false
         };
         await setDoc(ref, JSON.parse(JSON.stringify(userData)));
@@ -4625,7 +5070,7 @@
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      applyMaintenanceCheck();
+      applyLiveMasterHubConfig();
       const topLoginBtn = document.getElementById("guestLoginTopBtn");
       const settingsAuthBtn = document.getElementById("settingsAuthActionBtn");
       if (user) {
@@ -4706,25 +5151,140 @@
       showToast("Full Profile Updated!");
     };
 
+    // =========================================================================
+    // SECRET 30-CLICK ADMIN UNLOCK & MASTER CONTROL HUB FUNCTIONS
+    // =========================================================================
     let logoTapCount = 0, logoTapTimer = null;
     document.getElementById("secretLogoTrigger").addEventListener("click", () => {
       logoTapCount++;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2000);
-      if (logoTapCount >= 5) { logoTapCount = 0; openModal("modal-admin"); }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 4500);
+      const reqTaps = Number(hubConfig.adminTapsRequired) || 30;
+      if (logoTapCount >= reqTaps) {
+        logoTapCount = 0;
+        openModal("modal-admin");
+      }
     });
 
     window.verifyAdminPin = () => {
       if (document.getElementById("adminPinInput").value.trim() === "786090") {
         document.getElementById("adminPinGate").style.display = "none";
         document.getElementById("adminDashboardContent").style.display = "block";
-        showToast("Founder Admin Unlocked!");
+        showToast("⚙️ Master Control Hub Unlocked!");
+        populateMasterHubInputs();
         loadAdminDashboard();
       } else showToast("Incorrect PIN");
     };
 
+    window.switchMasterTab = (tabName, btnEl) => {
+      document.querySelectorAll(".hub-tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      ["payouts", "links", "economy", "ui", "security"].forEach(t => {
+        document.getElementById("mhub-tab-" + t).style.display = t === tabName ? "block" : "none";
+      });
+    };
+
+    function populateMasterHubInputs() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+
+      setVal("hubSmartlinkInput", hubConfig.smartlinkUrl || SMARTLINK_URL);
+      setVal("hubAdCoinsInput", hubConfig.adCoins || 5);
+      setVal("hubAdLimitInput", hubConfig.adDailyLimit || 25);
+      setVal("hubAdCutInput", hubConfig.adCutSec || 12);
+      setVal("hubArenaCoinsInput", hubConfig.arenaWinCoins || 5);
+      setVal("hubSeasonStarsInput", hubConfig.seasonTargetStars || 45);
+      setVal("hubCooldownDaysInput", hubConfig.payoutCooldownDays || 7);
+      setVal("hubTickerInput", hubConfig.tickerText || "");
+      setVal("admNoticeInput", hubConfig.notice || "");
+      setChk("hubHappyHourChk", hubConfig.happyHour);
+      setChk("hubPopupEnabledChk", hubConfig.popupEnabled);
+      setVal("hubPopupTitleInput", hubConfig.popupTitle || "");
+      setVal("hubPopupBodyInput", hubConfig.popupBody || "");
+      setVal("hubPopupUrlInput", hubConfig.popupUrl || "");
+
+      setVal("hubThemeSelect", hubConfig.theme || "emerald");
+      setVal("hubBrandNameInput", hubConfig.brandTitle || "SkillDrop");
+      setChk("hubSharpUiChk", hubConfig.sharpUi);
+      setChk("hubShowFeedChk", hubConfig.showFeedTab !== false);
+      setChk("hubStockUpiChk", hubConfig.stockUpi !== false);
+      setChk("hubStockPlayChk", hubConfig.stockPlay !== false);
+      setChk("hubStockCardsChk", hubConfig.stockCards !== false);
+
+      if (hubConfig.navIcons) {
+        setVal("hubIcoHome", hubConfig.navIcons.home || "🏠");
+        setVal("hubIcoArena", hubConfig.navIcons.arena || "⚔️");
+        setVal("hubIcoComm", hubConfig.navIcons.comm || "💬");
+        setVal("hubIcoWallet", hubConfig.navIcons.wallet || "💳");
+        setVal("hubIcoRefer", hubConfig.navIcons.refer || "🤝");
+        setVal("hubIcoProfile", hubConfig.navIcons.profile || "👤");
+      }
+
+      setVal("hubMaintMsgInput", hubConfig.maintMsg || "");
+      setVal("hubAdminTapsInput", hubConfig.adminTapsRequired || 30);
+    }
+
+    window.adminSaveMasterHubConfig = async () => {
+      const updated = {
+        smartlinkUrl: document.getElementById("hubSmartlinkInput").value.trim() || SMARTLINK_URL,
+        adCoins: Number(document.getElementById("hubAdCoinsInput").value) || 5,
+        adDailyLimit: Number(document.getElementById("hubAdLimitInput").value) || 25,
+        adCutSec: Number(document.getElementById("hubAdCutInput").value) || 12,
+        arenaWinCoins: Number(document.getElementById("hubArenaCoinsInput").value) || 5,
+        seasonTargetStars: Number(document.getElementById("hubSeasonStarsInput").value) || 45,
+        payoutCooldownDays: Number(document.getElementById("hubCooldownDaysInput").value) || 7,
+        tickerText: document.getElementById("hubTickerInput").value.trim(),
+        notice: document.getElementById("admNoticeInput").value.trim() || hubConfig.notice,
+        happyHour: document.getElementById("hubHappyHourChk").checked,
+        popupEnabled: document.getElementById("hubPopupEnabledChk").checked,
+        popupTitle: document.getElementById("hubPopupTitleInput").value.trim(),
+        popupBody: document.getElementById("hubPopupBodyInput").value.trim(),
+        popupUrl: document.getElementById("hubPopupUrlInput").value.trim(),
+        theme: document.getElementById("hubThemeSelect").value,
+        brandTitle: document.getElementById("hubBrandNameInput").value.trim() || "SkillDrop",
+        sharpUi: document.getElementById("hubSharpUiChk").checked,
+        showFeedTab: document.getElementById("hubShowFeedChk").checked,
+        stockUpi: document.getElementById("hubStockUpiChk").checked,
+        stockPlay: document.getElementById("hubStockPlayChk").checked,
+        stockCards: document.getElementById("hubStockCardsChk").checked,
+        navIcons: {
+          home: document.getElementById("hubIcoHome").value.trim() || "🏠",
+          arena: document.getElementById("hubIcoArena").value.trim() || "⚔️",
+          comm: document.getElementById("hubIcoComm").value.trim() || "💬",
+          wallet: document.getElementById("hubIcoWallet").value.trim() || "💳",
+          refer: document.getElementById("hubIcoRefer").value.trim() || "🤝",
+          profile: document.getElementById("hubIcoProfile").value.trim() || "👤"
+        },
+        maintMsg: document.getElementById("hubMaintMsgInput").value.trim(),
+        adminTapsRequired: Number(document.getElementById("hubAdminTapsInput").value) || 30
+      };
+      await setDoc(doc(db, "config", "appSettings"), updated, { merge: true });
+      showToast("✅ Master Control Settings Live!");
+    };
+
+    window.adminAddCustomHubCard = async () => {
+      const icon = document.getElementById("hubLinkIcon").value.trim() || "📢";
+      const title = document.getElementById("hubLinkTitle").value.trim();
+      const desc = document.getElementById("hubLinkDesc").value.trim();
+      const url = document.getElementById("hubLinkUrl").value.trim();
+      const badge = document.getElementById("hubLinkBadge").value.trim() || "OPEN";
+      if (!title || !url) return showToast("Title & URL required!");
+      const updatedCards = [...(hubConfig.customHubCards || []), { icon, title, desc, url, badge }];
+      await setDoc(doc(db, "config", "appSettings"), { customHubCards: updatedCards }, { merge: true });
+      document.getElementById("hubLinkTitle").value = "";
+      document.getElementById("hubLinkDesc").value = "";
+      document.getElementById("hubLinkUrl").value = "";
+      showToast("✅ Link / Offer Published to Home Screen!");
+    };
+
+    window.adminDeleteCustomHubCard = async (idx) => {
+      const updatedCards = (hubConfig.customHubCards || []).filter((_, i) => i !== idx);
+      await setDoc(doc(db, "config", "appSettings"), { customHubCards: updatedCards }, { merge: true });
+      showToast("Link removed!");
+    };
+
     window.switchAdminPayoutTab = (tab, btnEl) => {
-      document.querySelectorAll("#adminDashboardContent .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#mhub-tab-payouts .sub-tab-btn").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
       document.getElementById("admPendingBox").style.display = tab === "pending" ? "block" : "none";
       document.getElementById("admApprovedBox").style.display = tab === "approved" ? "block" : "none";
@@ -4732,7 +5292,6 @@
 
     async function loadAdminDashboard() {
       try {
-        await loadAppConfig();
         document.getElementById("admVaultCoins").textContent = `${founderVaultCoins.toLocaleString()} 🪙`;
         document.getElementById("admVaultInr").textContent = `Available Profit: ₹${(founderVaultCoins / 100).toFixed(2)}`;
 
@@ -4844,12 +5403,30 @@
       try {
         const uSnap = await getDocs(query(collection(db, "users"), where("uniqueId", "==", searchId), limit(1)));
         if (uSnap.empty) { resBox.textContent = `No user found with ID ${searchId}`; return; }
-        let uInfo = null;
-        uSnap.forEach(d => uInfo = d.data());
-        resBox.innerHTML = `<div style="background:var(--bg-soft);padding:8px;border-radius:9px;">
-          <strong>👤 ${uInfo.name} (${uInfo.uniqueId})</strong> • Level ${uInfo.level || 1} • Coins: <strong>${uInfo.coins} 🪙</strong>
+        let uInfo = null, docId = "";
+        uSnap.forEach(d => { uInfo = d.data(); docId = d.id; });
+        resBox.innerHTML = `<div style="background:var(--bg-soft);padding:10px;border-radius:10px;">
+          <strong>👤 ${uInfo.name} (${uInfo.uniqueId})</strong><br/>
+          Level ${uInfo.level || 1} • XP: ${uInfo.xp || 0} • Coins: <strong>${uInfo.coins} 🪙</strong> • Status: ${uInfo.banned ? '🚫 BANNED' : '✅ Active'}
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px;">
+            <button class="btn btn-primary" style="padding:5px;font-size:10px;" onclick="adminAdjustUser('${docId}', 50)">+50 🪙</button>
+            <button class="btn btn-gold" style="padding:5px;font-size:10px;" onclick="adminAdjustUser('${docId}', -50)">-50 🪙</button>
+            <button class="btn btn-danger" style="padding:5px;font-size:10px;" onclick="adminToggleBanUser('${docId}', ${!!uInfo.banned})">${uInfo.banned ? 'Unban' : 'Ban'}</button>
+          </div>
         </div>`;
       } catch (e) { resBox.textContent = "Error searching user."; }
+    };
+
+    window.adminAdjustUser = async (docId, delta) => {
+      await updateDoc(doc(db, "users", docId), { coins: increment(delta) });
+      showToast(`User Coins updated (${delta > 0 ? '+' + delta : delta})!`);
+      adminSearchUserById();
+    };
+
+    window.adminToggleBanUser = async (docId, curBan) => {
+      await updateDoc(doc(db, "users", docId), { banned: !curBan });
+      showToast(!curBan ? "User Banned!" : "User Unbanned!");
+      adminSearchUserById();
     };
 
     window.adminSavePromo = async () => {
@@ -4862,36 +5439,12 @@
       showToast(`Promo ${c} Live!`);
     };
 
-    window.adminUpdateNotice = async () => {
-      const txt = document.getElementById("admNoticeInput").value.trim();
-      if (!txt) return;
-      document.getElementById("importantNoticeText").textContent = txt;
-      await setDoc(doc(db, "config", "appSettings"), { notice: txt }, { merge: true });
-      showToast("Notice Updated!");
-    };
-
     window.toggleMaintenance = async () => {
       isMaintenanceActive = !isMaintenanceActive;
       await setDoc(doc(db, "config", "appSettings"), { maintenance: isMaintenanceActive }, { merge: true });
-      applyMaintenanceCheck();
-      showToast(isMaintenanceActive ? "Maintenance ON" : "Maintenance OFF");
+      showToast(isMaintenanceActive ? "🛠️ Maintenance ON (All Users Locked Instantly)" : "✅ Maintenance OFF");
     };
 
-    async function loadAppConfig() {
-      try {
-        const snap = await getDoc(doc(db, "config", "appSettings"));
-        if (snap.exists()) {
-          const cfg = snap.data();
-          if (cfg.promoCode) activePromo = { code: cfg.promoCode, coins: cfg.promoCoins || 25, maxUses: cfg.promoMaxUses || 50, usedCount: cfg.promoUsedCount || 0 };
-          if (cfg.notice) document.getElementById("importantNoticeText").textContent = cfg.notice;
-          if (typeof cfg.founderVaultCoins === "number") founderVaultCoins = cfg.founderVaultCoins;
-          isMaintenanceActive = !!cfg.maintenance;
-          applyMaintenanceCheck();
-        }
-      } catch (e) {}
-    }
-
-    loadAppConfig();
     loadAffiliateOffers();
     loadLiveApprovedTicker();
     renderUI();
