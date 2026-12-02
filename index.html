@@ -58,7 +58,6 @@
       --card-radius: 16px;
     }
 
-    /* LIVE ADMIN THEME OVERRIDES */
     body.theme-blue {
       --bg-main: #EFF6FF;
       --bg-soft: #DBEAFE;
@@ -142,7 +141,7 @@
 
     .ticker-text {
       display: inline-block;
-      animation: tickerMove 24s linear infinite;
+      animation: tickerMove 26s linear infinite;
     }
 
     @keyframes tickerMove {
@@ -421,7 +420,15 @@
       font-weight: 600;
     }
 
-    /* Monthly Season Trophy Card */
+    .invite-lock-banner {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 1.5px solid #F59E0B;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+
     .season-card {
       background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
       color: #FFFFFF;
@@ -1261,7 +1268,7 @@
     <button class="btn btn-primary" onclick="openModal('modal-auth')">🔐 Owner Login</button>
   </div>
 
-  <!-- WELCOME / OFFER POPUP MODAL (ADMIN CONTROLLED) -->
+  <!-- WELCOME / OFFER POPUP MODAL -->
   <div id="modal-welcome-popup" class="modal-backdrop">
     <div class="modal-box" style="text-align:center;">
       <span class="reward-pill" id="wpBadgeText" style="margin-bottom:8px;">🔥 SKILLDROP UPDATE</span>
@@ -1277,11 +1284,11 @@
   </div>
 
   <div class="app-container">
-    <!-- Live Approved Payouts Ticker -->
+    <!-- Anti-Spam Real Activity & Verified Payouts Ticker -->
     <div class="ticker-bar" id="topTickerWrap">
-      <span>💸</span>
+      <span>⚡</span>
       <div class="ticker-text" id="liveTickerText">
-        SkillDrop Verified Payouts: 1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI!
+        ✅ Lovepreet Singh redeemed ₹10 UPI • 🔥 Daily Tasks & Referrals Live • 1,000 Coins = ₹10 Instant UPI!
       </div>
     </div>
 
@@ -1374,7 +1381,18 @@
         </div>
       </section>
 
-      <!-- DYNAMIC CUSTOM LINKS & OFFERS HUB (ADDED LIVE FROM MASTER CONTROL HUB) -->
+      <!-- 5-FRIENDS INVITE TASK UNLOCK PROGRESS CARD -->
+      <div id="inviteTaskLockBanner" class="invite-lock-banner" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:#92400E;" id="inviteLockTitle">🔒 Unlock All Tasks: Invite 5 Friends (0 / 5)</div>
+            <p style="font-size:11px;color:#78350F;margin-top:2px;" id="inviteLockSub">3 Free Trial plays complete! Invite 5 friends to unlock unlimited daily tasks & ads.</p>
+          </div>
+          <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="shareRefLink()">📲 Invite</button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CUSTOM LINKS & OFFERS HUB -->
       <div id="customHubCardsContainer"></div>
 
       <!-- MONTHLY SEASON TROPHY & 3 DAILY MISSIONS -->
@@ -1472,7 +1490,7 @@
       <!-- Skill Games Grid -->
       <div class="games-grid">
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoMath" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #DBEAFE, #EFF6FF); color: #1D4ED8;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <span class="lvl-chip" id="tileMathDiff">5 Math Modes</span>
@@ -1482,7 +1500,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoMem" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #E0E7FF, #EEF2FF); color: #4338CA;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           </div>
           <span class="lvl-chip" id="tileMemDiff">Brain Grid</span>
@@ -1492,7 +1510,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoScratch" style="background: linear-gradient(135deg, #FEF3C7, #FFFBEB); color: #D97706;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #FEF3C7, #FFFBEB); color: #D97706;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l4-4 3 3 3-3"/></svg>
           </div>
           <h5>Scratch Card</h5>
@@ -1501,7 +1519,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoSpin" style="background: linear-gradient(135deg, #DCFCE7, #F0FDF4); color: #15803D;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #DCFCE7, #F0FDF4); color: #15803D;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
           </div>
           <h5>Lucky Spin</h5>
@@ -1510,7 +1528,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoRush" style="background: linear-gradient(135deg, #FCE7F3, #FDF2F8); color: #DB2777;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #FCE7F3, #FDF2F8); color: #DB2777;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
           </div>
           <h5>15s Speed Rush</h5>
@@ -1519,7 +1537,7 @@
         </div>
 
         <div class="game-tile">
-          <div class="g-ico" id="tileIcoQuiz" style="background: linear-gradient(135deg, #F3E8FF, #FAF5FF); color: #7C3AED;">
+          <div class="g-ico" style="background: linear-gradient(135deg, #F3E8FF, #FAF5FF); color: #7C3AED;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
           </div>
           <h5>Mix Mood Quiz</h5>
@@ -1994,7 +2012,6 @@
         <button class="btn btn-outline" style="padding: 7px 13px;" onclick="event.stopPropagation(); openEditProfileModal();">Edit</button>
       </div>
 
-      <!-- Unlocked Monthly Trophy Badges Display -->
       <div class="card" style="padding: 11px;">
         <div style="font-size: 11.5px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">🏅 Unlocked Season Badges</div>
         <div id="profileBadgesContainer" style="display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--text-muted);">
@@ -2103,7 +2120,7 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation (Live Icon & Visibility Controlled by Master Control Hub) -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="navBtnHome" data-target="view-home" onclick="switchTab('view-home', this)">
       <span id="navIconHome" style="font-size:16px;line-height:1;">🏠</span>
@@ -2634,8 +2651,8 @@
           Roz ke 3 daily missions complete karke 45 Quest Stars jama karein aur Monthly Champion Badge + 150 Bonus Coins jeetein!
         </div>
         <div class="card" style="padding: 10px;">
-          <strong>⚔️ 2,00,000+ XP & 5 Math Dual Modes:</strong><br/>
-          Ab Arena matches mein +5 Coins & +5 XP milenge aur 2,00,000 XP Legend Rank unlock karein!
+          <strong>🤝 5-Friend Squad Unlock:</strong><br/>
+          3 free trial games/ads ke baad 5 dosto ko invite karke saare unlimited tasks & ads unlock karein!
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-notif')">Got It</button>
@@ -2648,8 +2665,8 @@
       <h3 style="margin-bottom: 10px;">📘 How SkillDrop Works & Rules</h3>
       <div style="font-size: 12px; line-height: 1.55; color: var(--text-main);">
         <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI.</p>
-        <p style="margin-bottom: 8px;"><strong>2. Arena & Watch Ad Rewards:</strong><br/>Arena wins par +5 Coins & +5 XP (first 15 wins/day pay coins + XP; uske baad unlimited +5 XP!). Watch Ad (25/25) par 12s baad × cut karke +5 Coins & +5 XP paayein.</p>
-        <p style="margin-bottom: 8px;"><strong>3. Monthly Season Trophy:</strong><br/>Roz Quiz (1/1), 2 Arena Wins (2/2), aur 2 Memory Grid Wins (2/2) karke 3 Stars/day kamaein. 45 Stars par Monthly Badge + 150 Coins!</p>
+        <p style="margin-bottom: 8px;"><strong>2. Task Unlock & Arena Rules:</strong><br/>Har user ko 3 free trial games/ads milte hain; uske baad 5 active friends invite karne par saare daily tasks & ads unlock ho jaate hain.</p>
+        <p style="margin-bottom: 8px;"><strong>3. Payout Security:</strong><br/>Ek user hafte (7 din) mein ek hi payout request laga sakta hai.</p>
       </div>
       <button class="btn btn-primary btn-full" style="margin-top: 10px;" onclick="closeModal('modal-rules')">Close</button>
     </div>
@@ -2660,7 +2677,7 @@
     <div class="modal-box">
       <h3 style="margin-bottom: 10px;">⚖️ Terms & Anti-Cheat Policy</h3>
       <div style="font-size: 11.5px; line-height: 1.55; color: var(--text-muted);">
-        <p style="margin-bottom: 8px;">• Ek device par sirf ek hi account allowed hai. Referral bonus tabhi milega jab invited friend kam-az-kam 2 games khele.</p>
+        <p style="margin-bottom: 8px;">• Ek device par sirf ek hi account allowed hai. Fake referrals ya self-referrals detect hone par account ban ho jayega.</p>
         <p style="margin-bottom: 8px;">• Freelance deals sirf SkillDrop Escrow mein karein.</p>
       </div>
       <button class="btn btn-outline btn-full" style="margin-top: 10px;" onclick="closeModal('modal-terms')">I Agree</button>
@@ -2704,13 +2721,12 @@
       </div>
 
       <div id="adminDashboardContent" style="display: none;">
-        <!-- Master Hub Navigation Tabs -->
         <div class="hub-tab-strip">
           <button class="hub-tab-btn active" onclick="switchMasterTab('payouts', this)">💸 Payouts & Vault</button>
           <button class="hub-tab-btn" onclick="switchMasterTab('links', this)">🔗 Links & Offers</button>
-          <button class="hub-tab-btn" onclick="switchMasterTab('economy', this)">🪙 Coins & Ads</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('economy', this)">🪙 Coins & Rules</button>
           <button class="hub-tab-btn" onclick="switchMasterTab('ui', this)">🎨 UI & Icons</button>
-          <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">🛡️ Users & Lock</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">🛡️ Users & History</button>
         </div>
 
         <!-- TAB 1: PAYOUTS, VAULT & FREELANCE -->
@@ -2771,7 +2787,7 @@
           </div>
 
           <div class="card" style="font-size: 12px;">
-            <strong>🔥 Add Verified Affiliate / EarnKaro Offer (With Proof Verification):</strong>
+            <strong>🔥 Add Verified Affiliate / EarnKaro Offer:</strong>
             <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 5px; margin-top: 6px;">
               <input type="text" id="admOfferTitle" class="ref-input" placeholder="Offer Title (e.g. Angel One)" />
               <input type="number" id="admOfferCoins" class="ref-input" value="150" placeholder="User Coins" />
@@ -2781,25 +2797,23 @@
           </div>
         </div>
 
-        <!-- TAB 3: ECONOMY, COINS, ADSTERRA & POPUPS -->
+        <!-- TAB 3: ECONOMY, INVITE LOCK & ADSTERRA -->
         <div id="mhub-tab-economy" style="display:none;">
           <div class="card" style="font-size: 12px;">
-            <strong style="color:var(--emerald);">🪙 Live Coins, Adsterra & Payout Rules:</strong>
+            <strong style="color:var(--emerald);">🪙 Live Coins, 5-Invite Task Lock & Adsterra:</strong>
             <div class="field" style="margin-top:8px;">
               <label>Adsterra Smart Link URL (Watch Ad)</label>
               <input type="text" id="hubSmartlinkInput" />
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>Invites Needed for Tasks (0–5)</label><input type="number" id="hubInvitesForTasksInput" min="0" max="20" /></div>
+              <div class="field"><label>Free Trial Games Before Lock</label><input type="number" id="hubFreeTrialPlaysInput" min="0" max="20" /></div>
               <div class="field"><label>Watch Ad Coins</label><input type="number" id="hubAdCoinsInput" /></div>
               <div class="field"><label>Daily Watch Ad Limit</label><input type="number" id="hubAdLimitInput" /></div>
               <div class="field"><label>Ad Cut Unlock (sec)</label><input type="number" id="hubAdCutInput" /></div>
               <div class="field"><label>Arena Win Coins</label><input type="number" id="hubArenaCoinsInput" /></div>
               <div class="field"><label>Season Trophy Stars</label><input type="number" id="hubSeasonStarsInput" /></div>
               <div class="field"><label>Payout Cooldown (Days)</label><input type="number" id="hubCooldownDaysInput" /></div>
-            </div>
-            <div class="field">
-              <label>Live Top Ticker Text</label>
-              <input type="text" id="hubTickerInput" />
             </div>
             <div class="field">
               <label>Important Notice Banner</label>
@@ -2816,7 +2830,7 @@
             <div class="field"><label>Popup Title</label><input type="text" id="hubPopupTitleInput" /></div>
             <div class="field"><label>Popup Message</label><input type="text" id="hubPopupBodyInput" /></div>
             <div class="field"><label>Popup Button Link</label><input type="text" id="hubPopupUrlInput" /></div>
-            <button class="btn btn-primary btn-full" onclick="adminSaveMasterHubConfig()">💾 Save Economy & Ad Settings</button>
+            <button class="btn btn-primary btn-full" onclick="adminSaveMasterHubConfig()">💾 Save Economy & Invite Rules</button>
           </div>
 
           <div class="card" style="font-size: 12px;">
@@ -2880,12 +2894,21 @@
           </div>
         </div>
 
-        <!-- TAB 5: USERS, SECURITY LOCK & REAL-TIME MAINTENANCE -->
+        <!-- TAB 5: USERS PROFILE + COIN HISTORY AUDIT & REAL-TIME MAINTENANCE -->
         <div id="mhub-tab-security" style="display:none;">
+          <div class="card" style="font-size: 12px;">
+            <strong style="color:var(--emerald);">🔍 Search User Profile & Complete Coin History:</strong>
+            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 6px;">ID (`SD-XXXXX`), Naam ya Email likh ke poori profile, date-time coin passbook & withdrawals check karein:</p>
+            <div style="display: flex; gap: 6px; margin-top: 6px;">
+              <input type="text" id="admSearchUidInput" class="ref-input" placeholder="e.g. SD-48291 or Lovepreet" />
+              <button class="btn btn-primary" onclick="adminSearchUserById()">Search</button>
+            </div>
+            <div id="admSearchResultBox" style="margin-top: 8px; font-size: 11.5px;"></div>
+          </div>
+
           <div class="card" style="font-size: 12px; border-color:#FECACA;">
             <strong style="color:var(--danger);">🛡️ Real-Time Maintenance & Secret Access:</strong>
-            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 8px;">Maintenance ON karde hi har active user di screen 1 second ch lock ho jayegi!</p>
-            <div class="field">
+            <div class="field" style="margin-top:6px;">
               <label>Maintenance Screen Message</label>
               <input type="text" id="hubMaintMsgInput" value="Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!" />
             </div>
@@ -2895,15 +2918,6 @@
             </div>
             <button class="btn btn-primary btn-full" style="margin-bottom:8px;" onclick="adminSaveMasterHubConfig()">Save Security Settings</button>
             <button id="btnToggleMaint" class="btn btn-danger btn-full" onclick="toggleMaintenance()">🛠️ Maintenance: OFF</button>
-          </div>
-
-          <div class="card" style="font-size: 12px;">
-            <strong>🔍 Search & Control Any User (SD-XXXXX):</strong>
-            <div style="display: flex; gap: 6px; margin-top: 6px;">
-              <input type="text" id="admSearchUidInput" class="ref-input" placeholder="e.g. SD-48291" style="text-transform: uppercase;" />
-              <button class="btn btn-primary" onclick="adminSearchUserById()">Search</button>
-            </div>
-            <div id="admSearchResultBox" style="margin-top: 8px; font-size: 11.5px;"></div>
           </div>
         </div>
       </div>
@@ -2972,6 +2986,8 @@
       maintenance: false,
       maintMsg: "Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!",
       adminTapsRequired: 30,
+      invitesForTasks: 5,
+      freeTrialPlays: 3,
       smartlinkUrl: "https://asiafilm.org/4/e73b1a3caccd746b12de24e658cc16b3",
       adCoins: 5,
       adDailyLimit: 25,
@@ -2980,8 +2996,7 @@
       seasonTargetStars: 45,
       payoutCooldownDays: 7,
       happyHour: false,
-      tickerText: "SkillDrop Verified Payouts: 1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI!",
-      noticeHtml: "<strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!",
+      notice: "<strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!",
       popupEnabled: false,
       popupTitle: "🔥 SkillDrop Community & Offers!",
       popupBody: "Join our official Telegram @skill_drop07 for daily promo codes & live payment proofs!",
@@ -3058,7 +3073,6 @@
       banned: false
     };
 
-    // 8-LEVEL 2,00,000+ XP PROGRESSION
     const LEVELS = [
       { lvl: 1, name: "Rookie", minXp: 0, perk: "Arena Games (+5 Coins & +5 XP), Monthly Trophy & Daily Streak" },
       { lvl: 2, name: "Rising Star", minXp: 3000, perk: "🔓 Freelance Marketplace Unlocked! Accept Thumbnail & Script Gigs" },
@@ -3093,6 +3107,18 @@
       hi: { label: "हिंदी (Hindi)", lvl1Title: "⚡ स्किल गेम्स और डेली टास्क", dailyTitle: "🔥 7-दिन डेली चेक-इन स्ट्रीक", navHome: "होम", navComm: "फीड", navWallet: "वॉलेट", navRefer: "रेफर", navProfile: "प्रोफाइल" },
       en: { label: "English", lvl1Title: "⚡ Skill Games & Daily Tasks", dailyTitle: "🔥 7-Day Daily Check-In Streak", navHome: "Home", navComm: "Feed", navWallet: "Wallet", navRefer: "Refer", navProfile: "Profile" }
     };
+
+    function formatDateTimeIN(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
 
     function getISTDateObj() {
       const now = new Date();
@@ -3133,17 +3159,39 @@
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
 
-    async function loadLiveApprovedTicker() {
+    // ANTI-SPAM REAL ACTIVITY & VERIFIED PAYOUTS TICKER
+    let tickerItemsPool = [
+      "✅ Lovepreet Singh redeemed ₹10 UPI",
+      "🔥 1,000 Coins = ₹10 Instant UPI",
+      "🤝 Invite 5 Friends to Unlock Unlimited Daily Tasks"
+    ];
+
+    function refreshLiveTickerDisplay() {
       const tickerEl = document.getElementById("liveTickerText");
+      if (!tickerEl) return;
+      const uniqueClean = [...new Set(tickerItemsPool)].slice(0, 12);
+      tickerEl.textContent = uniqueClean.join("   •   ");
+    }
+
+    async function loadLiveApprovedTicker() {
       try {
-        const snap = await getDocs(query(collection(db, "payouts"), where("status", "==", "approved"), limit(15)));
-        if (!snap.empty) {
-          const items = [];
-          snap.forEach(d => items.push(d.data()));
-          items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          tickerEl.textContent = items.map(p => `🎉 ${p.name} redeemed ${p.item} ✅`).join("   •   ");
+        const snap = await getDocs(query(collection(db, "payouts"), where("status", "==", "approved"), limit(10)));
+        const verifiedPayouts = [];
+        snap.forEach(d => {
+          const p = d.data();
+          if (p.name && p.item) verifiedPayouts.push(`🎉 ${p.name} redeemed ${p.item} ✅`);
+        });
+        if (verifiedPayouts.length > 0) {
+          tickerItemsPool = [...verifiedPayouts, ...tickerItemsPool];
+          refreshLiveTickerDisplay();
         }
       } catch (e) {}
+    }
+
+    function pushRealTickerEvent(eventText) {
+      if (!eventText) return;
+      tickerItemsPool.unshift(eventText);
+      refreshLiveTickerDisplay();
     }
 
     function playCoinSound() {
@@ -3171,7 +3219,27 @@
       showToast(isOn ? "Coin sound ON" : "Coin sound OFF");
     };
 
-    // REAL-TIME LISTENER ON MASTER SETTINGS (INSTANT LOCK FOR ALL ACTIVE USERS!)
+    // CHECK 5-FRIENDS INVITE TASK UNLOCK GATE
+    function canAccessTasksNow() {
+      const userEmail = (currentUser?.email || "").toLowerCase();
+      if (OWNER_EMAILS.map(e => e.toLowerCase()).includes(userEmail)) return true;
+
+      const reqInvites = Number(hubConfig.invitesForTasks) || 0;
+      if (reqInvites <= 0) return true;
+
+      const curRefs = Number(userData.refCount) || 0;
+      if (curRefs >= reqInvites) return true;
+
+      const freeTrialCap = Number(hubConfig.freeTrialPlays) || 0;
+      const played = Number(userData.gamesPlayedTotal) || 0;
+      if (played < freeTrialCap) return true;
+
+      showToast(`🔒 Invite ${reqInvites - curRefs} more friend(s) to unlock all tasks!`);
+      switchTab("view-refer", document.getElementById("navBtnRefer"));
+      return false;
+    }
+
+    // REAL-TIME LISTENER ON MASTER SETTINGS
     onSnapshot(doc(db, "config", "appSettings"), (snap) => {
       if (snap.exists()) {
         const cfg = snap.data();
@@ -3186,7 +3254,6 @@
     function applyLiveMasterHubConfig() {
       SMARTLINK_URL = hubConfig.smartlinkUrl || SMARTLINK_URL;
 
-      // 1. Real-time Maintenance Lock
       const userEmail = (currentUser?.email || "").toLowerCase();
       const isOwner = OWNER_EMAILS.map(e => e.toLowerCase()).includes(userEmail);
       const maintEl = document.getElementById("maintenanceScreen");
@@ -3196,7 +3263,6 @@
       if (maintMsgEl && hubConfig.maintMsg) maintMsgEl.textContent = hubConfig.maintMsg;
       maintEl.style.display = (isMaintenanceActive && !isOwner) ? "flex" : "none";
 
-      // 2. Theme, Card Style & Icons
       document.body.classList.remove("theme-blue", "theme-gold", "theme-dark", "sharp-ui");
       if (hubConfig.theme && hubConfig.theme !== "emerald") {
         document.body.classList.add("theme-" + hubConfig.theme);
@@ -3222,15 +3288,10 @@
       const commNav = document.getElementById("navBtnComm");
       if (commNav) commNav.style.display = hubConfig.showFeedTab === false ? "none" : "flex";
 
-      // 3. Notice & Ticker
       if (hubConfig.notice) {
         document.getElementById("importantNoticeText").innerHTML = hubConfig.notice;
       }
-      if (hubConfig.tickerText) {
-        document.getElementById("liveTickerText").textContent = hubConfig.tickerText;
-      }
 
-      // 4. Economy & Reward Labels
       const mult = hubConfig.happyHour ? 2 : 1;
       const adCoins = (Number(hubConfig.adCoins) || 5) * mult;
       const adLimit = Number(hubConfig.adDailyLimit) || 25;
@@ -3253,7 +3314,6 @@
       document.getElementById("arenaOddDesc").textContent = `Spot the different icon fast! • +${arenaCoins} Coins & +5 XP`;
       document.getElementById("arenaColorDesc").textContent = `Tap the ink color, not the word! • +${arenaCoins} Coins & +5 XP`;
 
-      // 5. Store Stock Controls
       document.querySelectorAll(".redeem-btn-upi").forEach(btn => {
         if (hubConfig.stockUpi === false) {
           btn.textContent = "Out of Stock";
@@ -3289,10 +3349,8 @@
         }
       });
 
-      // 6. Render Custom Hub Cards on Home + Admin List
       renderCustomHubCards();
 
-      // 7. Welcome Popup (Once per session if enabled)
       if (hubConfig.popupEnabled && !sessionStorage.getItem("sd_hub_popup_shown")) {
         document.getElementById("wpTitleText").textContent = hubConfig.popupTitle || "SkillDrop Update";
         document.getElementById("wpBodyText").textContent = hubConfig.popupBody || "";
@@ -3541,6 +3599,24 @@
         ? `Welcome, ${userData.name}`
         : "Guest Mode • Login to Save Coins";
 
+      // 5-Friends Invite Task Lock Banner Display
+      const reqInv = Number(hubConfig.invitesForTasks) || 0;
+      const curInv = Number(userData.refCount) || 0;
+      const lockBanner = document.getElementById("inviteTaskLockBanner");
+      if (lockBanner) {
+        if (!isOwner && reqInv > 0 && curInv < reqInv) {
+          lockBanner.style.display = "block";
+          const freeTrialCap = Number(hubConfig.freeTrialPlays) || 0;
+          const freeLeft = Math.max(0, freeTrialCap - (Number(userData.gamesPlayedTotal) || 0));
+          document.getElementById("inviteLockTitle").textContent = `🔒 Unlock All Tasks: Invite ${reqInv} Friends (${curInv} / ${reqInv})`;
+          document.getElementById("inviteLockSub").textContent = freeLeft > 0
+            ? `${freeLeft} free trial plays left! Invite ${reqInv} friends to keep all daily tasks & ads unlocked.`
+            : `Free trial ended! Invite ${reqInv - curInv} more friend(s) to unlock all daily tasks & ads.`;
+        } else {
+          lockBanner.style.display = "none";
+        }
+      }
+
       const uidStr = userData.uniqueId || "GUEST";
       document.getElementById("heroUserIdPill").textContent = `ID: ${uidStr} • Copy`;
       document.getElementById("profUidBadge").textContent = `ID: ${uidStr} • Tap to open profile`;
@@ -3558,7 +3634,6 @@
       document.getElementById("nextLvlLabel").textContent = nextLvlObj ? `Next: Level ${nextLvlObj.lvl} (${nextLvlObj.name})` : "Max Legend Rank";
       document.getElementById("xpFillBar").style.width = `${pct}%`;
 
-      // Monthly Season Trophy UI
       document.getElementById("seasonMonthTag").textContent = `🏆 ${getISTMonthLabel()} SEASON TROPHY`;
       const sStars = userData.seasonMonth === curMonth ? (Number(userData.seasonStars) || 0) : 0;
       const sClaimed = userData.seasonMonth === curMonth && !!userData.seasonClaimed;
@@ -3593,7 +3668,6 @@
       document.getElementById("smMemPill").className = `s-mission-pill ${memDone ? 'done' : ''}`;
       document.getElementById("smMemStat").textContent = memDone ? "2/2 ✅" : `${memWins}/2 (+1★)`;
 
-      // Profile Season Badges
       const badges = Array.isArray(userData.seasonBadges) ? userData.seasonBadges : [];
       const badgeContainer = document.getElementById("profileBadgesContainer");
       if (badges.length > 0) {
@@ -3614,7 +3688,6 @@
         flBanner.innerHTML = `✅ <strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
 
-      // Daily 5-Task Combo Claim Button
       const comboCount = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
       const comboClaimed = userData.comboDate === today && !!userData.comboClaimedToday;
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
@@ -3696,11 +3769,17 @@
       b.disabled = true;
     }
 
+    // LOG PASSBOOK WITH FULL DATE & TIME
     async function logPassbook(title, deltaLabel) {
       if (!currentUser) return;
+      const nowTs = Date.now();
+      const dateTimeStr = formatDateTimeIN(nowTs);
       try {
         await addDoc(collection(db, "users", currentUser.uid, "history"), {
-          title, coins: deltaLabel, ts: Date.now()
+          title,
+          coins: deltaLabel,
+          dateTime: dateTimeStr,
+          ts: nowTs
         });
       } catch (e) {}
     }
@@ -3787,6 +3866,11 @@
       renderUI();
       if (coinsToAdd > 0) playCoinSound();
 
+      // Update Anti-Spam Real Activity Ticker
+      if (coinsToAdd > 0) {
+        pushRealTickerEvent(`⚡ ${userData.name} earned +${coinsToAdd} 🪙 (${reasonLabel})`);
+      }
+
       try {
         await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
         await logPassbook(reasonLabel, coinsToAdd > 0 ? `+${coinsToAdd} 🪙 (+${xpToAdd} XP)` : `+${xpToAdd} XP`);
@@ -3804,6 +3888,13 @@
             await updateDoc(doc(db, "users", docSnap.id), {
               refCount: increment(1), refCoins: increment(bonus), coins: increment(bonus), xp: increment(50)
             });
+            await addDoc(collection(db, "users", docSnap.id, "history"), {
+              title: `Referral Bonus (${userData.name})`,
+              coins: `+${bonus} 🪙 (+50 XP)`,
+              dateTime: formatDateTimeIN(Date.now()),
+              ts: Date.now()
+            });
+            pushRealTickerEvent(`🤝 ${d.name} unlocked +${bonus} 🪙 Referral Bonus!`);
           });
         } else if (userData.referredBy && userData.refRewarded && coinsToAdd >= 10) {
           const commCoins = Math.max(1, Math.floor(coinsToAdd * 0.10));
@@ -3837,6 +3928,7 @@
 
     window.claimDailyCombo = async () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
       const count = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
       if (count < 5) return showToast("Complete 5 tasks/games first!");
@@ -3853,10 +3945,11 @@
       await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // WATCH AD: LIVE LIMIT & CUT TIMER FROM MASTER CONTROL HUB
+    // WATCH AD WITH 5-FRIENDS TASK LOCK CHECK
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
       const adLimitVal = Number(hubConfig.adDailyLimit) || 25;
       const adCutVal = Number(hubConfig.adCutSec) || 12;
@@ -3941,10 +4034,11 @@
       }, 1000);
     };
 
-    // SCRATCH CARD (+3 XP)
+    // SCRATCH CARD
     let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
       const used = userData.scratchDate === today ? (Number(userData.scratchCountToday) || 0) : 0;
       if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
@@ -4017,12 +4111,13 @@
       });
     }
 
-    // SPIN WHEEL (+3 XP)
+    // SPIN WHEEL
     let isSpinning = false, currentWheelAngle = 0;
     const WHEEL_SLICES = [2, 5, 10, 15, 25, 50];
 
     window.openSpinModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
       const used = userData.spinDate === today ? (Number(userData.spinCountToday) || 0) : 0;
       document.getElementById("modalSpinSub").textContent = `Free Spins Left Today: ${Math.max(0, 5 - used)} / 5 (+3 XP)`;
@@ -4058,12 +4153,13 @@
       }, 3300);
     };
 
-    // 1v1 SPEED MATH DUAL — 5 ZORO-STYLE MATH MODES
+    // 1v1 SPEED MATH DUAL
     let mYouPts = 0, mBotPts = 0, mTimeLeft = 40, mMathInt, mBotInt;
     let mCurrentAns = 0, mUserInput = "";
 
     window.openMatiksMathModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       clearInterval(mMathInt); clearInterval(mBotInt);
       mYouPts = 0; mBotPts = 0; mTimeLeft = 40;
       const rivals = ["Zoro_Math", "Sero", "Rohan_07", "SimranK", "Kabir_X"];
@@ -4181,6 +4277,7 @@
 
     window.openMemoryGridModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       memRound = 1;
       document.getElementById("memLvlDisplay").textContent = userData.level;
       document.getElementById("memPtsDisplay").textContent = "0";
@@ -4261,6 +4358,7 @@
 
     window.openOddOneOutModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       oddScore = 0;
       let sec = 15;
       document.getElementById("oddScoreVal").textContent = "0";
@@ -4323,6 +4421,7 @@
 
     window.openColorReflexModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       colorScore = 0;
       let sec = 15;
       document.getElementById("colorScoreVal").textContent = "0";
@@ -4377,6 +4476,7 @@
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
       const used = userData.rushDate === today ? (Number(userData.rushCountToday) || 0) : 0;
       if (used >= 3) return showToast("Aaj ke 3 Speed Rush khatam ho gaye!");
@@ -4423,6 +4523,7 @@
 
     window.openQuizModal = () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       document.getElementById("quizAvailableRoundsBadge").textContent = `${getTotalQuizRoundsLeft()} Rounds Left`;
       document.getElementById("quizModeStep").style.display = "block";
       document.getElementById("quizPlayStep").style.display = "none";
@@ -4578,6 +4679,7 @@
 
     window.claimHourlyBox = async () => {
       if (!currentUser) return openModal("modal-auth");
+      if (!canAccessTasksNow()) return;
       const now = Date.now();
       const diffMins = Math.floor((now - (userData.lastHourlyTs || 0)) / 60000);
       if (diffMins < 60) return showToast(`Agla box ${60 - diffMins} minute baad khulega!`);
@@ -4881,7 +4983,6 @@
       }
     };
 
-    // REDEEM WITH LIVE 7-DAY SECURITY COOLDOWN
     window.openRedeemModal = (title, coinsCost) => {
       if (!currentUser) return openModal("modal-auth");
       const cooldownDays = Number(hubConfig.payoutCooldownDays) || 7;
@@ -4943,29 +5044,30 @@
                 ${r.status === 'approved' ? 'APPROVED ✅' : 'PENDING ⏳'}
               </span>
             </div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">To: ${r.target} • -${Number(r.coins).toLocaleString()} 🪙</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">To: ${r.target} • -${Number(r.coins).toLocaleString()} 🪙 • ${formatDateTimeIN(r.ts)}</div>
             ${r.voucherCode ? `<div style="background:var(--emerald-light);padding:5px 8px;border-radius:7px;margin-top:5px;color:var(--emerald);font-weight:800;">🎟️ Code: ${r.voucherCode}</div>` : ''}
           </div>
         `).join("");
       } catch (e) {}
     }
 
+    // LOAD USER PASSBOOK WITH FULL DATE & TIME
     async function loadPassbook() {
       if (!currentUser) return;
       const box = document.getElementById("passbookList");
       try {
-        const snap = await getDocs(query(collection(db, "users", currentUser.uid, "history"), limit(30)));
+        const snap = await getDocs(query(collection(db, "users", currentUser.uid, "history"), limit(40)));
         if (snap.empty) return;
         const list = [];
         snap.forEach(d => list.push(d.data()));
         list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
         box.innerHTML = list.map(item => {
           const isPlus = String(item.coins).startsWith("+");
-          const timeStr = item.ts ? new Date(item.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "";
+          const dtStr = item.dateTime || formatDateTimeIN(item.ts);
           return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 2px;border-bottom:1px solid var(--border-subtle);text-align:left;">
             <div>
               <div style="font-weight:700;color:var(--text-main);">${item.title}</div>
-              <div style="font-size:10px;color:var(--text-muted);">${timeStr}</div>
+              <div style="font-size:10px;color:var(--text-muted);">${dtStr}</div>
             </div>
             <strong style="color:${isPlus ? 'var(--emerald)' : '#DC2626'};">${item.coins}</strong>
           </div>`;
@@ -5189,13 +5291,14 @@
       const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 
       setVal("hubSmartlinkInput", hubConfig.smartlinkUrl || SMARTLINK_URL);
+      setVal("hubInvitesForTasksInput", hubConfig.invitesForTasks ?? 5);
+      setVal("hubFreeTrialPlaysInput", hubConfig.freeTrialPlays ?? 3);
       setVal("hubAdCoinsInput", hubConfig.adCoins || 5);
       setVal("hubAdLimitInput", hubConfig.adDailyLimit || 25);
       setVal("hubAdCutInput", hubConfig.adCutSec || 12);
       setVal("hubArenaCoinsInput", hubConfig.arenaWinCoins || 5);
       setVal("hubSeasonStarsInput", hubConfig.seasonTargetStars || 45);
       setVal("hubCooldownDaysInput", hubConfig.payoutCooldownDays || 7);
-      setVal("hubTickerInput", hubConfig.tickerText || "");
       setVal("admNoticeInput", hubConfig.notice || "");
       setChk("hubHappyHourChk", hubConfig.happyHour);
       setChk("hubPopupEnabledChk", hubConfig.popupEnabled);
@@ -5227,13 +5330,14 @@
     window.adminSaveMasterHubConfig = async () => {
       const updated = {
         smartlinkUrl: document.getElementById("hubSmartlinkInput").value.trim() || SMARTLINK_URL,
+        invitesForTasks: Number(document.getElementById("hubInvitesForTasksInput").value) || 0,
+        freeTrialPlays: Number(document.getElementById("hubFreeTrialPlaysInput").value) || 0,
         adCoins: Number(document.getElementById("hubAdCoinsInput").value) || 5,
         adDailyLimit: Number(document.getElementById("hubAdLimitInput").value) || 25,
         adCutSec: Number(document.getElementById("hubAdCutInput").value) || 12,
         arenaWinCoins: Number(document.getElementById("hubArenaCoinsInput").value) || 5,
         seasonTargetStars: Number(document.getElementById("hubSeasonStarsInput").value) || 45,
         payoutCooldownDays: Number(document.getElementById("hubCooldownDaysInput").value) || 7,
-        tickerText: document.getElementById("hubTickerInput").value.trim(),
         notice: document.getElementById("admNoticeInput").value.trim() || hubConfig.notice,
         happyHour: document.getElementById("hubHappyHourChk").checked,
         popupEnabled: document.getElementById("hubPopupEnabledChk").checked,
@@ -5353,7 +5457,7 @@
         coins: increment(workerCoins), xp: increment(150), gigsCompleted: increment(1)
       });
       await addDoc(collection(db, "users", workerUid, "history"), {
-        title: `Freelance Completed: ${title}`, coins: `+${workerCoins.toLocaleString()} 🪙`, ts: Date.now()
+        title: `Freelance Completed: ${title}`, coins: `+${workerCoins.toLocaleString()} 🪙`, dateTime: formatDateTimeIN(Date.now()), ts: Date.now()
       });
       founderVaultCoins += commCoins;
       await setDoc(doc(db, "config", "appSettings"), { founderVaultCoins: increment(commCoins) }, { merge: true });
@@ -5395,30 +5499,120 @@
       loadLiveApprovedTicker();
     };
 
+    // FULL USER PROFILE + COMPLETE DATE-TIME COIN HISTORY VIEWER
     window.adminSearchUserById = async () => {
-      const searchId = document.getElementById("admSearchUidInput").value.trim().toUpperCase();
+      const rawQuery = document.getElementById("admSearchUidInput").value.trim();
       const resBox = document.getElementById("admSearchResultBox");
-      if (!searchId) return;
-      resBox.textContent = "Searching...";
+      if (!rawQuery) return;
+      resBox.innerHTML = `<div style="padding:10px;color:var(--text-muted);">🔍 Searching user profile & coin ledger...</div>`;
+
       try {
-        const uSnap = await getDocs(query(collection(db, "users"), where("uniqueId", "==", searchId), limit(1)));
-        if (uSnap.empty) { resBox.textContent = `No user found with ID ${searchId}`; return; }
+        const searchUpper = rawQuery.toUpperCase();
+        const searchLower = rawQuery.toLowerCase();
+        const allUsersSnap = await getDocs(collection(db, "users"));
         let uInfo = null, docId = "";
-        uSnap.forEach(d => { uInfo = d.data(); docId = d.id; });
-        resBox.innerHTML = `<div style="background:var(--bg-soft);padding:10px;border-radius:10px;">
-          <strong>👤 ${uInfo.name} (${uInfo.uniqueId})</strong><br/>
-          Level ${uInfo.level || 1} • XP: ${uInfo.xp || 0} • Coins: <strong>${uInfo.coins} 🪙</strong> • Status: ${uInfo.banned ? '🚫 BANNED' : '✅ Active'}
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px;">
-            <button class="btn btn-primary" style="padding:5px;font-size:10px;" onclick="adminAdjustUser('${docId}', 50)">+50 🪙</button>
-            <button class="btn btn-gold" style="padding:5px;font-size:10px;" onclick="adminAdjustUser('${docId}', -50)">-50 🪙</button>
-            <button class="btn btn-danger" style="padding:5px;font-size:10px;" onclick="adminToggleBanUser('${docId}', ${!!uInfo.banned})">${uInfo.banned ? 'Unban' : 'Ban'}</button>
-          </div>
-        </div>`;
-      } catch (e) { resBox.textContent = "Error searching user."; }
+
+        allUsersSnap.forEach(d => {
+          const data = d.data();
+          if (
+            (data.uniqueId || "").toUpperCase() === searchUpper ||
+            (data.email || "").toLowerCase() === searchLower ||
+            (data.name || "").toLowerCase().includes(searchLower)
+          ) {
+            uInfo = data;
+            docId = d.id;
+          }
+        });
+
+        if (!uInfo) {
+          resBox.innerHTML = `<div style="padding:10px;color:var(--danger);font-weight:700;">❌ Koi user nahi milya: "${rawQuery}"</div>`;
+          return;
+        }
+
+        const histSnap = await getDocs(query(collection(db, "users", docId, "history"), limit(50)));
+        const histList = [];
+        histSnap.forEach(h => histList.push(h.data()));
+        histList.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        const paySnap = await getDocs(query(collection(db, "payouts"), where("uid", "==", docId), limit(20)));
+        const payList = [];
+        paySnap.forEach(p => payList.push(p.data()));
+        payList.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        const lastPayStr = uInfo.lastPayoutTs ? formatDateTimeIN(uInfo.lastPayoutTs) : "Never";
+
+        const historyRowsHtml = histList.length > 0
+          ? histList.map(h => {
+              const isPlus = String(h.coins).startsWith("+");
+              const dt = h.dateTime || formatDateTimeIN(h.ts);
+              return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px solid var(--border-subtle);font-size:11px;">
+                <div>
+                  <div style="font-weight:700;color:var(--text-main);">${h.title}</div>
+                  <div style="font-size:9.5px;color:var(--text-muted);">${dt}</div>
+                </div>
+                <strong style="color:${isPlus ? 'var(--emerald)' : 'var(--danger)'};">${h.coins}</strong>
+              </div>`;
+            }).join("")
+          : `<div style="font-size:11px;color:var(--text-muted);padding:8px;">Koi coin history record nahi hai.</div>`;
+
+        const payoutRowsHtml = payList.length > 0
+          ? payList.map(p => `<div style="padding:5px 4px;border-bottom:1px solid var(--border-subtle);font-size:11px;display:flex;justify-content:space-between;">
+              <span>${p.item} (${p.target})</span>
+              <strong style="color:${p.status === 'approved' ? 'var(--emerald)' : '#B45309'};">${p.status.toUpperCase()}</strong>
+            </div>`).join("")
+          : `<div style="font-size:11px;color:var(--text-muted);padding:6px;">Koi payout request nahi hai.</div>`;
+
+        resBox.innerHTML = `
+          <div style="background:var(--bg-soft);padding:12px;border-radius:14px;border:1px solid var(--border-strong);margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div>
+                <strong style="font-size:14px;color:var(--text-main);">${uInfo.avatar || "🚀"} ${uInfo.name} (${uInfo.uniqueId})</strong>
+                <div style="font-size:10.5px;color:var(--text-muted);">${uInfo.email || "No email"} • Ref: <strong>${uInfo.refCode || "-"}</strong></div>
+              </div>
+              <span style="padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;background:${uInfo.banned ? '#FEE2E2' : '#DCFCE7'};color:${uInfo.banned ? '#DC2626' : '#15803D'};">
+                ${uInfo.banned ? '🚫 BANNED' : '✅ ACTIVE'}
+              </span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg-card);padding:8px;border-radius:10px;text-align:center;margin:8px 0;font-size:11px;">
+              <div><strong style="color:var(--emerald);font-size:13px;">${uInfo.coins || 0} 🪙</strong><br/><span style="color:var(--text-muted);font-size:9.5px;">Balance (₹${((uInfo.coins || 0)/100).toFixed(2)})</span></div>
+              <div><strong style="font-size:13px;">Lvl ${uInfo.level || 1}</strong><br/><span style="color:var(--text-muted);font-size:9.5px;">${(uInfo.xp || 0).toLocaleString()} XP</span></div>
+              <div><strong style="font-size:13px;">${uInfo.arenaWins || 0} Wins</strong><br/><span style="color:var(--text-muted);font-size:9.5px;">Ads Today: ${uInfo.watchCountToday || 0}</span></div>
+            </div>
+
+            <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:8px;">
+              🤝 Referred By: <strong>${uInfo.referredBy || "Direct"}</strong> • Team: <strong>${uInfo.refCount || 0}</strong> • Last Payout: <strong>${lastPayStr}</strong>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;">
+              <button class="btn btn-primary" style="padding:6px;font-size:10.5px;" onclick="adminAdjustUser('${docId}', 50)">+50 🪙</button>
+              <button class="btn btn-gold" style="padding:6px;font-size:10.5px;" onclick="adminAdjustUser('${docId}', -50)">-50 🪙</button>
+              <button class="btn btn-danger" style="padding:6px;font-size:10.5px;" onclick="adminToggleBanUser('${docId}', ${!!uInfo.banned})">${uInfo.banned ? 'Unban' : 'Ban User'}</button>
+            </div>
+
+            <div style="background:var(--bg-card);border-radius:10px;padding:8px;margin-bottom:8px;">
+              <div style="font-size:11px;font-weight:800;color:var(--emerald);margin-bottom:4px;">💸 Withdrawal History (${payList.length})</div>
+              <div style="max-height:110px;overflow-y:auto;">${payoutRowsHtml}</div>
+            </div>
+
+            <div style="background:var(--bg-card);border-radius:10px;padding:8px;">
+              <div style="font-size:11px;font-weight:800;color:var(--emerald);margin-bottom:4px;">📒 Full Coin History & Date/Time (${histList.length})</div>
+              <div style="max-height:190px;overflow-y:auto;">${historyRowsHtml}</div>
+            </div>
+          </div>`;
+      } catch (e) {
+        resBox.innerHTML = `<div style="color:var(--danger);font-size:11px;">Error loading user history: ${e.message}</div>`;
+      }
     };
 
     window.adminAdjustUser = async (docId, delta) => {
       await updateDoc(doc(db, "users", docId), { coins: increment(delta) });
+      await addDoc(collection(db, "users", docId, "history"), {
+        title: "Admin Adjustment",
+        coins: `${delta > 0 ? '+' + delta : delta} 🪙`,
+        dateTime: formatDateTimeIN(Date.now()),
+        ts: Date.now()
+      });
       showToast(`User Coins updated (${delta > 0 ? '+' + delta : delta})!`);
       adminSearchUserById();
     };
