@@ -224,12 +224,12 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 35px;
+      height: 35px;
       border-radius: 11px;
       background: var(--bg-soft);
       border: 1px solid var(--border-subtle);
@@ -429,6 +429,98 @@
       font-size: 10.5px;
       color: #A7F3D0;
       font-weight: 600;
+    }
+
+    /* DAILY CONTESTS (EARN RACE & INVITE RACE) STYLES */
+    .contest-hero-card {
+      border-radius: 20px;
+      padding: 15px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+    }
+
+    .contest-earn-bg {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 55%, #DC2626 100%);
+    }
+
+    .contest-invite-bg {
+      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 55%, #4F46E5 100%);
+    }
+
+    .contest-top-pills {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .contest-badge-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .contest-stats-strip {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 8px 12px;
+      border-radius: 13px;
+    }
+
+    .contest-stats-strip div strong {
+      display: block;
+      font-size: 14px;
+      color: #FEF3C7;
+    }
+
+    .contest-stats-strip div span {
+      font-size: 9.5px;
+      opacity: 0.85;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+      align-items: end;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .podium-col {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .podium-col.first {
+      background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+      border-color: #F59E0B;
+      padding: 14px 6px;
+      color: #78350F;
+    }
+
+    .ladder-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .invite-lock-banner {
@@ -1299,7 +1391,7 @@
     <div class="ticker-bar" id="topTickerWrap">
       <span>⚡</span>
       <div class="ticker-text" id="liveTickerText">
-        ✅ Lovepreet Singh redeemed ₹10 UPI • 🔥 Daily Tasks & Referrals Live • 1,000 Coins = ₹10 Instant UPI!
+        ✅ Lovepreet Singh redeemed ₹10 UPI • 🔥 Daily Tasks & Contests Live • 1,000 Coins = ₹10 Instant UPI!
       </div>
     </div>
 
@@ -1322,14 +1414,17 @@
       </div>
 
       <div class="header-actions">
+        <button class="btn btn-gold" style="padding: 6px 9px; font-size: 11px;" onclick="openContestsHub()" title="Daily Contests">
+          🏆 Races
+        </button>
         <button class="icon-btn" onclick="openModal('modal-rules')" title="Rules & FAQ">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
         <button class="icon-btn" onclick="openModal('modal-notif')" title="Announcements">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="notif-dot"></span>
         </button>
-        <button id="guestLoginTopBtn" class="btn btn-primary" style="padding: 7px 12px; font-size: 11.5px;" onclick="openModal('modal-auth')">Login</button>
+        <button id="guestLoginTopBtn" class="btn btn-primary" style="padding: 7px 11px; font-size: 11.5px;" onclick="openModal('modal-auth')">Login</button>
       </div>
     </header>
 
@@ -1340,11 +1435,11 @@
         <button style="background:none;border:none;color:#B45309;font-size:11px;font-weight:700;cursor:pointer;" onclick="openModal('modal-rules')">Rules →</button>
       </div>
       <div class="notice-body" id="importantNoticeText">
-        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!
+        <strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Daily Contests!
       </div>
     </section>
 
-    <!-- DIRECT ADSTERRA BANNER 320x50 (NO SANDBOX BLOCK) -->
+    <!-- CLEAN ADSTERRA BANNER 320x50 -->
     <div class="ad-wrapper" id="adSlotTopBanner">
       <span class="ad-tag">Sponsored Partner</span>
       <div class="ad-slot-box">
@@ -1396,12 +1491,29 @@
         </div>
       </section>
 
-      <!-- 5-FRIENDS INVITE TASK UNLOCK PROGRESS CARD -->
+      <!-- DAILY EARNING & REFERRAL CONTESTS BANNER -->
+      <div class="card" style="background: linear-gradient(135deg, #FFF7ED, #F3E8FF); border-color: #FDBA74; cursor: pointer;" onclick="openContestsHub()">
+        <div class="task-row">
+          <div class="task-left">
+            <div class="social-icon-box" style="background: #F97316; color: #FFFFFF; font-size: 20px;">🏆</div>
+            <div class="task-info">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <h4 style="color:#9A3412;">Daily Earn & Invite Races</h4>
+                <span style="background:#DC2626;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;">LIVE</span>
+              </div>
+              <p style="color:#7C2D12;">Top 100 players win up to <strong>+150 Coins</strong> daily!</p>
+            </div>
+          </div>
+          <button class="btn btn-gold" style="padding: 8px 12px;">Join Race →</button>
+        </div>
+      </div>
+
+      <!-- INVITE TASK UNLOCK PROGRESS CARD -->
       <div id="inviteTaskLockBanner" class="invite-lock-banner" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
-            <div style="font-size:12.5px;font-weight:800;color:#92400E;" id="inviteLockTitle">🔒 Unlock All Tasks: Invite 5 Friends (0 / 5)</div>
-            <p style="font-size:11px;color:#78350F;margin-top:2px;" id="inviteLockSub">3 Free Trial plays complete! Invite 5 friends to unlock unlimited daily tasks & ads.</p>
+            <div style="font-size:12.5px;font-weight:800;color:#92400E;" id="inviteLockTitle">🔒 Unlock All Tasks: Invite Friends (0 / 3)</div>
+            <p style="font-size:11px;color:#78350F;margin-top:2px;" id="inviteLockSub">Free trial plays complete! Invite friends to unlock unlimited daily tasks & ads.</p>
           </div>
           <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="shareRefLink()">📲 Invite</button>
         </div>
@@ -1578,7 +1690,7 @@
         </div>
       </div>
 
-      <!-- DIRECT ADSTERRA NATIVE BANNER (NO SANDBOX BLOCK) -->
+      <!-- CLEAN ADSTERRA NATIVE BANNER -->
       <div class="ad-wrapper" id="adSlotHomeNative">
         <span class="ad-tag">Featured Partner Offer</span>
         <div class="ad-slot-box" style="min-height:90px;display:block;">
@@ -1747,7 +1859,6 @@
           </div>
         </div>
 
-        <!-- ARENA SPONSORED PARTNER CARD -->
         <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
           <span class="ad-tag" style="margin-bottom:2px;">Sponsored Arena Partner</span>
           <div style="font-size:12px;font-weight:800;color:var(--emerald);">🔥 Claim Bonus Partner Rewards & Offers ↗</div>
@@ -1967,7 +2078,6 @@
         Apni <strong>Coin Earning & Transaction History</strong> dekhne ke liye <strong>Profile → Coin | Transaction</strong> tab kholein!
       </div>
 
-      <!-- WALLET SPONSORED PARTNER CARD -->
       <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
         <span class="ad-tag" style="margin-bottom:2px;">Sponsored Wallet Offer</span>
         <div style="font-size:12px;font-weight:800;color:var(--emerald);">🎁 Earn Extra Bonus Coins on Partner Page ↗</div>
@@ -2171,6 +2281,109 @@
     </button>
   </nav>
 
+  <!-- ========================================================================= -->
+  <!-- MODAL: DAILY CONTESTS HUB (EARN RACE & INVITE RACE - CASHBOO STYLE)      -->
+  <!-- ========================================================================= -->
+  <div id="modal-contests" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:17px;">🏆 Daily Contests Hub</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('modal-contests')">✕</button>
+      </div>
+
+      <!-- Contest Switcher -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="cSwitchEarnBtn" onclick="selectContestType('earn', this)">🔥 Earn Race</button>
+        <button class="sub-tab-btn" id="cSwitchInviteBtn" onclick="selectContestType('invite', this)">🚀 Invite Race</button>
+      </div>
+
+      <!-- Contest Dynamic Banner -->
+      <div id="contestBannerCard" class="contest-hero-card contest-earn-bg">
+        <div class="contest-top-pills">
+          <span class="contest-badge-pill" id="contestTagLabel">EARN RACE • LIVE</span>
+          <span class="contest-badge-pill" id="contestTimerPill">⏱ --:--:--</span>
+        </div>
+        <h3 id="contestTitleHeading" style="font-size:18px;font-weight:800;">Daily Earning Contest</h3>
+        <p id="contestSubHeading" style="font-size:11.5px;opacity:0.92;margin-top:2px;">Earn the most Coins today and win big!</p>
+        <div class="contest-stats-strip">
+          <div>
+            <span>PRIZE POOL</span>
+            <strong>🪙 1,000</strong>
+          </div>
+          <div>
+            <span>1ST PRIZE</span>
+            <strong>🪙 150</strong>
+          </div>
+          <div>
+            <span>PLAYING</span>
+            <strong id="contestPlayingCount">12</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Sub-Tabs: My Race / Standings / Prizes & Rules -->
+      <div class="sub-tabs" style="background:#E2E8F0;">
+        <button class="sub-tab-btn active" id="cTabMyRaceBtn" onclick="switchContestInnerTab('myrace', this)">My race</button>
+        <button class="sub-tab-btn" id="cTabStandingsBtn" onclick="switchContestInnerTab('standings', this)">Standings</button>
+        <button class="sub-tab-btn" id="cTabPrizesBtn" onclick="switchContestInnerTab('prizes', this)">Prizes & rules</button>
+      </div>
+
+      <!-- INNER TAB 1: MY RACE -->
+      <div id="contest-inner-myrace">
+        <div class="card" style="display:flex;align-items:center;gap:12px;">
+          <div id="myContestRankCircle" style="width:54px;height:54px;border-radius:50%;background:var(--emerald);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">
+            <span style="font-size:8px;opacity:0.85;">RANK</span>
+            <span style="font-size:16px;" id="myContestRankText">—</span>
+          </div>
+          <div>
+            <h4 id="myContestStatusTitle" style="font-size:14px;">Not joined yet</h4>
+            <p id="myContestScoreText" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">0 Coins earned after joining</p>
+            <span class="reward-pill" id="myContestEstPrize">🪙 0 if ended now</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--bg-soft);">
+          <div style="font-size:12px;font-weight:800;color:var(--emerald);" id="myContestTargetHint">
+            🎯 Join contest & earn 10 Coins to get on the board!
+          </div>
+          <div style="width:100%;height:8px;background:#CBD5E1;border-radius:99px;overflow:hidden;margin-top:8px;">
+            <div id="myContestProgressBar" style="width:0%;height:100%;background:var(--emerald);transition:width 0.3s;"></div>
+          </div>
+        </div>
+
+        <button id="btnJoinOrClimbContest" class="btn btn-primary btn-full" onclick="handleContestActionBtn()">
+          🚀 Join Today's Contest Free
+        </button>
+      </div>
+
+      <!-- INNER TAB 2: STANDINGS -->
+      <div id="contest-inner-standings" style="display:none;">
+        <div id="contestPodiumBox" class="podium-grid"></div>
+        <div id="contestStandingsList" style="max-height:220px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- INNER TAB 3: PRIZES & RULES -->
+      <div id="contest-inner-prizes" style="display:none;">
+        <div class="card" style="padding:10px;">
+          <h4 style="font-size:13px;margin-bottom:8px;">🏆 Daily Prize Ladder</h4>
+          <div class="ladder-row" style="background:#FEF3C7;color:#92400E;"><span>🥇 Rank 1</span><span>🪙 150 Coins</span></div>
+          <div class="ladder-row"><span>🥈 Rank 2</span><span>🪙 100 Coins</span></div>
+          <div class="ladder-row"><span>🥉 Rank 3</span><span>🪙 75 Coins</span></div>
+          <div class="ladder-row"><span>🎖️ Rank 4 – 10</span><span>🪙 25 Coins</span></div>
+          <div class="ladder-row"><span>⭐ Rank 11 – 30</span><span>🪙 10 Coins</span></div>
+          <div class="ladder-row"><span>✨ Rank 31 – 100</span><span>🪙 5 Coins</span></div>
+        </div>
+
+        <div class="card" style="font-size:11.5px;line-height:1.5;color:var(--text-muted);">
+          <strong style="color:var(--text-main);">📜 How it works:</strong><br/>
+          1. Tap <strong>Join Contest</strong> every day to enter the live leaderboard.<br/>
+          2. Only Coins / Active Referrals earned <strong>after joining</strong> count towards your rank.<br/>
+          3. Contest resets automatically at <strong>12:00 AM IST</strong> daily.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: FULL CLICKABLE CREATOR PROFILE VIEW -->
   <div id="modal-full-profile" class="modal-backdrop">
     <div class="modal-box">
@@ -2267,7 +2480,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LONG SCRATCH CARD + SPONSORED PARTNER STRIP -->
+  <!-- MODAL: LONG SCRATCH CARD -->
   <div id="modal-scratch" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
@@ -2294,7 +2507,7 @@
     </div>
   </div>
 
-  <!-- MODAL: REAL SVG CASINO SPIN WHEEL + SPONSORED STRIP -->
+  <!-- MODAL: REAL SVG CASINO SPIN WHEEL -->
   <div id="modal-spin" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
@@ -2335,7 +2548,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LARGE 15-SECOND SPEED MATH RUSH + SPONSORED STRIP -->
+  <!-- MODAL: 15-SECOND SPEED MATH RUSH -->
   <div id="modal-rush" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2354,15 +2567,11 @@
       <div>
         <div id="rushOptsRow" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;"></div>
         <button class="btn btn-outline btn-full" onclick="closeModal('modal-rush')">Exit Rush</button>
-        <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
-          <div style="font-size:11px;font-weight:700;color:var(--emerald);">⚡ Explore Partner Rewards ↗</div>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: LARGE MIX MOOD QUIZ + SPONSORED STRIP -->
+  <!-- MODAL: MIX MOOD QUIZ (BALANCED REWARDS) -->
   <div id="modal-quiz" class="modal-backdrop">
     <div class="modal-box game-modal-large">
       <div id="quizModeStep" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
@@ -2377,19 +2586,19 @@
           <div class="diff-grid">
             <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
               <h5>🟢 Easy Mode</h5>
-              <span>+5 Coins / Right</span>
+              <span>+2 Coins / Right</span>
             </div>
             <div class="diff-card" style="border-color: #3B82F6;" onclick="startQuizWithMode('medium')">
               <h5>🔵 Medium Mode</h5>
-              <span>+10 Coins / Right</span>
+              <span>+5 Coins / Right</span>
             </div>
             <div class="diff-card" style="border-color: #F59E0B;" onclick="startQuizWithMode('hard')">
               <h5>🟠 Hard Mode</h5>
-              <span>+15 Coins / Right</span>
+              <span>+8 Coins / Right</span>
             </div>
             <div class="diff-card" style="border-color: #EF4444;" onclick="startQuizWithMode('ultra')">
               <h5>🔥 Ultra Hard</h5>
-              <span>+25 Coins / Right</span>
+              <span>+12 Coins / Right</span>
             </div>
           </div>
 
@@ -2397,15 +2606,10 @@
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div>
                 <strong style="font-size: 12.5px; color: #B45309;">🔓 Buy +15 Extra Rounds</strong>
-                <p style="font-size: 11px; color: var(--text-muted);">150 Coins kharch karke 15 rounds unlock karein!</p>
+                <p style="font-size: 11px; color: var(--text-muted);">300 Coins kharch karke 15 rounds unlock karein!</p>
               </div>
-              <button class="btn btn-gold" style="padding: 8px 13px; font-size: 12px;" onclick="buyQuiz15Pack()">150 🪙</button>
+              <button class="btn btn-gold" style="padding: 8px 13px; font-size: 12px;" onclick="buyQuiz15Pack()">300 🪙</button>
             </div>
-          </div>
-
-          <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-            <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
-            <div style="font-size:11.5px;font-weight:800;color:var(--emerald);">🎯 Unlock Partner Quiz Rewards ↗</div>
           </div>
         </div>
 
@@ -2424,7 +2628,7 @@
     </div>
   </div>
 
-  <!-- MODAL: LEVEL 1 TO LEVEL 8 (2,00,000+ XP) DETAILS -->
+  <!-- MODAL: LEVEL 1 TO LEVEL 8 -->
   <div id="modal-levels" class="modal-backdrop">
     <div class="modal-box">
       <h3 style="margin-bottom: 4px;">🏅 Level 1 to Level 8 (2,00,000+ XP)</h3>
@@ -2468,7 +2672,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: LARGE 1v1 SPEED MATH DUAL + SPONSORED STRIP -->
+  <!-- MODAL 1: 1v1 SPEED MATH DUAL -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div class="duel-scoreboard">
@@ -2509,22 +2713,14 @@
           <button class="m-key" onclick="mBackspace()">⌫</button>
         </div>
         <button class="btn btn-outline btn-full" onclick="closeMatiksMath()">Exit Match</button>
-        <div class="game-ad-strip" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Arena Partner</span>
-          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🔥 View Partner Offers ↗</div>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: LARGE MEMORY PATTERN GRID + SPONSORED STRIP -->
+  <!-- MODAL 2: MEMORY PATTERN GRID -->
   <div id="modal-memory-grid" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
-        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
-          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🧠 Claim Brain Arena Partner Bonus ↗</div>
-        </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
           <span class="reward-pill" style="margin: 0;">Level <span id="memLvlDisplay">1</span></span>
           <span class="reward-pill" style="margin: 0; background: #DBEAFE; color: #1D4ED8;">Rounds: <span id="memPtsDisplay">0</span></span>
@@ -2541,14 +2737,10 @@
     </div>
   </div>
 
-  <!-- MODAL 3: LARGE ODD ONE OUT + SPONSORED STRIP -->
+  <!-- MODAL 3: ODD ONE OUT -->
   <div id="modal-odd-one" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
-        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
-          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🔍 Tap for Partner Bonus Deals ↗</div>
-        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="oddScoreVal">0</span></span>
           <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="oddTimerVal">⏱ 15s</span>
@@ -2562,14 +2754,10 @@
     </div>
   </div>
 
-  <!-- MODAL 4: LARGE COLOR REFLEX STROOP + SPONSORED STRIP -->
+  <!-- MODAL 4: COLOR REFLEX STROOP -->
   <div id="modal-color-reflex" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
       <div>
-        <div class="game-ad-strip" style="margin-top:0;margin-bottom:10px;" onclick="window.open(SMARTLINK_URL, '_blank', 'noopener')">
-          <span class="ad-tag" style="margin-bottom:1px;">Sponsored Partner</span>
-          <div style="font-size:11px;font-weight:700;color:var(--emerald);">🎨 Claim Partner Rewards ↗</div>
-        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <span class="reward-pill" style="margin:0;font-size:12px;">Score: <span id="colorScoreVal">0</span></span>
           <span class="reward-pill" style="margin:0;background:#FEE2E2;color:#DC2626;font-size:12px;" id="colorTimerVal">⏱ 15s</span>
@@ -2703,12 +2891,12 @@
       <h3 style="margin-bottom: 10px;">🔔 Latest Announcements</h3>
       <div style="font-size: 12px; line-height: 1.5;">
         <div class="card" style="padding: 10px;">
-          <strong>🏆 Monthly Season Trophy Live:</strong><br/>
-          Roz ke 3 daily missions complete karke 45 Quest Stars jama karein aur Monthly Champion Badge + 150 Bonus Coins jeetein!
+          <strong>🏆 Daily Earn & Invite Races Live:</strong><br/>
+          Top bar mein "🏆 Races" par tap karein aur roz +150 Coins tak ke daily contest rewards jeetein!
         </div>
         <div class="card" style="padding: 10px;">
-          <strong>🤝 5-Friend Squad Unlock:</strong><br/>
-          3 free trial games/ads ke baad 5 dosto ko invite karke saare unlimited tasks & ads unlock karein!
+          <strong>🏆 Monthly Season Trophy Live:</strong><br/>
+          Roz ke 3 daily missions complete karke 45 Quest Stars jama karein aur Monthly Champion Badge + 150 Bonus Coins jeetein!
         </div>
       </div>
       <button class="btn btn-primary btn-full" onclick="closeModal('modal-notif')">Got It</button>
@@ -2721,7 +2909,7 @@
       <h3 style="margin-bottom: 10px;">📘 How SkillDrop Works & Rules</h3>
       <div style="font-size: 12px; line-height: 1.55; color: var(--text-main);">
         <p style="margin-bottom: 8px;"><strong>1. Conversion Rate:</strong><br/>1,000 Coins = ₹10 • 2,500 Coins = ₹25 • 5,000 Coins = ₹50 • 15,000 Coins = ₹150 UPI.</p>
-        <p style="margin-bottom: 8px;"><strong>2. Task Unlock & Arena Rules:</strong><br/>Har user ko 3 free trial games/ads milte hain; uske baad 5 active friends invite karne par saare daily tasks & ads unlock ho jaate hain.</p>
+        <p style="margin-bottom: 8px;"><strong>2. Daily Contests:</strong><br/>Join Earn Race & Invite Race daily before playing to rank in Top 100 and win bonus coins.</p>
         <p style="margin-bottom: 8px;"><strong>3. Payout Security:</strong><br/>Ek user hafte (7 din) mein ek hi payout request laga sakta hai.</p>
       </div>
       <button class="btn btn-primary btn-full" style="margin-top: 10px;" onclick="closeModal('modal-rules')">Close</button>
@@ -2856,7 +3044,7 @@
         <!-- TAB 3: ECONOMY, INVITE LOCK & ADSTERRA -->
         <div id="mhub-tab-economy" style="display:none;">
           <div class="card" style="font-size: 12px;">
-            <strong style="color:var(--emerald);">🪙 Live Coins, 5-Invite Task Lock & Adsterra:</strong>
+            <strong style="color:var(--emerald);">🪙 Live Coins, Invite Task Lock & Adsterra:</strong>
             <div class="field" style="margin-top:8px;">
               <label>Adsterra Smart Link URL (Watch Ad)</label>
               <input type="text" id="hubSmartlinkInput" />
@@ -2985,6 +3173,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       GoogleAuthProvider,
       signInWithPopup,
       signInWithRedirect,
@@ -3026,6 +3216,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
     const db = getFirestore(app);
 
     let currentUser = null;
@@ -3042,8 +3233,8 @@
       maintenance: false,
       maintMsg: "Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!",
       adminTapsRequired: 30,
-      invitesForTasks: 5,
-      freeTrialPlays: 3,
+      invitesForTasks: 2,
+      freeTrialPlays: 5,
       smartlinkUrl: "https://araplhn.org/4/5f76e3e768c3eed72e7e12846f21c18d",
       adCoins: 5,
       adDailyLimit: 25,
@@ -3052,7 +3243,7 @@
       seasonTargetStars: 45,
       payoutCooldownDays: 7,
       happyHour: false,
-      notice: "<strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Monthly Trophy Badges!",
+      notice: "<strong>1,000 Coins = ₹10</strong> • Reach <strong>Level 2 (3,000 XP)</strong> for Freelance Gigs, & climb to <strong>2,00,000 XP (Legend Rank)</strong> + Daily Contests!",
       popupEnabled: false,
       popupTitle: "🔥 SkillDrop Community & Offers!",
       popupBody: "Join our official Telegram @skill_drop07 for daily promo codes & live payment proofs!",
@@ -3202,7 +3393,7 @@
       if (currentISTDateCache && currentISTDateCache !== todayStr) {
         currentISTDateCache = todayStr;
         renderUI();
-        showToast("🕛 12:00 AM IST! All daily limits & missions refreshed!");
+        showToast("🕛 12:00 AM IST! All daily limits & contests refreshed!");
       }
       currentISTDateCache = todayStr;
 
@@ -3211,14 +3402,201 @@
       const m = minsLeftTotal % 60;
       const el = document.getElementById("istCountdownLabel");
       if (el) el.textContent = `Resets in ${h}h ${m}m`;
+      const cPill = document.getElementById("contestTimerPill");
+      if (cPill) cPill.textContent = `⏱ ${h}h ${m}m left`;
     }
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
 
+    // =========================================================================
+    // DAILY CONTESTS (EARN RACE & INVITE RACE) LOGIC
+    // =========================================================================
+    let activeContestType = "earn";
+    let myContestEntry = null;
+    let contestStandingsArr = [];
+
+    function getContestPrizeForRank(rank) {
+      if (rank === 1) return 150;
+      if (rank === 2) return 100;
+      if (rank === 3) return 75;
+      if (rank >= 4 && rank <= 10) return 25;
+      if (rank >= 11 && rank <= 30) return 10;
+      if (rank >= 31 && rank <= 100) return 5;
+      return 0;
+    }
+
+    window.openContestsHub = async () => {
+      openModal("modal-contests");
+      await loadContestData();
+    };
+
+    window.selectContestType = async (type, btnEl) => {
+      activeContestType = type;
+      document.querySelectorAll("#modal-contests > .modal-box > .sub-tabs .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const banner = document.getElementById("contestBannerCard");
+      const tag = document.getElementById("contestTagLabel");
+      const title = document.getElementById("contestTitleHeading");
+      const sub = document.getElementById("contestSubHeading");
+
+      if (type === "earn") {
+        banner.className = "contest-hero-card contest-earn-bg";
+        tag.textContent = "EARN RACE • LIVE";
+        title.textContent = "Daily Earning Contest";
+        sub.textContent = "Earn the most Coins today and win big!";
+      } else {
+        banner.className = "contest-hero-card contest-invite-bg";
+        tag.textContent = "INVITE RACE • LIVE";
+        title.textContent = "Daily Referral Contest";
+        sub.textContent = "Refer the most active friends today and win!";
+      }
+      await loadContestData();
+    };
+
+    window.switchContestInnerTab = (tabName, btnEl) => {
+      document.querySelectorAll("#modal-contests .sub-tabs:nth-of-type(2) .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("contest-inner-myrace").style.display = tabName === "myrace" ? "block" : "none";
+      document.getElementById("contest-inner-standings").style.display = tabName === "standings" ? "block" : "none";
+      document.getElementById("contest-inner-prizes").style.display = tabName === "prizes" ? "block" : "none";
+    };
+
+    async function loadContestData() {
+      const todayKey = `${getISTDateStr()}_${activeContestType}`;
+      try {
+        const snap = await getDocs(query(collection(db, "contests", todayKey, "entries"), limit(100)));
+        const list = [];
+        snap.forEach(d => list.push({ uid: d.id, ...d.data() }));
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+        contestStandingsArr = list;
+
+        document.getElementById("contestPlayingCount").textContent = Math.max(1, list.length);
+
+        myContestEntry = currentUser ? list.find(e => e.uid === currentUser.uid) : null;
+        const myIdx = currentUser ? list.findIndex(e => e.uid === currentUser.uid) : -1;
+        const minReq = activeContestType === "earn" ? 10 : 1;
+        const unitLabel = activeContestType === "earn" ? "Coins" : "Referrals";
+
+        const rankCircle = document.getElementById("myContestRankCircle");
+        const rankText = document.getElementById("myContestRankText");
+        const statusTitle = document.getElementById("myContestStatusTitle");
+        const scoreText = document.getElementById("myContestScoreText");
+        const estPrize = document.getElementById("myContestEstPrize");
+        const hintEl = document.getElementById("myContestTargetHint");
+        const barEl = document.getElementById("myContestProgressBar");
+        const actionBtn = document.getElementById("btnJoinOrClimbContest");
+
+        if (!myContestEntry) {
+          rankCircle.style.background = "#94A3B8";
+          rankText.textContent = "—";
+          statusTitle.textContent = "Not in race yet";
+          scoreText.textContent = `Tap Join below to start tracking today's ${unitLabel}`;
+          estPrize.textContent = "🪙 0 if ended now";
+          hintEl.textContent = `🎯 Join free & reach ${minReq} ${unitLabel} to qualify for prizes!`;
+          barEl.style.width = "0%";
+          actionBtn.textContent = "🚀 Join Today's Contest Free";
+          actionBtn.className = "btn btn-primary btn-full";
+        } else {
+          const sc = Number(myContestEntry.score) || 0;
+          const qualified = sc >= minReq;
+          const rankNum = qualified ? (myIdx + 1) : 0;
+          const prizeNow = qualified ? getContestPrizeForRank(rankNum) : 0;
+
+          rankCircle.style.background = qualified ? "var(--emerald)" : "#F59E0B";
+          rankText.textContent = qualified ? `#${rankNum}` : "—";
+          statusTitle.textContent = qualified ? `Rank #${rankNum} on Board!` : "Joined • Not on board yet";
+          scoreText.textContent = `${sc} ${unitLabel} scored after joining`;
+          estPrize.textContent = `🪙 ${prizeNow} CB if it ended now`;
+
+          const pct = Math.min(100, Math.round((sc / minReq) * 100));
+          barEl.style.width = `${pct}%`;
+          hintEl.textContent = qualified
+            ? `🔥 Keep climbing! Top 3 win 75–150 Coins tonight at 12:00 AM IST.`
+            : `🎯 ${minReq - sc} more ${unitLabel} needed to enter the prize board!`;
+
+          actionBtn.textContent = activeContestType === "earn" ? "⚡ Earn Coins to Climb" : "📲 Invite Friends to Climb";
+          actionBtn.className = "btn btn-gold btn-full";
+        }
+
+        // Render Standings Podium + List
+        const podiumBox = document.getElementById("contestPodiumBox");
+        const listBox = document.getElementById("contestStandingsList");
+        if (list.length === 0) {
+          podiumBox.innerHTML = "";
+          listBox.innerHTML = `<div class="card" style="text-align:center;font-size:12px;color:var(--text-muted);">No players scored yet — be the #1 Rank today!</div>`;
+        } else {
+          const p1 = list[0], p2 = list[1], p3 = list[2];
+          podiumBox.innerHTML = `
+            <div class="podium-col">
+              <div style="font-size:18px;">🥈</div>
+              <div style="font-size:11px;font-weight:800;margin-top:3px;">${p2 ? p2.name : "—"}</div>
+              <div style="font-size:10px;color:var(--text-muted);">${p2 ? p2.score + " " + unitLabel : "Open"}</div>
+              <div style="font-size:10.5px;font-weight:800;color:var(--emerald);margin-top:3px;">🪙 100</div>
+            </div>
+            <div class="podium-col first">
+              <div style="font-size:22px;">👑</div>
+              <div style="font-size:12px;font-weight:800;margin-top:3px;">${p1 ? p1.name : "—"}</div>
+              <div style="font-size:10.5px;font-weight:700;">${p1 ? p1.score + " " + unitLabel : "Open"}</div>
+              <div style="font-size:11px;font-weight:800;margin-top:4px;">🪙 150</div>
+            </div>
+            <div class="podium-col">
+              <div style="font-size:18px;">🥉</div>
+              <div style="font-size:11px;font-weight:800;margin-top:3px;">${p3 ? p3.name : "—"}</div>
+              <div style="font-size:10px;color:var(--text-muted);">${p3 ? p3.score + " " + unitLabel : "Open"}</div>
+              <div style="font-size:10.5px;font-weight:800;color:var(--emerald);margin-top:3px;">🪙 75</div>
+            </div>
+          `;
+
+          listBox.innerHTML = list.map((item, i) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid var(--border-subtle);font-size:12px;">
+              <span><strong>#${i + 1}</strong> ${item.avatar || "🚀"} ${item.name}</span>
+              <strong style="color:var(--emerald);">${item.score || 0} ${unitLabel}</strong>
+            </div>
+          `).join("");
+        }
+      } catch (e) {}
+    }
+
+    window.handleContestActionBtn = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      if (!myContestEntry) {
+        const todayKey = `${getISTDateStr()}_${activeContestType}`;
+        await setDoc(doc(db, "contests", todayKey, "entries", currentUser.uid), {
+          name: userData.name || "Creator",
+          avatar: userData.avatar || "🚀",
+          uniqueId: userData.uniqueId || "SD",
+          score: 0,
+          joinedTs: Date.now()
+        }, { merge: true });
+        showToast("🎉 Joined Today's Contest! Now play & climb the board!");
+        await loadContestData();
+      } else {
+        closeModal("modal-contests");
+        if (activeContestType === "earn") {
+          switchTab("view-arena", document.getElementById("navBtnArena"));
+        } else {
+          switchTab("view-refer", document.getElementById("navBtnRefer"));
+        }
+      }
+    };
+
+    async function incrementActiveContestScore(type, delta) {
+      if (!currentUser || delta <= 0) return;
+      try {
+        const todayKey = `${getISTDateStr()}_${type}`;
+        const entryRef = doc(db, "contests", todayKey, "entries", currentUser.uid);
+        const snap = await getDoc(entryRef);
+        if (snap.exists()) {
+          await updateDoc(entryRef, { score: increment(delta) });
+        }
+      } catch (e) {}
+    }
+
     let tickerItemsPool = [
       "✅ Lovepreet Singh redeemed ₹10 UPI",
-      "🔥 1,000 Coins = ₹10 Instant UPI",
-      "🤝 Invite 5 Friends to Unlock Unlimited Daily Tasks"
+      "🏆 Daily Earn & Invite Races Live",
+      "🔥 1,000 Coins = ₹10 Instant UPI"
     ];
 
     function refreshLiveTickerDisplay() {
@@ -3916,10 +4294,10 @@
       }
       Object.assign(userData, extraFields);
       renderUI();
-      if (coinsToAdd > 0) playCoinSound();
-
       if (coinsToAdd > 0) {
+        playCoinSound();
         pushRealTickerEvent(`⚡ ${userData.name} earned +${coinsToAdd} 🪙 (${reasonLabel})`);
+        incrementActiveContestScore("earn", coinsToAdd);
       }
 
       try {
@@ -3945,6 +4323,15 @@
               dateTime: formatDateTimeIN(Date.now()),
               ts: Date.now()
             });
+            // Increment Referrer's Daily Invite Race score if joined
+            try {
+              const invKey = `${getISTDateStr()}_invite`;
+              const invEntryRef = doc(db, "contests", invKey, "entries", docSnap.id);
+              const invEntrySnap = await getDoc(invEntryRef);
+              if (invEntrySnap.exists()) {
+                await updateDoc(invEntryRef, { score: increment(1) });
+              }
+            } catch (e) {}
             pushRealTickerEvent(`🤝 ${d.name} unlocked +${bonus} 🪙 Referral Bonus!`);
           });
         } else if (userData.referredBy && userData.refRewarded && coinsToAdd >= 10) {
@@ -3996,7 +4383,7 @@
       await awardReward(rewardCoins, 10, `Day ${nextDay} Check-In Streak`, null, { lastDailyDate: today, streakDay: nextDay });
     };
 
-    // WATCH AD WITH NEW SMART LINK
+    // WATCH AD WITH SMART LINK (ONLY WHEN CLICKED)
     let watchModalIv = null, watchReadyToClose = false;
     window.openWatchAdModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4568,9 +4955,9 @@
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // MIX MOOD QUIZ
+    // MIX MOOD QUIZ (BALANCED REWARDS: 2 / 5 / 8 / 12 & 300 EXTRA PACK)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
-    const MODE_REWARDS = { easy: 5, medium: 10, hard: 15, ultra: 25 };
+    const MODE_REWARDS = { easy: 2, medium: 5, hard: 8, ultra: 12 };
 
     window.openQuizModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4583,18 +4970,18 @@
 
     window.buyQuiz15Pack = async () => {
       if (!currentUser) return openModal("modal-auth");
-      if ((Number(userData.coins) || 0) < 150) return showToast("Need 150 Coins to buy +15 Quiz Rounds!");
-      userData.coins -= 150;
+      if ((Number(userData.coins) || 0) < 300) return showToast("Need 300 Coins to buy +15 Quiz Rounds!");
+      userData.coins -= 300;
       userData.extraQuizCredits = (Number(userData.extraQuizCredits) || 0) + 15;
       renderUI();
       document.getElementById("quizAvailableRoundsBadge").textContent = `${getTotalQuizRoundsLeft()} Rounds Left`;
       await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins, extraQuizCredits: userData.extraQuizCredits }, { merge: true });
-      await logPassbook("Bought +15 Mix Quiz Rounds", "-150 🪙");
+      await logPassbook("Bought +15 Mix Quiz Rounds", "-300 🪙");
       showToast("🎉 +15 Quiz Rounds Unlocked!");
     };
 
     window.startQuizWithMode = (mode) => {
-      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 150 Coins mein +15 Pack buy karein.");
+      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 300 Coins mein +15 Pack buy karein.");
       selectedQuizMode = mode;
       const seen = new Set(userData.seenQuizIds || []);
       let pool = QUIZ_BANK.filter(item => item.diff === mode && !seen.has(item.id));
@@ -4621,7 +5008,7 @@
     window.answerQuiz = async (chosenText, correctText, qId) => {
       userData.seenQuizIds = userData.seenQuizIds || [];
       if (!userData.seenQuizIds.includes(qId)) userData.seenQuizIds.push(qId);
-      const perQReward = MODE_REWARDS[selectedQuizMode] || 5;
+      const perQReward = MODE_REWARDS[selectedQuizMode] || 2;
       if (chosenText === correctText) { quizEarnedCoins += perQReward; showToast(`Sahi Jawab! +${perQReward} Coins`); }
       else showToast("Galat jawab!");
 
@@ -5341,8 +5728,8 @@
       const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 
       setVal("hubSmartlinkInput", hubConfig.smartlinkUrl || SMARTLINK_URL);
-      setVal("hubInvitesForTasksInput", hubConfig.invitesForTasks ?? 5);
-      setVal("hubFreeTrialPlaysInput", hubConfig.freeTrialPlays ?? 3);
+      setVal("hubInvitesForTasksInput", hubConfig.invitesForTasks ?? 2);
+      setVal("hubFreeTrialPlaysInput", hubConfig.freeTrialPlays ?? 5);
       setVal("hubAdCoinsInput", hubConfig.adCoins || 5);
       setVal("hubAdLimitInput", hubConfig.adDailyLimit || 25);
       setVal("hubAdCutInput", hubConfig.adCutSec || 12);
@@ -5692,8 +6079,5 @@
     loadLiveApprovedTicker();
     renderUI();
   </script>
-
-  <!-- Direct Adsterra Social Bar Script -->
-  <script data-cfasync="false" src="https://bauval.org/14/dd1aca7dc070e3db183ad6db7aa082f7"></script>
 </body>
 </html>
