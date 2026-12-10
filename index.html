@@ -309,6 +309,24 @@
       overflow: hidden;
     }
 
+    .modal-ad-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      text-align: center;
+    }
+
+    .modal-ad-frame {
+      width: 320px;
+      max-width: 100%;
+      height: 52px;
+      border: none;
+      margin: 0 auto;
+      display: block;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
     .ad-tag {
       font-size: 9px;
       text-transform: uppercase;
@@ -447,7 +465,16 @@
       font-weight: 600;
     }
 
-    /* STREAK JOURNEY MAP */
+    /* UNIVERSAL GAME COIN VAULT BANNER */
+    .game-vault-card {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 1.5px solid #F59E0B;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+
     .journey-strip {
       display: flex;
       justify-content: space-between;
@@ -490,7 +517,6 @@
       box-shadow: 0 3px 8px rgba(15, 81, 50, 0.25);
     }
 
-    /* DAILY CONTESTS */
     .contest-hero-card {
       border-radius: 20px;
       padding: 15px;
@@ -1234,15 +1260,6 @@
       box-shadow: var(--shadow-md);
     }
 
-    .ref-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
     .ref-link-row {
       display: flex;
       gap: 7px;
@@ -1625,6 +1642,23 @@
         </div>
       </section>
 
+      <!-- UNIVERSAL GAME COIN VAULT (3 GAMES = 1 AD COLLECTS COINS) -->
+      <div class="game-vault-card" id="universalGameVaultBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:#92400E;">
+              Game Coin Vault: <span id="homeVaultCoinsText">0 🪙</span> (<span id="homeVaultRoundsText">0 / 3 Games</span>)
+            </div>
+            <p style="font-size:10.5px;color:#78350F;margin-top:2px;">
+              Every 3 game wins/rounds = 1 Partner Ad unlocks all Vault Coins into Wallet!
+            </p>
+          </div>
+          <button id="btnCollectHomeVault" class="btn btn-gold" style="padding:8px 11px;font-size:11px;" onclick="collectUniversalGameVault()">
+            Collect ↗
+          </button>
+        </div>
+      </div>
+
       <!-- DAILY EARNING & REFERRAL CONTESTS BANNER -->
       <div class="card" style="background: linear-gradient(135deg, #FFF7ED, #F3E8FF); border-color: #FDBA74; cursor: pointer;" onclick="openContestsHub()">
         <div class="task-row">
@@ -1854,7 +1888,7 @@
             </div>
             <div class="task-info">
               <h4>Hourly Mystery Box</h4>
-              <p>Har 1 ghante baad Mega Box open karein</p>
+              <p>Har 1 ghante baad Mega Box open karein (1 Ad Collect)</p>
               <span class="reward-pill">+25 Coins • +10 XP</span>
             </div>
           </div>
@@ -2770,8 +2804,8 @@
           <div class="card" style="padding: 12px; margin-top: 10px; border-color: #FDE68A;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div>
-                <strong style="font-size: 12.5px; color: #B45309;">Buy +15 Extra Rounds</strong>
-                <p style="font-size: 11px; color: var(--text-muted);">300 Coins kharch karke 15 rounds unlock karein!</p>
+                <strong style="font-size: 12.5px; color: #B45309;">Buy +10 Extra Rounds</strong>
+                <p style="font-size: 11px; color: var(--text-muted);">300 Coins kharch karke 10 rounds unlock karein!</p>
               </div>
               <button class="btn btn-gold" style="padding: 8px 13px; font-size: 12px;" onclick="buyQuiz15Pack()">300 🪙</button>
             </div>
@@ -2837,12 +2871,9 @@
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- MODAL 1: 1v1 MATH DUAL (3 SEPARATE MODES: CLASSIC MATH / PUZZLE / FTF)    -->
-  <!-- ========================================================================= -->
+  <!-- MODAL 1: 1v1 MATH DUAL -->
   <div id="modal-matiks-math" class="modal-backdrop">
     <div class="modal-box game-modal-large" style="text-align: center;">
-      <!-- STEP 1: CHOOSE SEPARATE GAME MODE -->
       <div id="mModeSelectStep" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
         <div>
           <h3 style="font-size:18px;margin-bottom:4px;">⚡ Select 1v1 Math Mode</h3>
@@ -2879,7 +2910,6 @@
         <button class="btn btn-outline btn-full" style="margin-top:10px;" onclick="closeMatiksMath()">Close</button>
       </div>
 
-      <!-- STEP 2: ACTIVE GAMEPLAY BOARD -->
       <div id="mGamePlayStep" style="display:none;flex-direction:column;justify-content:space-between;height:100%;">
         <div class="duel-scoreboard">
           <div>
@@ -3150,9 +3180,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- FOUNDER MASTER CONTROL HUB (LARGER SIZE + STORE MANAGER + VAULT HISTORY)  -->
-  <!-- ========================================================================= -->
+  <!-- FOUNDER MASTER CONTROL HUB -->
   <div id="modal-admin" class="modal-backdrop">
     <div class="modal-box hub-large">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -3181,7 +3209,7 @@
           <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">Users & History</button>
         </div>
 
-        <!-- TAB 1: PAYOUTS, VAULT (+ HISTORY) & CLICKABLE TOTAL USERS -->
+        <!-- TAB 1: PAYOUTS, VAULT & ALL USERS -->
         <div id="mhub-tab-payouts">
           <div class="card" style="background: linear-gradient(135deg, #0F5132, #0A3622); color: #fff;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -3209,7 +3237,6 @@
             </div>
           </div>
 
-          <!-- CLICKABLE ALL USERS DIRECTORY -->
           <div id="admAllUsersDrawer" class="card" style="display:none;border-color:var(--emerald);background:var(--bg-soft);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <strong style="font-size:12px;color:var(--emerald);">All Registered Users (Tap any user)</strong>
@@ -3256,8 +3283,8 @@
                   <option value="3">Step 3 (After Step 2)</option>
                 </select>
               </div>
-              <div class="field"><label>Card Title (e.g. Instant UPI ₹150)</label><input type="text" id="storeNewTitle" placeholder="Instant UPI ₹150" /></div>
-              <div class="field"><label>Required Coins</label><input type="number" id="storeNewCoins" placeholder="15000" /></div>
+              <div class="field"><label>Card Title</label><input type="text" id="storeNewTitle" placeholder="Instant UPI ₹20" /></div>
+              <div class="field"><label>Required Coins</label><input type="number" id="storeNewCoins" placeholder="2000" /></div>
             </div>
             <button class="btn btn-primary btn-full" onclick="adminAddStoreItem()">+ Add Card Live to Wallet</button>
           </div>
@@ -3471,13 +3498,13 @@
       { id: "upi_5", cat: "upi", title: "Step 1 • Instant UPI ₹5", coins: 500, step: 1, inStock: true },
       { id: "upi_35", cat: "upi", title: "Step 2 • Instant UPI ₹35", coins: 3500, step: 2, inStock: true },
       { id: "upi_100", cat: "upi", title: "Step 3 • Mega UPI ₹100", coins: 10000, step: 3, inStock: true },
-      { id: "play_10", cat: "play", title: "Google Play ₹10 Code", coins: 1000, step: 0, inStock: true },
-      { id: "play_25", cat: "play", title: "Google Play ₹25 Code", coins: 2500, step: 0, inStock: true },
-      { id: "play_50", cat: "play", title: "Google Play ₹50 Code", coins: 5000, step: 0, inStock: true },
-      { id: "amz_10", cat: "amazon", title: "Amazon Pay ₹10 Card", coins: 1000, step: 0, inStock: true },
-      { id: "amz_25", cat: "amazon", title: "Amazon Pay ₹25 Card", coins: 2500, step: 0, inStock: true },
-      { id: "flp_10", cat: "flipkart", title: "Flipkart ₹10 Voucher", coins: 1000, step: 0, inStock: true },
-      { id: "flp_25", cat: "flipkart", title: "Flipkart ₹25 Voucher", coins: 2500, step: 0, inStock: true }
+      { id: "play_10", cat: "play", title: "Google Play ₹10 Code", coins: 1000, step: 1, inStock: true },
+      { id: "play_25", cat: "play", title: "Google Play ₹25 Code", coins: 2500, step: 2, inStock: true },
+      { id: "play_50", cat: "play", title: "Google Play ₹50 Code", coins: 5000, step: 3, inStock: true },
+      { id: "amz_10", cat: "amazon", title: "Amazon Pay ₹10 Card", coins: 1000, step: 1, inStock: true },
+      { id: "amz_25", cat: "amazon", title: "Amazon Pay ₹25 Card", coins: 2500, step: 2, inStock: true },
+      { id: "flp_10", cat: "flipkart", title: "Flipkart ₹10 Voucher", coins: 1000, step: 1, inStock: true },
+      { id: "flp_25", cat: "flipkart", title: "Flipkart ₹25 Voucher", coins: 2500, step: 2, inStock: true }
     ];
 
     let hubConfig = {
@@ -3540,6 +3567,8 @@
       spinCountToday: 0,
       pendingSpinCoins: 0,
       pendingSpinCount: 0,
+      pendingGameVaultCoins: 0,
+      pendingGameVaultRounds: 0,
       captchaDate: "",
       captchaCountToday: 0,
       emojiQuizDate: "",
@@ -3577,6 +3606,29 @@
       refCoins: 0,
       banned: false
     };
+
+    // =========================================================================
+    // AUTO-INJECT STICKY 320x50 ADSTERRA BANNER INSIDE EVERY GAME MODAL
+    // =========================================================================
+    function refreshModalAdBanner(modalId) {
+      const modalEl = document.getElementById(modalId);
+      if (!modalEl) return;
+      const box = modalEl.querySelector(".modal-box");
+      if (!box) return;
+
+      let footer = box.querySelector(".modal-ad-footer");
+      if (!footer) {
+        footer = document.createElement("div");
+        footer.className = "modal-ad-footer";
+        box.appendChild(footer);
+      }
+      const adDoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;">
+        <script>atOptions={'key':'7e13d37fdd39ee6defaf2a91a2dba0ce','format':'iframe','height':50,'width':320,'params':{}};<\/script>
+        <script src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"><\/script>
+      </body></html>`;
+      footer.innerHTML = `<span class="ad-tag" style="margin-bottom:2px;">Sponsored Game Partner</span>
+        <iframe class="modal-ad-frame" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation" srcdoc="${adDoc.replace(/"/g, '&quot;')}"></iframe>`;
+    }
 
     const LEVELS = [
       { lvl: 1, name: "Rookie", minXp: 0, perk: "Arena Games (+5 Coins & +5 XP), Monthly Trophy & Daily Streak" },
@@ -3663,6 +3715,54 @@
     }
     setInterval(updateISTMidnightTicker, 15000);
     updateISTMidnightTicker();
+
+    // =========================================================================
+    // UNIVERSAL GAME COIN VAULT (EVERY 3 GAMES = 1 AD COLLECTS COINS)
+    // =========================================================================
+    async function storeCoinsInGameVault(coinsToHold, xpToAdd, reasonLabel, extraFields = {}) {
+      if (!currentUser) { openModal("modal-auth"); return false; }
+      if (userData.banned) return showToast("Account restricted.");
+
+      const today = getISTDateStr();
+      userData.xp = (Number(userData.xp) || 0) + xpToAdd;
+      userData.gamesPlayedTotal = (Number(userData.gamesPlayedTotal) || 0) + 1;
+      userData.pendingGameVaultCoins = (Number(userData.pendingGameVaultCoins) || 0) + coinsToHold;
+      userData.pendingGameVaultRounds = (Number(userData.pendingGameVaultRounds) || 0) + 1;
+
+      const prevCombo = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
+      userData.comboDate = today;
+      userData.comboTasksToday = prevCombo + 1;
+
+      Object.assign(userData, extraFields);
+      renderUI();
+      triggerFeedback();
+
+      await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
+
+      const rCnt = userData.pendingGameVaultRounds;
+      const vCoins = userData.pendingGameVaultCoins;
+      if (rCnt >= 3) {
+        showToast(`3/3 Games Complete! Tap 'Collect ↗' on Home to claim ${vCoins} Coins!`);
+      } else {
+        showToast(`+${coinsToHold} Coins added to Vault (${rCnt}/3 Games) • +${xpToAdd} XP!`);
+      }
+      return true;
+    }
+
+    window.collectUniversalGameVault = async () => {
+      if (!currentUser) return openModal("modal-auth");
+      const vCoins = Number(userData.pendingGameVaultCoins) || 0;
+      const vRounds = Number(userData.pendingGameVaultRounds) || 0;
+      if (vCoins <= 0) return showToast("Play any 3 games first to fill your Game Vault!");
+      if (vRounds < 3) return showToast(`Play ${3 - vRounds} more game(s) (${vRounds}/3) then collect with 1 Ad!`);
+
+      window.open(SMARTLINK_URL, "_blank", "noopener");
+      userData.pendingGameVaultCoins = 0;
+      userData.pendingGameVaultRounds = 0;
+      await awardReward(vCoins, 5, "Game Vault Ad Collect", null, {
+        pendingGameVaultCoins: 0, pendingGameVaultRounds: 0
+      }, false, "earn");
+    };
 
     // =========================================================================
     // DYNAMIC WALLET STORE & ADMIN STORE CONTROLLER
@@ -4168,8 +4268,22 @@
       setTimeout(() => { t.style.display = "none"; }, 2700);
     };
 
+    const AD_INJECTED_MODALS = [
+      "modal-matiks-math",
+      "modal-memory-grid",
+      "modal-odd-one",
+      "modal-color-reflex",
+      "modal-captcha",
+      "modal-emoji-quiz",
+      "modal-rush",
+      "modal-quiz",
+      "modal-spin",
+      "modal-scratch"
+    ];
+
     window.openModal = (id) => {
       if (id === "modal-levels") renderLevelsRoadmap();
+      if (AD_INJECTED_MODALS.includes(id)) refreshModalAdBanner(id);
       document.getElementById(id).classList.add("open");
     };
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
@@ -4305,7 +4419,8 @@
     function getTotalQuizRoundsLeft() {
       const today = getISTDateStr();
       const usedToday = userData.quizDate === today ? (Number(userData.quizPlaysToday) || 0) : 0;
-      return Math.max(0, 5 - usedToday) + (Number(userData.extraQuizCredits) || 0);
+      const safeExtra = Math.min(10, Math.max(0, Number(userData.extraQuizCredits) || 0));
+      return Math.max(0, 5 - usedToday) + safeExtra;
     }
 
     function renderUI() {
@@ -4328,6 +4443,18 @@
       document.getElementById("welcomeUserText").textContent = currentUser
         ? `Welcome, ${userData.name}`
         : "Guest Mode • Login to Save Coins";
+
+      // Universal Game Coin Vault UI
+      const gvCoins = Number(userData.pendingGameVaultCoins) || 0;
+      const gvRounds = Number(userData.pendingGameVaultRounds) || 0;
+      const gvCoinsEl = document.getElementById("homeVaultCoinsText");
+      const gvRoundsEl = document.getElementById("homeVaultRoundsText");
+      const gvBtn = document.getElementById("btnCollectHomeVault");
+      if (gvCoinsEl) gvCoinsEl.textContent = `${gvCoins} 🪙`;
+      if (gvRoundsEl) gvRoundsEl.textContent = `${Math.min(3, gvRounds)} / 3 Games`;
+      if (gvBtn) {
+        gvBtn.textContent = gvRounds >= 3 ? `Claim ${gvCoins} 🪙 ↗` : `Collect (${gvRounds}/3)`;
+      }
 
       const reqInv = Number(hubConfig.invitesForTasks) || 0;
       const curInv = Number(userData.refCount) || 0;
@@ -4436,7 +4563,6 @@
         btnCombo.textContent = `${comboCount} / 5`;
       }
 
-      // Streak Journey Map & Daily Check-in
       const claimedToday = String(userData.lastDailyDate || "").slice(0, 10) === today;
       const curDayIdx = Number(userData.streakDay) || 0;
       const nextDayNum = claimedToday ? curDayIdx : (curDayIdx % 7) + 1;
@@ -4687,11 +4813,17 @@
       const coinsEarned = getsCoins ? winCoinAmt : 0;
       if (missionType) applySeasonMissionProgress(missionType);
 
-      await awardReward(coinsEarned, 5, gameLabel, null, {
-        arenaWins: (Number(userData.arenaWins) || 0) + 1,
-        arenaPaidWinsDate: today,
-        arenaPaidWinsToday: getsCoins ? (prevPaid + 1) : prevPaid
-      });
+      if (coinsEarned > 0) {
+        await storeCoinsInGameVault(coinsEarned, 5, gameLabel, {
+          arenaWins: (Number(userData.arenaWins) || 0) + 1,
+          arenaPaidWinsDate: today,
+          arenaPaidWinsToday: prevPaid + 1
+        });
+      } else {
+        await awardReward(0, 5, gameLabel, null, {
+          arenaWins: (Number(userData.arenaWins) || 0) + 1
+        });
+      }
     }
 
     window.claimDailyCombo = async () => {
@@ -4701,6 +4833,7 @@
       const count = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
       if (count < 5) return showToast("Complete 5 tasks/games first!");
       if (userData.comboDate === today && userData.comboClaimedToday) return showToast("Already claimed today!");
+      window.open(SMARTLINK_URL, "_blank", "noopener");
       await awardReward(30, 15, "Daily 5-Task Claim Bonus", null, { comboDate: today, comboClaimedToday: true }, false);
     };
 
@@ -4801,7 +4934,7 @@
       }, 1000);
     };
 
-    // NEW MINI-GAME 1: 5-SEC CAPTCHA
+    // MINI-GAME 1: 5-SEC CAPTCHA (STORES IN VAULT)
     let currentCaptchaCode = "", captchaIv = null;
     window.openCaptchaModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4836,10 +4969,10 @@
       closeCaptchaModal();
       const today = getISTDateStr();
       const used = userData.captchaDate === today ? (Number(userData.captchaCountToday) || 0) : 0;
-      await awardReward(5, 3, "5-Sec Fast Captcha", null, { captchaDate: today, captchaCountToday: used + 1 });
+      await storeCoinsInGameVault(5, 3, "5-Sec Fast Captcha", { captchaDate: today, captchaCountToday: used + 1 });
     };
 
-    // NEW MINI-GAME 2: EMOJI QUIZ
+    // MINI-GAME 2: EMOJI QUIZ (STORES IN VAULT)
     let activeEmojiItem = null;
     window.openEmojiQuizModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4864,14 +4997,14 @@
       const today = getISTDateStr();
       const used = userData.emojiQuizDate === today ? (Number(userData.emojiQuizCountToday) || 0) : 0;
       if (chosen === correct) {
-        await awardReward(6, 3, "Emoji Puzzle Win", null, { emojiQuizDate: today, emojiQuizCountToday: used + 1 });
+        await storeCoinsInGameVault(6, 3, "Emoji Puzzle Win", { emojiQuizDate: today, emojiQuizCountToday: used + 1 });
       } else {
         showToast(`Galat! Sahi jawab tha: ${correct}`);
         await awardReward(0, 1, "Emoji Puzzle Attempt", null, { emojiQuizDate: today, emojiQuizCountToday: used + 1 }, false);
       }
     };
 
-    // SCRATCH CARD
+    // SCRATCH CARD (STORES IN VAULT)
     let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4881,7 +5014,7 @@
       if (used >= 5) return showToast("Aaj ke 5 Scratch Cards khatam ho gaye!");
 
       scratchStrokes = 0; scratchAwarded = false; scratchStartTime = 0;
-      const prizes = [5, 8, 10, 12, 15];
+      const prizes = [5, 6, 8, 10];
       currentScratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
       document.getElementById("scratchPrizeText").textContent = `+${currentScratchPrize} Coins`;
       document.getElementById("scratchProgressLabel").textContent = "Scratched: 0% • Time: 0s / 5s";
@@ -4939,7 +5072,7 @@
       clearInterval(scratchTimerIv);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       document.getElementById("scratchProgressLabel").textContent = "100% Unlocked!";
-      await awardReward(currentScratchPrize, 3, "Mega Scratch Card", null, {
+      await storeCoinsInGameVault(currentScratchPrize, 3, "Mega Scratch Card", {
         scratchDate: today, scratchCountToday: used + 1
       });
     }
@@ -4969,7 +5102,7 @@
       }
       isSpinning = true;
 
-      const weightedPool = [0, 1, 1, 2, 2, 3, 4];
+      const weightedPool = [0, 1, 1, 2, 2, 3];
       const targetIdx = weightedPool[Math.floor(Math.random() * weightedPool.length)];
       const wonCoins = WHEEL_SLICES[targetIdx];
 
@@ -5156,7 +5289,6 @@
       } else if (mActiveMode === "puzzle") {
         generatePuzzleQuestion(hintEl, eqEl);
       } else {
-        // FTF (Fastest To First) Mode
         generateArithmeticQuestion(hintEl, eqEl);
         hintEl.textContent = `FTF Race • First Answer Gets Point! (${mYouPts} - ${mBotPts})`;
         const rivalDelay = userData.level >= 4 ? (2700 + Math.random() * 1400) : (3400 + Math.random() * 1600);
@@ -5409,7 +5541,7 @@
     };
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // 15s SPEED RUSH
+    // 15s SPEED RUSH (STORES IN VAULT)
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5449,14 +5581,14 @@
           clearInterval(rushTimerIv); closeModal("modal-rush");
           const today = getISTDateStr();
           const used = userData.rushDate === today ? (Number(userData.rushCountToday) || 0) : 0;
-          await awardReward(10, 3, "15s Speed Math Rush", null, { rushDate: today, rushCountToday: used + 1 });
+          await storeCoinsInGameVault(8, 3, "15s Speed Math Rush", { rushDate: today, rushCountToday: used + 1 });
         } else nextRushQuestion();
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // MIX MOOD QUIZ
+    // MIX MOOD QUIZ (ANTI-EXPLOIT CAP + VAULT)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
-    const MODE_REWARDS = { easy: 2, medium: 5, hard: 8, ultra: 12 };
+    const MODE_REWARDS = { easy: 1, medium: 2, hard: 3, ultra: 4 };
 
     window.openQuizModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5469,18 +5601,19 @@
 
     window.buyQuiz15Pack = async () => {
       if (!currentUser) return openModal("modal-auth");
-      if ((Number(userData.coins) || 0) < 300) return showToast("Need 300 Coins to buy +15 Quiz Rounds!");
+      if ((Number(userData.coins) || 0) < 300) return showToast("Need 300 Coins to buy +10 Quiz Rounds!");
+      if ((Number(userData.extraQuizCredits) || 0) > 0) return showToast("Pehle apne active extra rounds use karein!");
       userData.coins -= 300;
-      userData.extraQuizCredits = (Number(userData.extraQuizCredits) || 0) + 15;
+      userData.extraQuizCredits = 10;
       renderUI();
       document.getElementById("quizAvailableRoundsBadge").textContent = `${getTotalQuizRoundsLeft()} Rounds Left`;
-      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins, extraQuizCredits: userData.extraQuizCredits }, { merge: true });
-      await logPassbook("Bought +15 Mix Quiz Rounds", "-300 🪙", "earn");
-      showToast("+15 Quiz Rounds Unlocked!");
+      await setDoc(doc(db, "users", currentUser.uid), { coins: userData.coins, extraQuizCredits: 10 }, { merge: true });
+      await logPassbook("Bought +10 Mix Quiz Rounds", "-300 🪙", "earn");
+      showToast("+10 Quiz Rounds Unlocked!");
     };
 
     window.startQuizWithMode = (mode) => {
-      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 300 Coins mein +15 Pack buy karein.");
+      if (getTotalQuizRoundsLeft() <= 0) return showToast("Free rounds khatam! 300 Coins mein +10 Pack buy karein.");
       selectedQuizMode = mode;
       const seen = new Set(userData.seenQuizIds || []);
       let pool = QUIZ_BANK.filter(item => item.diff === mode && !seen.has(item.id));
@@ -5507,7 +5640,7 @@
     window.answerQuiz = async (chosenText, correctText, qId) => {
       userData.seenQuizIds = userData.seenQuizIds || [];
       if (!userData.seenQuizIds.includes(qId)) userData.seenQuizIds.push(qId);
-      const perQReward = MODE_REWARDS[selectedQuizMode] || 2;
+      const perQReward = MODE_REWARDS[selectedQuizMode] || 1;
       if (chosenText === correctText) { quizEarnedCoins += perQReward; showToast(`Sahi Jawab! +${perQReward} Coins`); }
       else showToast("Galat jawab!");
 
@@ -5520,8 +5653,8 @@
         const prevPlays = userData.quizDate === today ? (Number(userData.quizPlaysToday) || 0) : 0;
         let extraFields = { seenQuizIds: userData.seenQuizIds };
         if (prevPlays < 5) { extraFields.quizDate = today; extraFields.quizPlaysToday = prevPlays + 1; }
-        else if ((Number(userData.extraQuizCredits) || 0) > 0) extraFields.extraQuizCredits = Number(userData.extraQuizCredits) - 1;
-        await awardReward(quizEarnedCoins, 3, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, null, extraFields);
+        else if ((Number(userData.extraQuizCredits) || 0) > 0) extraFields.extraQuizCredits = Math.min(10, Number(userData.extraQuizCredits)) - 1;
+        await storeCoinsInGameVault(quizEarnedCoins, 3, `Mix Quiz (${selectedQuizMode.toUpperCase()})`, extraFields);
       }
     };
 
@@ -5620,6 +5753,7 @@
       const now = Date.now();
       const diffMins = Math.floor((now - (userData.lastHourlyTs || 0)) / 60000);
       if (diffMins < 60) return showToast(`Agla box ${60 - diffMins} minute baad khulega!`);
+      window.open(SMARTLINK_URL, "_blank", "noopener");
       await awardReward(25, 10, "Hourly Mystery Box", null, { lastHourlyTs: now });
     };
 
@@ -6156,6 +6290,7 @@
           comboDate: "", comboTasksToday: 0, comboClaimedToday: false,
           watchDate: "", watchCountToday: 0, scratchDate: "", scratchCountToday: 0,
           spinDate: "", spinCountToday: 0, pendingSpinCoins: 0, pendingSpinCount: 0,
+          pendingGameVaultCoins: 0, pendingGameVaultRounds: 0,
           captchaDate: "", captchaCountToday: 0, emojiQuizDate: "", emojiQuizCountToday: 0,
           rushDate: "", rushCountToday: 0,
           quizDate: "", quizPlaysToday: 0, extraQuizCredits: 0, seenQuizIds: [],
