@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    // 1. SAFE REFERRAL CAPTURE & BACK-BUTTON GUARD
+    // 1. SAFE REFERRAL CAPTURE & IRONCLAD MOBILE BACK-BUTTON GUARD
     (function () {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -21,12 +21,18 @@
         if (chalParam) {
           sessionStorage.setItem("skilldrop_challenge", chalParam.trim().toUpperCase());
         }
-        if (!window.history.state || !window.history.state.sdGuard) {
-          window.history.replaceState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
-          window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname + window.location.search);
+
+        function lockHistoryState() {
+          if (!window.history.state || !window.history.state.sdLocked) {
+            window.history.pushState({ sdLocked: true }, "", window.location.href);
+          }
         }
+        lockHistoryState();
+        document.addEventListener("pointerdown", lockHistoryState, { passive: true });
+        document.addEventListener("touchstart", lockHistoryState, { passive: true });
+
         window.addEventListener("popstate", function () {
-          window.history.pushState({ sdGuard: true, view: "home" }, "", window.location.pathname);
+          window.history.pushState({ sdLocked: true }, "", window.location.href);
           const openModals = document.querySelectorAll(".modal-backdrop.open");
           if (openModals.length > 0) {
             openModals.forEach(m => {
@@ -40,7 +46,9 @@
             });
           } else if (typeof window.switchTab === "function") {
             const homeBtn = document.querySelector('.nav-btn[data-target="view-home"]');
-            window.switchTab("view-home", homeBtn);
+            if (homeBtn && !homeBtn.classList.contains("active")) {
+              window.switchTab("view-home", homeBtn);
+            }
           }
         });
       } catch (e) {}
@@ -2759,7 +2767,7 @@
       </div>
 
       <div style="background:var(--bg-soft);border-radius:20px;padding:28px 14px;margin:10px 0;border:1px solid var(--border-subtle);">
-        <div style="font-size:11px;color:var(--text-muted);font-weight:700;margin-bottom:6px;">SOLVE FAST FOR +10 COINS & +3 XP</div>
+        <div style="font-size:11px;color:var(--text-muted);font-weight:700;margin-bottom:6px;">SOLVE FAST FOR +8 COINS & +3 XP</div>
         <div id="rushQuestionBox" style="font-size: 36px; font-weight: 800; color: var(--text-main);">12 + 9 = ?</div>
       </div>
 
@@ -2785,19 +2793,19 @@
           <div class="diff-grid">
             <div class="diff-card" style="border-color: #10B981;" onclick="startQuizWithMode('easy')">
               <h5>Easy Mode</h5>
-              <span>+2 Coins / Right</span>
+              <span>+1 Coin / Right</span>
             </div>
             <div class="diff-card" style="border-color: #3B82F6;" onclick="startQuizWithMode('medium')">
               <h5>Medium Mode</h5>
-              <span>+5 Coins / Right</span>
+              <span>+2 Coins / Right</span>
             </div>
             <div class="diff-card" style="border-color: #F59E0B;" onclick="startQuizWithMode('hard')">
               <h5>Hard Mode</h5>
-              <span>+8 Coins / Right</span>
+              <span>+3 Coins / Right</span>
             </div>
             <div class="diff-card" style="border-color: #EF4444;" onclick="startQuizWithMode('ultra')">
               <h5>Ultra Hard</h5>
-              <span>+12 Coins / Right</span>
+              <span>+4 Coins / Right</span>
             </div>
           </div>
 
@@ -3206,7 +3214,7 @@
           <button class="hub-tab-btn" onclick="switchMasterTab('links', this)">Links & Offers</button>
           <button class="hub-tab-btn" onclick="switchMasterTab('economy', this)">Coins & Rules</button>
           <button class="hub-tab-btn" onclick="switchMasterTab('ui', this)">UI & Theme</button>
-          <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">Users & History</button>
+          <button class="hub-tab-btn" onclick="switchMasterTab('security', this)">Users & Security</button>
         </div>
 
         <!-- TAB 1: PAYOUTS, VAULT & ALL USERS -->
@@ -3399,16 +3407,24 @@
           </div>
         </div>
 
-        <!-- TAB 6: USERS PROFILE + COIN HISTORY AUDIT & REAL-TIME MAINTENANCE -->
+        <!-- TAB 6: USERS PROFILE + CUSTOM COIN ADJUST + CHANGE MASTER HUB PIN -->
         <div id="mhub-tab-security" style="display:none;">
           <div class="card" style="font-size: 12px;">
-            <strong style="color:var(--emerald);">Search User Profile & Complete Coin History:</strong>
-            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 6px;">ID (`SD-XXXXX`), Naam ya Email likh ke poori profile, date-time coin passbook & withdrawals check karein:</p>
+            <strong style="color:var(--emerald);">Search User Profile & Custom Coin Adjuster:</strong>
+            <p style="font-size:10.5px;color:var(--text-muted);margin:3px 0 6px;">ID (`SD-XXXXX`), Naam ya Email likh ke poori profile, coin history & custom +/- coins manage karein:</p>
             <div style="display: flex; gap: 6px; margin-top: 6px;">
               <input type="text" id="admSearchUidInput" class="ref-input" placeholder="e.g. SD-48291 or Lovepreet" />
               <button class="btn btn-primary" onclick="adminSearchUserById()">Search</button>
             </div>
             <div id="admSearchResultBox" style="margin-top: 8px; font-size: 11.5px;"></div>
+          </div>
+
+          <div class="card" style="font-size: 12px; border-color: var(--border-strong);">
+            <strong style="color:var(--emerald);">Change Master Hub Password (6-Digit PIN):</strong>
+            <div style="display: flex; gap: 6px; margin-top: 7px;">
+              <input type="password" id="hubNewPinInput" class="ref-input" placeholder="New 6-Digit PIN" maxlength="6" />
+              <button class="btn btn-gold" onclick="adminChangeMasterPin()">Update PIN</button>
+            </div>
           </div>
 
           <div class="card" style="font-size: 12px; border-color:#FECACA;">
@@ -3508,6 +3524,7 @@
     ];
 
     let hubConfig = {
+      adminPin: "786090",
       maintenance: false,
       maintMsg: "Platform abhi upgrade ho raha hai. 10 minute baad wapas check karein!",
       adminTapsRequired: 30,
@@ -3607,9 +3624,7 @@
       banned: false
     };
 
-    // =========================================================================
-    // AUTO-INJECT STICKY 320x50 ADSTERRA BANNER INSIDE EVERY GAME MODAL
-    // =========================================================================
+    // REDIRECT-PROOF STICKY 320x50 ADSTERRA BANNER INSIDE EVERY GAME MODAL
     function refreshModalAdBanner(modalId) {
       const modalEl = document.getElementById(modalId);
       if (!modalEl) return;
@@ -3627,7 +3642,7 @@
         <script src="https://bauval.org/22/7e13d37fdd39ee6defaf2a91a2dba0ce"><\/script>
       </body></html>`;
       footer.innerHTML = `<span class="ad-tag" style="margin-bottom:2px;">Sponsored Game Partner</span>
-        <iframe class="modal-ad-frame" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation" srcdoc="${adDoc.replace(/"/g, '&quot;')}"></iframe>`;
+        <iframe class="modal-ad-frame" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups" srcdoc="${adDoc.replace(/"/g, '&quot;')}"></iframe>`;
     }
 
     const LEVELS = [
@@ -3717,7 +3732,7 @@
     updateISTMidnightTicker();
 
     // =========================================================================
-    // UNIVERSAL GAME COIN VAULT (EVERY 3 GAMES = 1 AD COLLECTS COINS)
+    // UNIVERSAL GAME COIN VAULT + FULL COIN HISTORY LOGGING
     // =========================================================================
     async function storeCoinsInGameVault(coinsToHold, xpToAdd, reasonLabel, extraFields = {}) {
       if (!currentUser) { openModal("modal-auth"); return false; }
@@ -3729,15 +3744,24 @@
       userData.pendingGameVaultCoins = (Number(userData.pendingGameVaultCoins) || 0) + coinsToHold;
       userData.pendingGameVaultRounds = (Number(userData.pendingGameVaultRounds) || 0) + 1;
 
-      const prevCombo = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
-      userData.comboDate = today;
-      userData.comboTasksToday = prevCombo + 1;
+      if (userData.comboDate !== today) {
+        userData.comboDate = today;
+        userData.comboTasksToday = 1;
+        userData.comboClaimedToday = false;
+      } else {
+        userData.comboTasksToday = (Number(userData.comboTasksToday) || 0) + 1;
+      }
 
       Object.assign(userData, extraFields);
       renderUI();
       triggerFeedback();
 
       await setDoc(doc(db, "users", currentUser.uid), JSON.parse(JSON.stringify(userData)), { merge: true });
+      await logPassbook(
+        `${reasonLabel} (Vault)`,
+        coinsToHold > 0 ? `+${coinsToHold} 🪙 Vault (+${xpToAdd} XP)` : `+${xpToAdd} XP`,
+        "earn"
+      );
 
       const rCnt = userData.pendingGameVaultRounds;
       const vCoins = userData.pendingGameVaultCoins;
@@ -3759,7 +3783,7 @@
       window.open(SMARTLINK_URL, "_blank", "noopener");
       userData.pendingGameVaultCoins = 0;
       userData.pendingGameVaultRounds = 0;
-      await awardReward(vCoins, 5, "Game Vault Ad Collect", null, {
+      await awardReward(vCoins, 5, "Game Vault Wallet Transfer", null, {
         pendingGameVaultCoins: 0, pendingGameVaultRounds: 0
       }, false, "earn");
     };
@@ -4547,8 +4571,10 @@
         flBanner.innerHTML = `<strong>Freelance Unlocked (Level ${lvlObj.lvl})!</strong> Accept orders below (₹150 = 15,000 Coins).`;
       }
 
-      const comboCount = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
-      const comboClaimed = userData.comboDate === today && !!userData.comboClaimedToday;
+      // FIXED DAILY 5-TASK COMBO BUTTON STATE
+      const isComboSameDay = String(userData.comboDate || "").slice(0, 10) === today;
+      const comboCount = isComboSameDay ? (Number(userData.comboTasksToday) || 0) : 0;
+      const comboClaimed = isComboSameDay && (userData.comboClaimedToday === true);
       document.getElementById("comboProgressText").textContent = `Aaj ke koi 5 tasks/games complete karein (${Math.min(5, comboCount)} / 5)`;
       const btnCombo = document.getElementById("btnClaimCombo");
       if (comboClaimed) {
@@ -4733,9 +4759,13 @@
       }
 
       if (countTowardsCombo) {
-        const prevCombo = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
-        userData.comboDate = today;
-        userData.comboTasksToday = prevCombo + 1;
+        if (userData.comboDate !== today) {
+          userData.comboDate = today;
+          userData.comboTasksToday = 1;
+          userData.comboClaimedToday = false;
+        } else {
+          userData.comboTasksToday = (Number(userData.comboTasksToday) || 0) + 1;
+        }
       }
 
       if (actionKey) {
@@ -4830,9 +4860,10 @@
       if (!currentUser) return openModal("modal-auth");
       if (!canAccessTasksNow()) return;
       const today = getISTDateStr();
-      const count = userData.comboDate === today ? (Number(userData.comboTasksToday) || 0) : 0;
-      if (count < 5) return showToast("Complete 5 tasks/games first!");
-      if (userData.comboDate === today && userData.comboClaimedToday) return showToast("Already claimed today!");
+      const isSameDay = String(userData.comboDate || "").slice(0, 10) === today;
+      const count = isSameDay ? (Number(userData.comboTasksToday) || 0) : 0;
+      if (count < 5) return showToast(`Complete 5 tasks/games first (${count}/5)!`);
+      if (isSameDay && userData.comboClaimedToday === true) return showToast("Already claimed today!");
       window.open(SMARTLINK_URL, "_blank", "noopener");
       await awardReward(30, 15, "Daily 5-Task Claim Bonus", null, { comboDate: today, comboClaimedToday: true }, false);
     };
@@ -4934,7 +4965,7 @@
       }, 1000);
     };
 
-    // MINI-GAME 1: 5-SEC CAPTCHA (STORES IN VAULT)
+    // MINI-GAME 1: 5-SEC CAPTCHA (STORES IN VAULT + SAVES HISTORY)
     let currentCaptchaCode = "", captchaIv = null;
     window.openCaptchaModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -4972,7 +5003,7 @@
       await storeCoinsInGameVault(5, 3, "5-Sec Fast Captcha", { captchaDate: today, captchaCountToday: used + 1 });
     };
 
-    // MINI-GAME 2: EMOJI QUIZ (STORES IN VAULT)
+    // MINI-GAME 2: EMOJI QUIZ (STORES IN VAULT + SAVES HISTORY)
     let activeEmojiItem = null;
     window.openEmojiQuizModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5004,7 +5035,7 @@
       }
     };
 
-    // SCRATCH CARD (STORES IN VAULT)
+    // SCRATCH CARD (STORES IN VAULT + SAVES HISTORY)
     let scratchStartTime = 0, scratchStrokes = 0, scratchAwarded = false, currentScratchPrize = 10, scratchTimerIv = null;
     window.openScratchModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5077,7 +5108,7 @@
       });
     }
 
-    // SPIN WHEEL: EVERY 3 SPINS = 1 AD COLLECTS COINS
+    // SPIN WHEEL: EVERY 3 SPINS = 1 AD COLLECTS COINS + LOGS HISTORY
     let isSpinning = false, currentWheelAngle = 0;
     const WHEEL_SLICES = [2, 5, 10, 15, 25, 50];
 
@@ -5132,6 +5163,7 @@
           spinDate: today, spinCountToday: nextUsed,
           pendingSpinCoins: userData.pendingSpinCoins, pendingSpinCount: userData.pendingSpinCount
         }, { merge: true });
+        await logPassbook("Lucky Spin Wheel (Vault)", `+${wonCoins} 🪙 Vault`, "earn");
       }, 3300);
     };
 
@@ -5146,7 +5178,7 @@
       window.open(SMARTLINK_URL, "_blank", "noopener");
       userData.pendingSpinCoins = 0;
       userData.pendingSpinCount = 0;
-      await awardReward(pendCoins, 5, "Lucky Spin Vault Collect", null, {
+      await awardReward(pendCoins, 5, "Lucky Spin Wallet Transfer", null, {
         pendingSpinCoins: 0, pendingSpinCount: 0
       });
     };
@@ -5541,7 +5573,7 @@
     };
     window.closeColorReflex = () => { clearInterval(colorTimerIv); closeModal("modal-color-reflex"); };
 
-    // 15s SPEED RUSH (STORES IN VAULT)
+    // 15s SPEED RUSH (STORES IN VAULT + SAVES HISTORY)
     let rushScore = 0, rushCorrectAns = 0, rushTimerIv = null;
     window.openRushModal = () => {
       if (!currentUser) return openModal("modal-auth");
@@ -5586,7 +5618,7 @@
       } else showToast("Galat! Jaldi sahi chuno");
     };
 
-    // MIX MOOD QUIZ (ANTI-EXPLOIT CAP + VAULT)
+    // MIX MOOD QUIZ (ANTI-EXPLOIT CAP + VAULT + HISTORY)
     let activeQuestions = [], currentQIdx = 0, quizEarnedCoins = 0, selectedQuizMode = "easy";
     const MODE_REWARDS = { easy: 1, medium: 2, hard: 3, ultra: 4 };
 
@@ -6418,13 +6450,24 @@
     });
 
     window.verifyAdminPin = () => {
-      if (document.getElementById("adminPinInput").value.trim() === "786090") {
+      const entered = document.getElementById("adminPinInput").value.trim();
+      const validPin = String(hubConfig.adminPin || "786090").trim();
+      if (entered === validPin) {
         document.getElementById("adminPinGate").style.display = "none";
         document.getElementById("adminDashboardContent").style.display = "block";
         showToast("Master Control Hub Unlocked!");
         populateMasterHubInputs();
         loadAdminDashboard();
       } else showToast("Incorrect PIN");
+    };
+
+    window.adminChangeMasterPin = async () => {
+      const newPin = document.getElementById("hubNewPinInput").value.trim();
+      if (!/^\d{6}$/.test(newPin)) return showToast("Enter exact 6 digits for new PIN!");
+      hubConfig.adminPin = newPin;
+      await setDoc(doc(db, "config", "appSettings"), { adminPin: newPin }, { merge: true });
+      document.getElementById("hubNewPinInput").value = "";
+      showToast("Master Hub PIN Changed Successfully!");
     };
 
     window.switchMasterTab = (tabName, btnEl) => {
@@ -6769,10 +6812,12 @@
               Referred By: <strong>${uInfo.referredBy || "Direct"}</strong> • Team: <strong>${uInfo.refCount || 0}</strong> • Last Payout: <strong>${lastPayStr}</strong>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;">
-              <button class="btn btn-primary" style="padding:6px;font-size:10.5px;" onclick="adminAdjustUser('${docId}', 50)">+50 🪙</button>
-              <button class="btn btn-gold" style="padding:6px;font-size:10.5px;" onclick="adminAdjustUser('${docId}', -50)">-50 🪙</button>
-              <button class="btn btn-danger" style="padding:6px;font-size:10.5px;" onclick="adminToggleBanUser('${docId}', ${!!uInfo.banned})">${uInfo.banned ? 'Unban' : 'Ban User'}</button>
+            <!-- CUSTOM COIN ADJUSTER (+ OR - ANY AMOUNT) -->
+            <div style="display:flex;gap:5px;margin-bottom:8px;align-items:center;">
+              <input type="number" id="customCoinDeltaInput" class="ref-input" value="50" min="1" placeholder="Coins" style="padding:6px 8px;font-size:11.5px;background:#fff;" />
+              <button class="btn btn-primary" style="padding:6px 10px;font-size:10.5px;" onclick="adminCustomAdjustUser('${docId}', 1)">+ Add</button>
+              <button class="btn btn-gold" style="padding:6px 10px;font-size:10.5px;" onclick="adminCustomAdjustUser('${docId}', -1)">- Cut</button>
+              <button class="btn btn-danger" style="padding:6px 10px;font-size:10.5px;" onclick="adminToggleBanUser('${docId}', ${!!uInfo.banned})">${uInfo.banned ? 'Unban' : 'Ban'}</button>
             </div>
 
             <div style="background:var(--bg-card);border-radius:10px;padding:8px;margin-bottom:8px;">
@@ -6790,7 +6835,10 @@
       }
     };
 
-    window.adminAdjustUser = async (docId, delta) => {
+    window.adminCustomAdjustUser = async (docId, sign) => {
+      const rawAmt = Math.abs(parseInt(document.getElementById("customCoinDeltaInput")?.value, 10) || 0);
+      if (!rawAmt || rawAmt <= 0) return showToast("Enter valid coins amount!");
+      const delta = sign * rawAmt;
       await updateDoc(doc(db, "users", docId), { coins: increment(delta) });
       await addDoc(collection(db, "users", docId, "history"), {
         title: "Admin Adjustment",
